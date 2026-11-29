@@ -21,6 +21,9 @@ const POSTS = (() => {
   // Practical AI guide goes right before the Generative AI practice test.
   const ai = out.findIndex((x) => x.slug === "generative-ai-career-essentials-practice-test");
   out.splice(ai < 0 ? out.length : ai, 0, ...require("./content/practicalai"));
+  // Lean Six Sigma study guide goes right before the Lean Six Sigma practice test.
+  const ls = out.findIndex((x) => x.slug === "lean-six-sigma-practice-test");
+  out.splice(ls < 0 ? out.length : ls, 0, ...require("./content/leansix"));
   return out;
 })();
 // Group questions by topic (topics in first-appearance order, original order kept within each topic)

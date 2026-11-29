@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean Six Sigma Study Guide: DMAIC &amp; Tools | SkillPrep</title>
+<meta name="description" content="DMAIC, PDCA, 5 Whys, fishbone diagrams, Pareto analysis, Cp and Cpk, control charts and the DOWNTIME wastes, with worked examples and a 20-question quiz.">
+<link rel="canonical" href="https://skillsprep.github.io/guides/lean-six-sigma-study-guide/">
+<meta name="google-site-verification" content="rOGMro0A_ltGwtwagVfnPJFPmn59apiGYOa0LKMT4n8">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0D1B2A">
+<meta property="og:site_name" content="SkillPrep">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lean Six Sigma Study Guide: DMAIC &amp; Tools | SkillPrep">
+<meta property="og:description" content="DMAIC, PDCA, 5 Whys, fishbone diagrams, Pareto analysis, Cp and Cpk, control charts and the DOWNTIME wastes, with worked examples and a 20-question quiz.">
+<meta property="og:url" content="https://skillsprep.github.io/guides/lean-six-sigma-study-guide/">
+<meta property="og:image" content="https://skillsprep.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lean Six Sigma Study Guide: DMAIC &amp; Tools | SkillPrep">
+<meta name="twitter:description" content="DMAIC, PDCA, 5 Whys, fishbone diagrams, Pareto analysis, Cp and Cpk, control charts and the DOWNTIME wastes, with worked examples and a 20-question quiz.">
+<meta name="twitter:image" content="https://skillsprep.github.io/assets/og-image.png">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../../css/style.css">
+<script>(function(){try{if(localStorage.getItem("skillprep:theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Lean Six Sigma Study Guide: DMAIC, Root-Cause Tools & Control Charts","description":"A beginner-to-intermediate guide to DMAIC, PDCA, 5 Whys, fishbone diagrams, Pareto analysis, process capability, control charts and the DOWNTIME wastes, with worked examples, interview questions and a 20-question quiz.","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@type":"Organization","name":"SkillPrep editorial team"},"publisher":{"@type":"Organization","name":"SkillPrep","logo":{"@type":"ImageObject","url":"https://skillsprep.github.io/assets/favicon.svg"}},"mainEntityOfPage":"https://skillsprep.github.io/guides/lean-six-sigma-study-guide/","image":"https://skillsprep.github.io/assets/og-image.png","articleSection":"Lean Six Sigma","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skillsprep.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://skillsprep.github.io/guides/"},{"@type":"ListItem","position":3,"name":"Lean Six Sigma Study Guide: DMAIC, Root-Cause Tools & Control Charts","item":"https://skillsprep.github.io/guides/lean-six-sigma-study-guide/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9455217122501464" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../../" class="logo"><span class="mark" aria-hidden="true">S</span> SkillPrep</a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="../../">Home</a>
+      <a href="../../guides/">Guides</a>
+      <a href="../../practice-tests/">Practice Tests</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">◐</button>
+  </div>
+</header>
+<main id="main">
+
+<div id="progress" aria-hidden="true"></div>
+<section class="article-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true" class="sep">›</span> <a href="../../guides/">Guides</a> <span aria-hidden="true" class="sep">›</span> <span aria-current="page">Lean Six Sigma</span></nav>
+    <div class="cat">Lean Six Sigma</div>
+    <h1>Lean Six Sigma Study Guide: DMAIC, Root-Cause Tools &amp; Control Charts</h1>
+    <div class="meta">
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 14 min read</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 20 Questions</span>
+      <span>Published <time datetime="2026-11-29">Nov 29, 2026</time></span>
+      <span>Reviewed <time datetime="2026-11-29">Nov 29, 2026</time></span>
+    </div>
+  </div>
+</section>
+<div class="container article-wrap">
+  <article class="article-body">
+    <p class="note"><b>Unofficial study resource.</b> Written independently of any exam provider, employer or software vendor.</p>
+    <details class="toc-mobile">
+      <summary>On this page</summary>
+      <div class="toc">
+        <a href="#what-you-will-learn">What you will learn</a>
+        <a href="#lean-and-six-sigma-in-one-page">Lean and Six Sigma in one page</a>
+        <a href="#dmaic">DMAIC</a>
+        <a href="#pdca">PDCA</a>
+        <a href="#root-cause-tools-5-whys-and-fishbone">Root-cause tools: 5 Whys and fishbone</a>
+        <a href="#pareto-analysis">Pareto analysis</a>
+        <a href="#process-capability-cp-and-cpk">Process capability: Cp and Cpk</a>
+        <a href="#control-charts">Control charts</a>
+        <a href="#the-downtime-wastes">The DOWNTIME wastes</a>
+        <a href="#sustainability">Sustainability</a>
+        <a href="#practical-business-scenarios">Practical business scenarios</a>
+        <a href="#exercises">Exercises</a>
+        <a href="#interview-questions">Interview questions</a>
+        <a href="#practice-questions">Practice questions</a>
+        <a href="#preparation-checklist">Preparation checklist</a>
+        <a href="#sources">Sources &amp; further reading</a>
+      </div>
+    </details>
+    <p class="lead">Lean Six Sigma is a set of practical tools for finding waste and reducing defects. You do not need a belt to use them, and many interviews for operations, quality, project and analyst roles ask about the same handful of ideas. This guide explains each tool in plain language, works through numbers you can check by hand, and ends with interview questions and a 20-question quiz.</p>
+    <h2 id="what-you-will-learn">What you will learn</h2>
+        <p>By the end you should be able to:</p>
+        <ul>
+          <li>Explain what Lean and Six Sigma each focus on, and how they work together</li>
+          <li>Describe the five DMAIC phases and the PDCA cycle, and say when to use each</li>
+          <li>Find root causes with 5 Whys and a fishbone diagram</li>
+          <li>Prioritise problems with a Pareto chart</li>
+          <li>Calculate Cp and Cpk and explain what they mean</li>
+          <li>Read a control chart and explain control limits versus specification limits</li>
+          <li>Name the eight DOWNTIME wastes and spot them in offices and services</li>
+          <li>Connect waste reduction to sustainability</li>
+        </ul>
+        <table>
+          <tr><th>Tool</th><th>Question it answers</th><th>Typical use</th></tr>
+          <tr><td>DMAIC</td><td>How do we solve a problem whose cause we do not know yet?</td><td>Structured improvement project</td></tr>
+          <tr><td>PDCA</td><td>Does this change work, and what do we do next?</td><td>Small tests and continuous improvement</td></tr>
+          <tr><td>5 Whys, fishbone</td><td>What is causing this?</td><td>Root-cause analysis</td></tr>
+          <tr><td>Pareto chart</td><td>Where should we start?</td><td>Prioritising</td></tr>
+          <tr><td>Cp, Cpk</td><td>Can the process meet its specification?</td><td>Capability</td></tr>
+          <tr><td>Control chart</td><td>Is the process stable?</td><td>Monitoring and control</td></tr>
+        </table>
+        <div class="callout"><b>Unofficial</b> This is an independent study aid, not course material from any certifying body. Terms and tool details vary slightly between organisations, so check the sources at the bottom of the page and your own course materials.</div>
+    <h2 id="lean-and-six-sigma-in-one-page">Lean and Six Sigma in one page</h2>
+        <p><b>Lean</b> is a set of management practices for becoming more efficient and effective by removing waste. Waste, often called <i>muda</i>, is unnecessary work caused by errors, poor organisation or poor communication. Lean thinking applies across the whole value stream, not just one workstation, and works in offices and services as well as factories.</p>
+        <p><b>Six Sigma</b> focuses on reducing variation and defects, using data to decide what to change. DMAIC is its standard method for improvement projects. A common way to express quality is defects per million opportunities:</p>
+<pre tabindex="0"><code>DPMO = defects ÷ (units × opportunities per unit) × 1,000,000</code></pre>
+        <p>For example, 25 defects found in 500 units that each have 10 chances to go wrong gives 25 ÷ 5,000 × 1,000,000 = 5,000 DPMO.</p>
+        <p><b>Together</b>, Lean removes waste and speeds up flow, and Six Sigma tools make sure the changes are based on evidence and that the gains last.</p>
+    <h2 id="dmaic">DMAIC</h2>
+        <p>DMAIC has five phases. Each ends with something you can show.</p>
+        <table>
+          <tr><th>Phase</th><th>What the team does</th><th>Typical output</th></tr>
+          <tr><td><b>Define</b></td><td>State the problem and goals, identify customers and their requirements, choose the team</td><td>Project charter</td></tr>
+          <tr><td><b>Measure</b></td><td>Map the process, check the measurement system, record baseline performance</td><td>Trusted data and a baseline</td></tr>
+          <tr><td><b>Analyze</b></td><td>Find the critical inputs and root causes of defects or variation</td><td>Verified root causes</td></tr>
+          <tr><td><b>Improve</b></td><td>Identify, test and select solutions, and optimise the process</td><td>Piloted solution</td></tr>
+          <tr><td><b>Control</b></td><td>Standardise, mistake-proof, monitor and plan reactions so gains last</td><td>SOPs, control chart, reaction plan</td></tr>
+        </table>
+        <p><b>Worked example.</b> An online shop gets too many complaints. <i>Define:</i> "Reduce delivery complaints from 100 a week to under 50 within three months." <i>Measure:</i> log every complaint by cause for four weeks. <i>Analyze:</i> a Pareto chart (below) shows two causes dominate, and 5 Whys traces late delivery to a missing check. <i>Improve:</i> pilot a pre-dispatch check in one warehouse shift. <i>Control:</i> add the check to the standard procedure and chart weekly complaints.</p>
+        <div class="callout"><b>Interview tip</b> Say what you measured <i>before</i> you changed anything. A baseline is what turns "it feels better" into evidence.</div>
+    <h2 id="pdca">PDCA</h2>
+        <p>PDCA (Plan, Do, Check, Act) is a four-step cycle for testing and learning.</p>
+        <table>
+          <tr><th>Step</th><th>Meaning</th></tr>
+          <tr><td><b>Plan</b></td><td>Recognise an opportunity and plan a change</td></tr>
+          <tr><td><b>Do</b></td><td>Test the change through a small-scale study</td></tr>
+          <tr><td><b>Check</b></td><td>Review the test, analyse the results and identify what was learned</td></tr>
+          <tr><td><b>Act</b></td><td>If it worked, build it into wider changes. If not, repeat the cycle with a different plan</td></tr>
+        </table>
+        <p><b>DMAIC or PDCA?</b> Use DMAIC when a problem is significant and its cause is unknown, so you need data and structure to find it. Use PDCA to test a specific change quickly and keep improving. They fit together: a team in DMAIC's Improve phase can run PDCA cycles to pilot a solution.</p>
+        <p><b>Example.</b> A warehouse team <i>plans</i> a new picking route, <i>does</i> it on one shift, <i>checks</i> picking time against last week, and <i>acts</i>: adopt it if faster, otherwise plan a different route.</p>
+    <h2 id="root-cause-tools-5-whys-and-fishbone">Root-cause tools: 5 Whys and fishbone</h2>
+        <p><b>5 Whys.</b> Ask "why" repeatedly, writing each answer on a new line, until you reach a cause you can act on. Five is a guideline: it may take fewer or more.</p>
+        <ul>
+          <li><i>Why were deliveries late?</i> The van left after the cut-off time.</li>
+          <li><i>Why?</i> Loading was not finished.</li>
+          <li><i>Why?</i> Some pallets had to be re-labelled.</li>
+          <li><i>Why?</i> The label printer produced unreadable labels.</li>
+          <li><i>Why?</i> Nobody checks or cleans the printer on a schedule.</li>
+        </ul>
+        <p>The actionable cause is the missing routine check. Because 5 Whys follows one chain of reasoning, confirm the finding with data before acting on it.</p>
+        <p><b>Fishbone (cause-and-effect, Ishikawa) diagram.</b> Write the problem at the "head" and group possible causes on the "bones". ASQ lists the 6 Ms as typical categories:</p>
+        <table>
+          <tr><th>Category</th><th>Examples</th></tr>
+          <tr><td>Materials</td><td>Parts, ingredients, supplies</td></tr>
+          <tr><td>Machinery</td><td>Equipment, handling equipment, software</td></tr>
+          <tr><td>Methods</td><td>Procedures, techniques, processes</td></tr>
+          <tr><td>Measurement</td><td>Indicators, measuring devices, data collection points</td></tr>
+          <tr><td>Manpower</td><td>Training, skills, competencies</td></tr>
+          <tr><td>Mother Nature</td><td>Environment and external factors</td></tr>
+        </table>
+        <p>Teams can rename categories to suit their work, for example using People, Process, Equipment and Information in an office. A fishbone diagram gives structure to brainstorming. It lists <i>possible</i> causes, which then need testing.</p>
+    <h2 id="pareto-analysis">Pareto analysis</h2>
+        <p>A Pareto chart is a bar chart sorted from the largest category to the smallest, so the biggest contributors are obvious. An optional line shows the cumulative percentage.</p>
+        <p><b>Worked example.</b> 100 complaints grouped by cause:</p>
+        <table>
+          <tr><th>Cause</th><th>Count</th><th>Share</th><th>Cumulative</th></tr>
+          <tr><td>Late delivery</td><td>40</td><td>40%</td><td>40%</td></tr>
+          <tr><td>Wrong item</td><td>25</td><td>25%</td><td>65%</td></tr>
+          <tr><td>Damaged</td><td>15</td><td>15%</td><td>80%</td></tr>
+          <tr><td>Billing error</td><td>12</td><td>12%</td><td>92%</td></tr>
+          <tr><td>Other</td><td>8</td><td>8%</td><td>100%</td></tr>
+        </table>
+        <p>The top three causes account for 80% of complaints, so start there. The "80/20" pattern is a handy rule of thumb, not a law: your own data may differ, and you can also rank by cost or time instead of count.</p>
+    <h2 id="process-capability-cp-and-cpk">Process capability: Cp and Cpk</h2>
+        <p>Capability compares what the customer allows (the specification limits, LSL and USL) with how much the process actually varies. It assumes a <b>stable</b> process, and the usual formulas assume roughly normal data.</p>
+<pre tabindex="0"><code>Cp  = (USL − LSL) / (6σ)
+Cpk = min( (USL − mean) / (3σ), (mean − LSL) / (3σ) )</code></pre>
+        <p><b>Cp</b> looks only at spread. <b>Cpk</b> also accounts for centering, using the nearer limit, so Cpk is never higher than Cp.</p>
+        <p><b>Worked example.</b> A part must measure between 9.4 mm (LSL) and 10.6 mm (USL). The process mean is 10.1 mm and σ is 0.15 mm.</p>
+        <ul>
+          <li>Cp = (10.6 − 9.4) / (6 × 0.15) = 1.2 / 0.9 = <b>1.33</b></li>
+          <li>Upper side: (10.6 − 10.1) / 0.45 = 1.11. Lower side: (10.1 − 9.4) / 0.45 = 1.56</li>
+          <li>Cpk = the smaller, <b>1.11</b></li>
+        </ul>
+        <p>The spread is good enough (Cp 1.33), but the mean sits closer to the upper limit, so Cpk is lower. Re-centering the process to 10.0 mm would raise Cpk to 1.33. NIST's handbook says capability estimates need enough independent data to be reliable (roughly 50 values at a minimum), and that a Cpk of at least 1.0 is what you would like to have, with higher values better.</p>
+    <h2 id="control-charts">Control charts</h2>
+        <p>A control chart plots a measurement over time with a <b>centre line</b> (the mean of the in-control process) and an <b>upper and lower control limit</b>, usually 3 standard deviations from the centre line (3-sigma limits). It helps you tell two kinds of variation apart:</p>
+        <ul>
+          <li><b>Common-cause variation</b> is part of the process and produces routine ups and downs.</li>
+          <li><b>Special-cause variation</b> comes from non-routine events, and deserves investigation.</li>
+        </ul>
+        <p><b>Worked example.</b> A filling line has a centre line of 500 g and an estimated σ of 2 g. UCL = 500 + 3 × 2 = <b>506 g</b>. LCL = 500 − 6 = <b>494 g</b>. A bag weighing 507 g is outside the limits, so look for a special cause such as a worn valve. A run of points all drifting upward inside the limits can also signal a problem.</p>
+        <div class="callout"><b>Common trap</b> Control limits are <i>not</i> specification limits. Control limits come from what the process does. Specification limits come from the customer. A stable process can still produce output outside specification, and an unstable one can be inside it by luck.</div>
+    <h2 id="the-downtime-wastes">The DOWNTIME wastes</h2>
+        <p>DOWNTIME is a memory aid for the eight wastes ASQ lists.</p>
+        <table>
+          <tr><th>Letter</th><th>Waste</th><th>Office or service example</th></tr>
+          <tr><td>D</td><td>Defects</td><td>Errors that need correction or rework</td></tr>
+          <tr><td>O</td><td>Overproduction</td><td>Reports or copies nobody uses</td></tr>
+          <tr><td>W</td><td>Waiting</td><td>Waiting for approvals or information</td></tr>
+          <tr><td>N</td><td>Non-utilised talent</td><td>Skills and ideas not used</td></tr>
+          <tr><td>T</td><td>Transportation</td><td>Files or work moved between teams unnecessarily</td></tr>
+          <tr><td>I</td><td>Inventory</td><td>Backlogs and work waiting in queues</td></tr>
+          <tr><td>M</td><td>Motion</td><td>Searching for information or tools</td></tr>
+          <tr><td>E</td><td>Extra processing</td><td>Unneeded steps or duplicate data entry</td></tr>
+        </table>
+        <p>Some sources list seven wastes and treat non-utilised talent as an addition. Use the list your course uses, and be ready to explain both.</p>
+    <h2 id="sustainability">Sustainability</h2>
+        <p>Waste reduction often reduces the material, energy and effort used per good unit or service. Fixing the cause of a defect means fewer scrapped items and less rework, and reducing unnecessary transport or inventory can reduce energy use and spoilage.</p>
+        <ul>
+          <li>Energy, water and scrap are not separate DOWNTIME wastes, but the same waste-finding approach can be pointed at them, for example by measuring energy per unit and charting it.</li>
+          <li>Always measure first. A change that cuts one waste can increase another, so check the whole process.</li>
+          <li>Wording varies between courses (for example, how sustainability is divided into themes). Use the framing in your own course materials.</li>
+        </ul>
+    <h2 id="practical-business-scenarios">Practical business scenarios</h2>
+        <table>
+          <tr><th>Scenario</th><th>Good starting tool</th><th>Why</th></tr>
+          <tr><td>A call centre has many complaint types and no idea where to start</td><td>Pareto chart</td><td>Ranks causes so effort goes to the biggest ones first</td></tr>
+          <tr><td>A hospital lab reports delays and several teams blame each other</td><td>Fishbone diagram, then data</td><td>Structures the brainstorm across methods, people, equipment and measurement</td></tr>
+          <tr><td>A supplier part keeps drifting out of tolerance</td><td>Control chart and Cpk</td><td>Shows whether the process is stable and whether it can meet specification</td></tr>
+          <tr><td>A team wants to try a new onboarding checklist</td><td>PDCA</td><td>Test small, check results, then adopt or adjust</td></tr>
+          <tr><td>Invoices are late and the cause is unknown</td><td>DMAIC with 5 Whys</td><td>Needs a baseline, root cause and lasting control</td></tr>
+          <tr><td>An office spends hours searching for files</td><td>DOWNTIME (Motion, Waiting)</td><td>Name the waste, then simplify and standardise</td></tr>
+        </table>
+    <h2 id="exercises">Exercises</h2>
+        <ul>
+          <li><b>Exercise 1 (Pareto).</b> Returns by reason: size 30, colour 20, quality 10, late arrival 5, other 5 (70 in total). Which reasons cover at least 70% of returns? <i>Solution:</i> size 30/70 = 43%, plus colour 20 gives 50/70 = 71%. Size and colour together cover about 71%.</li>
+          <li><b>Exercise 2 (Cp and Cpk).</b> LSL 90, USL 110, mean 104, σ 2. <i>Solution:</i> Cp = 20 / 12 = 1.67. Upper side (110 − 104) / 6 = 1.00, lower side (104 − 90) / 6 = 2.33, so Cpk = 1.00. The process is capable of better but is off-centre.</li>
+          <li><b>Exercise 3 (control limits).</b> Centre line 25, σ 0.8. <i>Solution:</i> UCL = 25 + 2.4 = 27.4. LCL = 25 − 2.4 = 22.6.</li>
+          <li><b>Exercise 4 (DOWNTIME).</b> Name the waste: a team prints 500 copies of a report when 50 are needed. <i>Solution:</i> Overproduction, and arguably Extra processing too, because it wastes printing effort.</li>
+          <li><b>Exercise 5 (DMAIC).</b> A team discovers the data they collected cannot be trusted because two people record times differently. Which phase should they return to? <i>Solution:</i> Measure, to fix the measurement system before analysing anything.</li>
+        </ul>
+    <h2 id="interview-questions">Interview questions</h2>
+        <p>Try answering aloud before you open each one.</p>
+        <details class="faq"><summary>What is the difference between Lean and Six Sigma?</summary><p>Lean focuses on removing waste and improving flow so that more of the work adds value for the customer. Six Sigma focuses on reducing variation and defects using data. Lean Six Sigma combines them: Lean finds and removes waste, and Six Sigma tools such as DMAIC make the results measurable and repeatable.</p></details>
+        <details class="faq"><summary>When would you use DMAIC and when PDCA?</summary><p>DMAIC is a structured five-phase method for problems where the cause is not yet known and data is needed to find it. PDCA is a lighter cycle for testing a change on a small scale, learning from it and either adopting it or trying again. Many teams use PDCA cycles inside the Improve phase of DMAIC.</p></details>
+        <details class="faq"><summary>Walk me through the five DMAIC phases.</summary><p>Define the problem, goals and customer requirements. Measure the current process and baseline performance, checking the measurement system. Analyze the data to find root causes. Improve by testing and selecting solutions. Control by standardising, mistake-proofing and monitoring so the gains last.</p></details>
+        <details class="faq"><summary>What are the limits of the 5 Whys?</summary><p>It follows a single chain of reasoning, so it can stop at a cause the team already believed or miss other causes. Treat the answer as a hypothesis and check it with data or a fishbone diagram. Five is a guideline: stop when you reach a cause you can act on.</p></details>
+        <details class="faq"><summary>When is a fishbone diagram more useful than 5 Whys?</summary><p>When there are many possible causes and you want to brainstorm them in a structured way, for example across Materials, Machinery, Methods, Measurement, Manpower and Mother Nature. The team then tests the most likely causes with data.</p></details>
+        <details class="faq"><summary>How do you use a Pareto chart?</summary><p>Group problems into categories, measure each by count, cost or time, sort from largest to smallest and look at the cumulative percentage. It shows where to start. The common 80/20 idea is a rule of thumb, not a law, so use your own data.</p></details>
+        <details class="faq"><summary>What is the difference between Cp and Cpk?</summary><p>Cp compares the specification width with the process spread and ignores where the process is centred. Cpk also accounts for the mean, using the nearer specification limit. A process with a high Cp and a low Cpk is capable of better results but is off-centre.</p></details>
+        <details class="faq"><summary>What is the difference between control limits and specification limits?</summary><p>Control limits are calculated from process data, usually at 3 standard deviations from the centre line, and tell you whether the process is stable. Specification limits come from customers or design and say what is acceptable. A stable process can still produce output outside specification.</p></details>
+        <details class="faq"><summary>What are common-cause and special-cause variation?</summary><p>Common causes are part of the process itself and produce routine variation. Special causes are non-routine events. A control chart helps you tell them apart, because reacting to common-cause noise as if it were special wastes effort.</p></details>
+        <details class="faq"><summary>List the DOWNTIME wastes and give an office example of each.</summary><p>Defects (errors and rework), Overproduction (reports nobody reads), Waiting (approvals), Non-utilised talent (skills and ideas not used), Transportation (moving files or handovers between teams), Inventory (backlogs and work in progress), Motion (searching for information), Extra processing (unneeded steps or duplicate data entry).</p></details>
+        <details class="faq"><summary>How would you talk about a Lean Six Sigma project in an interview?</summary><p>Describe a real project in order: the problem, the baseline you measured, how you found the cause, what you changed and how you kept the result. Use only figures you can stand behind, and say which tool you used and why. If you have not run a project, describe a small improvement you made and what you measured.</p></details>
+        <details class="faq"><summary>How does sustainability connect to Lean?</summary><p>Waste reduction often cuts the material, energy and effort used per good unit or service. DOWNTIME lists eight process wastes and none is labelled environmental, but the same waste-finding approach can be applied to resource use such as energy, water and scrap.</p></details>
+    <h2 id="practice-questions">Practice questions</h2>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 1 of 20</span><span>DMAIC</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq1-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq1-t">A team has a written problem statement, a project charter and agreed customer requirements. Which DMAIC phase have they just completed?</p>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q1"> Analyze</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q1"> Control</label>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q1"> Define</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q1"> Measure</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> Define sets the foundation: the problem and goals, the customers and their requirements, and the project charter.</div>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 2 of 20</span><span>DMAIC</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq2-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq2-t">In which DMAIC phase would a team check that its measurement system is reliable and record baseline performance?</p>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q2"> Measure</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q2"> Improve</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q2"> Control</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q2"> Define</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> Measure maps the actual process, confirms the data can be trusted and records how the process performs today. Without a baseline you cannot show an improvement.</div>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 3 of 20</span><span>DMAIC</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq3-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq3-t">Which activity belongs in the Analyze phase?</p>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q3"> Testing a pilot of the new process</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q3"> Setting up long-term monitoring</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q3"> Writing the project charter</label>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q3"> Using data to find which inputs drive the defects</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> Analyze identifies the critical inputs and root causes of defects or variation. The charter belongs to Define, pilots to Improve and monitoring to Control.</div>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 4 of 20</span><span>DMAIC</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq4-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq4-t">A new standard operating procedure, a mistake-proofing device and a reaction plan are put in place so the gains last. Which phase is this?</p>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q4"> Improve</label>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q4"> Control</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q4"> Measure</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q4"> Analyze</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> Control locks in the gains with standard procedures, mistake-proofing, monitoring and reaction plans.</div>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 5 of 20</span><span>PDCA</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq5-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq5-t">In PDCA, what is the purpose of the Do step?</p>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q5"> Collect management sign-off</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q5"> Roll the change out to every site at once</label>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q5"> Test the change on a small scale</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q5"> Write the final standard</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> Do tests the planned change through a small-scale study. What was learned is reviewed in Check, and Act decides what happens next.</div>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 6 of 20</span><span>PDCA</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq6-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq6-t">A PDCA trial of a new picking route made no difference to picking time. What does the Act step suggest?</p>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q6"> Skip the Check step next time</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q6"> Declare the trial a success</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q6"> Standardise the route anyway</label>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q6"> Repeat the cycle with a different plan</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> If the change did not work, Act means repeating the cycle with a different plan. If it works, it is built into wider changes.</div>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 7 of 20</span><span>5 Whys</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq7-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq7-t">A team has asked "why" three times and reached a cause it can fix and prevent. What should it do?</p>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q7"> Stop, because five is a guideline and not a rule</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q7"> Restart with a fishbone diagram</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q7"> Ask a manager to choose the number</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q7"> Keep asking until it has asked exactly five times</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> ASQ describes five as a guideline: it may take fewer or more whys to reach the root cause or a solution.</div>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 8 of 20</span><span>5 Whys</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq8-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq8-t">What is a main weakness of using 5 Whys on its own?</p>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q8"> It only works in factories</label>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q8"> It follows one chain of reasoning and can miss other causes, so findings should be checked with data</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q8"> It always produces exactly five causes</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q8"> It needs statistical software</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> A single chain of answers reflects what the team already believes. Use other tools, such as a fishbone diagram, and check the answer against data.</div>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 9 of 20</span><span>Fishbone</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq9-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq9-t">Which list matches the "6 Ms" categories ASQ gives for a fishbone diagram?</p>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q9"> Mission, Metrics, Meetings, Mindset, Mentoring, Milestones</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q9"> Money, Marketing, Management, Morale, Market, Motion</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q9"> Makers, Markets, Margins, Models, Minutes, Mistakes</label>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q9"> Materials, Machinery, Methods, Measurement, Manpower, Mother Nature</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> The 6 Ms are Materials, Machinery, Methods, Measurement, Manpower and Mother Nature. Ishikawa encouraged teams to rename categories so they make sense to the people using the diagram.</div>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 10 of 20</span><span>Pareto</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq10-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq10-t">How are the bars arranged on a Pareto chart?</p>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q10"> In the order the data was collected</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q10"> In alphabetical order</label>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q10"> From tallest to shortest, left to right</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q10"> From shortest to tallest, left to right</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> Bars run from the longest on the left to the shortest on the right, so the biggest contributors stand out. An optional cumulative line shows the running percentage.</div>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 11 of 20</span><span>Pareto</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq11-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq11-t">Complaints by cause: late 45, wrong item 30, damaged 10, billing 10, other 5. What share of all complaints do the top two causes account for?</p>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q11"> 75%</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q11"> 90%</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q11"> 45%</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q11"> 65%</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> The total is 100. The top two causes are 45 + 30 = 75, so 75% of complaints. A team would start with late delivery and wrong items.</div>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 12 of 20</span><span>Process capability</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq12-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq12-t">A process has LSL 48, USL 54 and a standard deviation of 1. What is Cp?</p>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q12"> 1.33</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q12"> 2.00</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q12"> 0.67</label>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q12"> 1.00</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> Cp = (USL - LSL) / 6σ = (54 - 48) / 6 = 1.00. The spread of the process exactly fills the specification width.</div>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 13 of 20</span><span>Process capability</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq13-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq13-t">The same process (LSL 48, USL 54, σ = 1) runs with a mean of 52. What is Cpk?</p>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q13"> 2.00</label>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q13"> 0.67</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q13"> 1.00</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q13"> 1.33</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> Cpk is the smaller of (USL - mean) / 3σ = 2/3 = 0.67 and (mean - LSL) / 3σ = 4/3 = 1.33. The mean is close to the upper limit, so Cpk is 0.67.</div>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 14 of 20</span><span>Process capability</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq14-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq14-t">A process has Cp 1.5 but Cpk 0.8. What is the most likely explanation?</p>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q14"> The process is off-centre, so the mean sits close to one specification limit</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q14"> The process spread is far too wide</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q14"> The data contains no variation</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q14"> The control limits are wrong</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> Cp looks only at spread. Cpk also accounts for where the mean sits, so a large gap between them points to a centering problem.</div>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 15 of 20</span><span>Control charts</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq15-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq15-t">An individuals chart has a centre line of 80 and an estimated standard deviation of 1.5. Where is the upper 3-sigma control limit?</p>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q15"> 81.5</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q15"> 83</label>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q15"> 84.5</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q15"> 86</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> Upper control limit = centre line + 3σ = 80 + 4.5 = 84.5. The lower limit is 75.5.</div>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 16 of 20</span><span>Control charts</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq16-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq16-t">How do control limits differ from specification limits?</p>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q16"> They are the same thing</label>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q16"> Control limits come from what the process actually does; specification limits come from customer or design requirements</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q16"> Control limits come from the customer; specification limits come from the data</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q16"> Specification limits are always tighter</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> Control limits are calculated from process data and show whether the process is stable. Specification limits state what is acceptable. A stable process can still miss its specifications.</div>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 17 of 20</span><span>DOWNTIME</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq17-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq17-t">A report is rewritten three times because the first draft contained errors. Which DOWNTIME waste fits best?</p>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q17"> Overproduction</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q17"> Motion</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q17"> Inventory</label>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q17"> Defects</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> Errors that need correcting or redoing are Defects. The D in DOWNTIME stands for Defects.</div>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 18 of 20</span><span>DOWNTIME</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq18-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq18-t">A skilled analyst copies figures between spreadsheets all day, and nobody asks the team for improvement ideas. Which waste is this?</p>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q18"> Non-utilised talent</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q18"> Extra processing</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q18"> Transportation</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q18"> Waiting</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> Not using people's skills, ideas and knowledge is Non-utilised talent. ASQ notes this waste is distinctive because removing it can benefit employees as well as the employer.</div>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 19 of 20</span><span>Sustainability</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq19-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq19-t">A plant fixes the root cause of a defect and scrap falls sharply. What is the most likely sustainability benefit?</p>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q19"> The control limits become wider</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q19"> More material and energy are used on products that are thrown away</label>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q19"> Less material and energy are wasted on products that are thrown away</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q19"> No effect, because scrap is not related to resources</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> Fewer defects mean less material, energy and effort go into products that are scrapped or reworked, which is why waste reduction often helps both cost and environmental impact.</div>
+        </div>
+        <div class="quiz" data-quiz>
+          <div class="q-head"><span>Question 20 of 20</span><span>Sustainability</span></div>
+          <div class="q-body" role="radiogroup" aria-labelledby="lean-six-sigma-study-guide-iq20-t">
+            <p class="q-text" id="lean-six-sigma-study-guide-iq20-t">Which statement about lean and environmental impact is accurate?</p>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q20"> Environmental waste is the ninth waste in DOWNTIME</label>
+            <label class="opt" data-correct><input type="radio" name="lean-six-sigma-study-guide-q20"> Lean methods can be applied to resource use such as energy, water and scrap, even though DOWNTIME lists eight process wastes</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q20"> Lean and sustainability goals always conflict</label>
+            <label class="opt"><input type="radio" name="lean-six-sigma-study-guide-q20"> Lean cannot be used outside manufacturing</label>
+            <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
+          </div>
+          <div class="q-explain"><b>Why:</b> DOWNTIME has eight wastes and none is labelled environmental, but the same waste-finding approach can be pointed at resource use. Lean also applies in offices and services.</div>
+        </div>
+    <h2 id="preparation-checklist">Preparation checklist</h2>
+        <ul>
+          <li>Recite the five DMAIC phases and one output for each</li>
+          <li>Explain PDCA and say when you would pick it over DMAIC</li>
+          <li>Run a 5 Whys and a fishbone on a problem you know, and say why 5 Whys needs checking with data</li>
+          <li>Build a Pareto table with cumulative percentages by hand</li>
+          <li>Calculate Cp and Cpk from LSL, USL, mean and σ, and explain why they differ</li>
+          <li>Calculate 3-sigma control limits, and explain control limits versus specification limits</li>
+          <li>Name all eight DOWNTIME wastes with an office example for each</li>
+          <li>Prepare one real project or small improvement story with a before-and-after measurement</li>
+        </ul>
+    <h2 id="sources">Sources &amp; further reading</h2>
+    <ul class="sources"><li><a href="https://asq.org/quality-resources/dmaic" rel="noopener noreferrer" target="_blank">DMAIC — ASQ</a></li><li><a href="https://asq.org/quality-resources/pdca-cycle" rel="noopener noreferrer" target="_blank">PDCA cycle — ASQ</a></li><li><a href="https://asq.org/quality-resources/five-whys" rel="noopener noreferrer" target="_blank">Five Whys — ASQ</a></li><li><a href="https://asq.org/quality-resources/fishbone" rel="noopener noreferrer" target="_blank">Fishbone (cause-and-effect) diagram — ASQ</a></li><li><a href="https://asq.org/quality-resources/pareto" rel="noopener noreferrer" target="_blank">Pareto chart — ASQ</a></li><li><a href="https://asq.org/quality-resources/control-chart" rel="noopener noreferrer" target="_blank">Control chart — ASQ</a></li><li><a href="https://asq.org/quality-resources/process-capability" rel="noopener noreferrer" target="_blank">Process capability — ASQ</a></li><li><a href="https://asq.org/quality-resources/lean" rel="noopener noreferrer" target="_blank">Lean — ASQ</a></li><li><a href="https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm" rel="noopener noreferrer" target="_blank">Process capability — NIST/SEMATECH e-Handbook of Statistical Methods</a></li><li><a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm" rel="noopener noreferrer" target="_blank">Control chart basics — NIST/SEMATECH e-Handbook of Statistical Methods</a></li></ul>
+    <hr class="sep">
+    <nav class="prevnext" aria-label="More guides">
+      <a class="prev" href="../../guides/generative-ai-career-essentials-practice-test/"><small>← Previous</small>Career Essentials in Generative AI: 164-Question Practice Test</a>
+      <a class="next" href="../../guides/lean-six-sigma-practice-test/"><small>Next →</small>Lean Six Sigma &amp; Sustainability: 30-Question Practice Test</a>
+    </nav>
+    <a href="../../guides/" class="btn btn-link">← Back to all guides</a>
+  </article>
+  <aside class="sidebar">
+    <div class="box toc-box">
+      <h2 class="box-h">On this page</h2>
+      <div class="toc">
+        <a href="#what-you-will-learn" data-toc="what-you-will-learn">What you will learn</a>
+        <a href="#lean-and-six-sigma-in-one-page" data-toc="lean-and-six-sigma-in-one-page">Lean and Six Sigma in one page</a>
+        <a href="#dmaic" data-toc="dmaic">DMAIC</a>
+        <a href="#pdca" data-toc="pdca">PDCA</a>
+        <a href="#root-cause-tools-5-whys-and-fishbone" data-toc="root-cause-tools-5-whys-and-fishbone">Root-cause tools: 5 Whys and fishbone</a>
+        <a href="#pareto-analysis" data-toc="pareto-analysis">Pareto analysis</a>
+        <a href="#process-capability-cp-and-cpk" data-toc="process-capability-cp-and-cpk">Process capability: Cp and Cpk</a>
+        <a href="#control-charts" data-toc="control-charts">Control charts</a>
+        <a href="#the-downtime-wastes" data-toc="the-downtime-wastes">The DOWNTIME wastes</a>
+        <a href="#sustainability" data-toc="sustainability">Sustainability</a>
+        <a href="#practical-business-scenarios" data-toc="practical-business-scenarios">Practical business scenarios</a>
+        <a href="#exercises" data-toc="exercises">Exercises</a>
+        <a href="#interview-questions" data-toc="interview-questions">Interview questions</a>
+        <a href="#practice-questions" data-toc="practice-questions">Practice questions</a>
+        <a href="#preparation-checklist" data-toc="preparation-checklist">Preparation checklist</a>
+        <a href="#sources" data-toc="sources">Sources &amp; further reading</a>
+      </div>
+    </div>
+    <div class="box rel">
+      <h2 class="box-h">Related guides</h2>
+      <a href="../../guides/lean-six-sigma-practice-test/">Lean Six Sigma &amp; Sustainability: 30-Question Practice Test</a>
+      <a href="../../guides/project-management-study-guide/">Project Management Study Guide: Concepts That Matter</a>
+      <a href="../../guides/excel-study-guide/">Excel Study Guide: Lookups, Pivot Tables &amp; Core Functions</a>
+    </div>
+    
+    <div class="box">
+      <h2 class="box-h">Share this guide</h2>
+      <button type="button" class="btn btn-share" id="shareBtn" data-url="https://skillsprep.github.io/guides/lean-six-sigma-study-guide/" data-title="Lean Six Sigma Study Guide: DMAIC, Root-Cause Tools &amp; Control Charts">Copy Link</button>
+    </div>
+    <div class="box">
+      <h2 class="box-h">Spotted a mistake?</h2>
+      <p class="box-p">We correct errors quickly. Tell us what's wrong and we'll fix it.</p>
+      <a class="btn btn-link" href="../../contact/">Report a correction</a>
+    </div>
+  </aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h2 class="foot-h">SkillPrep</h2>
+        <p class="foot-about">Concept-first study guides and practice tests for everyday work skills. Learn the "why" behind every answer.</p>
+      </div>
+      <div>
+        <h2 class="foot-h">Explore</h2>
+        <a href="../../">All guides</a>
+        <a href="../../guides/">Guides</a>
+        <a href="../../practice-tests/">Practice Tests</a>
+        <a href="../../projects/">Projects</a>
+        <a href="../../about/">About</a>
+        <a href="../../contact/">Contact</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../terms/">Terms</a>
+      </div>
+      <div>
+        <h2 class="foot-h">Popular guides</h2>
+        <a href="../../guides/excel-study-guide/">Excel Study Guide</a>
+        <a href="../../guides/python-study-guide/">Python Fundamentals</a>
+        <a href="../../guides/advanced-python-study-guide/">Advanced Python Study Guide</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SkillPrep. All rights reserved.</span>
+      <span>Independent educational site. Not affiliated with LinkedIn, Microsoft or any other vendor; product names are trademarks of their owners.</span>
+    </div>
+  </div>
+</footer>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+<div id="cookieConsent" class="cookie-consent" role="region" aria-label="Cookie and advertising notice" hidden>
+  <div class="cookie-inner">
+    <p>SkillPrep stores your quiz progress, theme choice and this notice in your browser's local storage, and sets no cookies of its own. Ads are served by Google AdSense, which may use cookies; where the law requires it, Google shows its own consent choices. See our <a href="../../privacy/">Privacy Policy</a>.</p>
+    <div class="cookie-actions">
+      <button id="cookieAccept" class="btn">OK</button>
+    </div>
+  </div>
+</div>
+<script src="../../js/site.js" defer></script>
+</body>
+</html>
