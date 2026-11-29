@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://skillsprep.github.io/</loc><lastmod>2026-11-22</lastmod></url>
-  <url><loc>https://skillsprep.github.io/guides/</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://skillsprep.github.io/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://skillsprep.github.io/guides/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://skillsprep.github.io/practice-tests/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://skillsprep.github.io/about/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://skillsprep.github.io/contact/</loc><lastmod>2026-11-14</lastmod></url>
@@ -27,5 +27,6 @@
   <url><loc>https://skillsprep.github.io/guides/linkedin-skill-assessments-retired/</loc><lastmod>2026-10-18</lastmod></url>
   <url><loc>https://skillsprep.github.io/guides/practical-ai-study-guide/</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://skillsprep.github.io/guides/generative-ai-career-essentials-practice-test/</loc><lastmod>2026-10-18</lastmod></url>
+  <url><loc>https://skillsprep.github.io/guides/lean-six-sigma-study-guide/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://skillsprep.github.io/guides/lean-six-sigma-practice-test/</loc><lastmod>2026-10-18</lastmod></url>
 </urlset>

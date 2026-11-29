@@ -2419,6 +2419,7 @@ git diff --staged       # staged vs last commit</code></pre>
       { h: "About this practice test", body: `
         <ul>
           <li><b>Format:</b> 30 multiple-choice questions, one best answer each</li>
+          <li><b>Study first:</b> revise the concepts in the <a href="../lean-six-sigma-study-guide/">Lean Six Sigma Study Guide</a> (DMAIC, PDCA, root-cause tools, capability, control charts and the DOWNTIME wastes)</li>
           <li><b>Scoring:</b> instant, with a per-topic breakdown and explanations</li>
           <li><b>Time:</b> untimed, a typical pass takes about %%UNTIMED%% minutes (a rough estimate). The optional timer allows 45 seconds per question, %%TIMED%% minutes in total</li>
           <li><b>Trap to watch:</b> several questions ask which option is <i>NOT</i> correct — read carefully</li>

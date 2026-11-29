@@ -34,6 +34,7 @@ module.exports = {
     "lean-six-sigma-practice-test": "30 practice questions on the 5-Whys, PDCA, the DOWNTIME wastes, stakeholder engagement and sustainability, with instant scoring and explanations.",
     "power-bi-study-guide": "Power BI essentials for interviews and the PL-300 skill areas: Power Query, star schemas, DAX measures, reports and security, with a 20-question quiz.",
     "power-bi-practice-test": "40 unofficial practice questions across the four PL-300 skill areas, with topic practice, bookmarks, an optional timer and an explanation for every answer.",
+    "lean-six-sigma-study-guide": "DMAIC, PDCA, 5 Whys, fishbone diagrams, Pareto analysis, Cp and Cpk, control charts and the DOWNTIME wastes, with worked examples and a 20-question quiz.",
     "google-sheets-study-guide": "Core and advanced Google Sheets formulas, QUERY, IMPORTRANGE, pivot tables, sharing and Apps Script, with exercises and a 20-question quiz.",
     "advanced-python-study-guide": "Advanced Python for interviews: generators, decorators, dataclasses, context managers and async, with runnable examples and a 20-question quiz.",
     "practical-ai-study-guide": "Practical AI at work: write clear prompts, check AI output, protect private data and understand NIST and EU AI rules, with a 20-question quiz.",
@@ -50,6 +51,7 @@ module.exports = {
     "generative-ai-career-essentials-practice-test": "Career Essentials in Generative AI Practice Test",
     "lean-six-sigma-practice-test": "Lean Six Sigma Practice Test: 30 Questions",
     "advanced-python-study-guide": "Advanced Python Study Guide: Generators & Async",
+    "lean-six-sigma-study-guide": "Lean Six Sigma Study Guide: DMAIC & Tools",
     "google-sheets-study-guide": "Google Sheets Study Guide: Formulas & QUERY",
     "practical-ai-study-guide": "Practical AI at Work: Prompting and Checking",
     "developer-skills-study-guide": "Developer Fundamentals: HTTP, APIs, Debugging"
@@ -104,7 +106,8 @@ module.exports = {
     "linkedin-skill-assessments-retired": ["generative-ai-career-essentials-practice-test", "excel-study-guide", "python-study-guide"],
     "generative-ai-career-essentials-practice-test": ["practical-ai-study-guide", "powerpoint-study-guide", "digital-marketing-study-guide"],
     "practical-ai-study-guide": ["generative-ai-career-essentials-practice-test", "google-sheets-study-guide", "excel-study-guide"],
-    "lean-six-sigma-practice-test": ["project-management-study-guide", "excel-study-guide", "powerpoint-study-guide"]
+    "lean-six-sigma-study-guide": ["lean-six-sigma-practice-test", "project-management-study-guide", "excel-study-guide"],
+    "lean-six-sigma-practice-test": ["lean-six-sigma-study-guide", "project-management-study-guide", "excel-study-guide"]
   },
   // Authoritative references shown under each guide ("Sources & further reading").
   sources: {
@@ -192,6 +195,18 @@ module.exports = {
       ["AI Risk Management Framework — NIST", "https://www.nist.gov/itl/ai-risk-management-framework"],
       ["The EU Artificial Intelligence Act", "https://artificialintelligenceact.eu/"],
       ["Microsoft Copilot documentation — Microsoft Learn", "https://learn.microsoft.com/en-us/copilot/"]
+    ],
+    "lean-six-sigma-study-guide": [
+      ["DMAIC — ASQ", "https://asq.org/quality-resources/dmaic"],
+      ["PDCA cycle — ASQ", "https://asq.org/quality-resources/pdca-cycle"],
+      ["Five Whys — ASQ", "https://asq.org/quality-resources/five-whys"],
+      ["Fishbone (cause-and-effect) diagram — ASQ", "https://asq.org/quality-resources/fishbone"],
+      ["Pareto chart — ASQ", "https://asq.org/quality-resources/pareto"],
+      ["Control chart — ASQ", "https://asq.org/quality-resources/control-chart"],
+      ["Process capability — ASQ", "https://asq.org/quality-resources/process-capability"],
+      ["Lean — ASQ", "https://asq.org/quality-resources/lean"],
+      ["Process capability — NIST/SEMATECH e-Handbook of Statistical Methods", "https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm"],
+      ["Control chart basics — NIST/SEMATECH e-Handbook of Statistical Methods", "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm"]
     ],
     "lean-six-sigma-practice-test": [
       ["PDCA cycle — ASQ", "https://asq.org/quality-resources/pdca-cycle"],
