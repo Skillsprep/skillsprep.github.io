@@ -343,7 +343,18 @@
   var grid = $("#grid");
   if (grid) {
     var cards = $$(".post-card", grid), chips = $$(".chip"), input = $("#searchInput"), form = $("#searchForm");
-    var title = $("#gridTitle"), sub = $("#gridSub"), empty = $("#emptyState");
+    var title = $("#gridTitle"), sub = $("#gridSub"), empty = $("#emptyState"), status = $("#searchStatus");
+    var statusTimer = null;
+    // Screen-reader announcement of the result count / empty state / category. Typing is debounced so
+    // it is not read out on every keystroke; chip clicks and form submits announce immediately.
+    var announce = function (shown, delay) {
+      if (!status) return;
+      var msg = shown === 0
+        ? "No results" + (state.q ? " for “" + state.q + "”" : "") + (state.cat !== "All" ? " in " + state.cat : "") + ". Try a different keyword or category."
+        : shown + (shown === 1 ? " result" : " results") + (state.q ? " for “" + state.q + "”" : "") + (state.cat !== "All" ? " in " + state.cat : ", all categories");
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(function () { status.textContent = msg; }, delay);
+    };
     var params = new URLSearchParams(window.location.search);
     var state = { cat: params.get("cat") || "All", q: (params.get("q") || "").trim() };
     if (!chips.some(function (c) { return c.getAttribute("data-cat") === state.cat; })) state.cat = "All";
@@ -363,8 +374,9 @@
       });
       chips.forEach(function (c) { var on = c.getAttribute("data-cat") === state.cat; c.classList.toggle("active", on); c.setAttribute("aria-pressed", String(on)); });
       title.textContent = state.cat === "All" ? "All guides" : state.cat + " guides";
-      sub.textContent = q ? "Results for “" + state.q + "” — " + shown + (shown === 1 ? " guide" : " guides") : "Hand-written study notes with interactive practice quizzes.";
+      sub.textContent = q ? shown + (shown === 1 ? " result" : " results") + " for “" + state.q + "”" : "Hand-written study notes with interactive practice quizzes.";
       empty.hidden = shown !== 0;
+      if (updateUrl) announce(shown, updateUrl === "typing" ? 600 : 50);
       if (updateUrl) {
         var p = new URLSearchParams();
         if (state.q) p.set("q", state.q);
@@ -373,7 +385,7 @@
       }
     };
     chips.forEach(function (c) { c.addEventListener("click", function () { state.cat = c.getAttribute("data-cat"); apply(true); }); });
-    input.addEventListener("input", function () { state.q = input.value.trim(); apply(true); });
+    input.addEventListener("input", function () { state.q = input.value.trim(); apply("typing"); });
     form.addEventListener("submit", function (e) { e.preventDefault(); state.q = input.value.trim(); apply(true); $("#guides").scrollIntoView({ behavior: SMOOTH }); });
     apply(false);
     if (state.q || state.cat !== "All") { var g = $("#guides"); if (g && !window.location.hash) setTimeout(function () { g.scrollIntoView(); }, 0); }
