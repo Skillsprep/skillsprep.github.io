@@ -409,6 +409,7 @@ function homePage() {
   <div class="container">
     <h2 class="section-title" id="gridTitle">All guides</h2>
     <p class="section-sub" id="gridSub">Hand-written study notes with interactive practice quizzes.</p>
+    <p class="visually-hidden" id="searchStatus" role="status" aria-live="polite" aria-atomic="true"></p>
     <div class="chip-row" id="chips" role="group" aria-label="Filter by category">
       <button type="button" class="chip active" data-cat="All" aria-pressed="true">All</button>
       ${CATS.map((c) => `<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("\n      ")}
