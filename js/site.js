@@ -38,17 +38,57 @@
   /* ---------- share button ---------- */
   var shareBtn = $("#shareBtn");
   if (shareBtn) {
+    var shareLabel = shareBtn.textContent, shareTimer = null;
+    // Polite live region so screen-reader users hear the result, not just see the label change.
+    var shareStatus = document.createElement("span");
+    shareStatus.className = "visually-hidden";
+    shareStatus.setAttribute("role", "status");
+    shareBtn.insertAdjacentElement("afterend", shareStatus);
+    var shareDone = function (label, announce) {
+      shareBtn.textContent = label;
+      shareStatus.textContent = announce;
+      clearTimeout(shareTimer);
+      shareTimer = setTimeout(function () { shareBtn.textContent = shareLabel; shareStatus.textContent = ""; }, 2000);
+    };
+    // Old-browser / insecure-context fallback: copy through a temporary textarea.
+    var legacyCopy = function (text) {
+      var ta = document.createElement("textarea"), ok = false;
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;";
+      document.body.appendChild(ta);
+      try { ta.select(); ta.setSelectionRange(0, text.length); ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    };
+    // Last resort: show the link so it can be copied by hand.
+    var showManually = function (text) {
+      shareDone(shareLabel, "Could not copy automatically. The link is shown so you can copy it.");
+      try { window.prompt("Copy this link:", text); } catch (e) {}
+    };
+    var copyLink = function (text) {
+      var copied = function () { shareDone("Copied!", "Link copied to clipboard."); };
+      var fallback = function () { if (legacyCopy(text)) copied(); else showManually(text); };
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(copied, fallback);
+          return;
+        }
+      } catch (e) { /* fall through to the legacy path */ }
+      fallback();
+    };
     shareBtn.addEventListener("click", function () {
       var url = shareBtn.getAttribute("data-url");
       var title = shareBtn.getAttribute("data-title");
       if (navigator.share) {
-        navigator.share({ title: title, url: url }).catch(function () {});
+        var p;
+        try { p = navigator.share({ title: title, url: url }); } catch (e) { copyLink(url); return; }
+        if (p && typeof p.catch === "function") {
+          // A cancelled share sheet is not an error; any other failure falls back to copying.
+          p.catch(function (err) { if (!err || err.name !== "AbortError") copyLink(url); });
+        }
       } else {
-        navigator.clipboard.writeText(url).then(function () {
-          var oldText = shareBtn.textContent;
-          shareBtn.textContent = "Copied!";
-          setTimeout(function () { shareBtn.textContent = oldText; }, 2000);
-        });
+        copyLink(url);
       }
     });
   }
