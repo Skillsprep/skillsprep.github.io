@@ -12,6 +12,9 @@ module.exports = {
   lastReviewed: "2026-10-18",
   // Date shown as "Last updated" on the Privacy page only (kept separate so it doesn't claim guides were re-reviewed).
   privacyUpdated: "2026-11-28",
+  // Homepage category filter: these six chips show first; every other category sits behind "More categories".
+  // Reorder from Search Console / AdSense page data when you have it. Each name must match a guide's category (the build checks).
+  featuredCategories: ["Excel", "Python", "SQL", "Power BI", "Generative AI", "Project Management"],
   // Old hash-style links (#/post/<old-slug>) are redirected to the new pages.
   legacySlugs: {
     "excel-assessment-guide": "excel-study-guide",
