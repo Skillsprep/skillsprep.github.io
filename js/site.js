@@ -339,12 +339,22 @@
   });
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
-  /* ---------- home page: search + category filter ---------- */
+  /* ---------- home page: search (suggestions, highlighting) + category filter ---------- */
   var grid = $("#grid");
   if (grid) {
-    var cards = $$(".post-card", grid), chips = $$(".chip"), input = $("#searchInput"), form = $("#searchForm");
+    var cards = $$(".post-card", grid), chips = $$(".chip[data-cat]"), input = $("#searchInput"), form = $("#searchForm");
     var title = $("#gridTitle"), sub = $("#gridSub"), empty = $("#emptyState"), status = $("#searchStatus");
+    var clearBtn = $("#searchClear"), sugBox = $("#searchSuggest"), moreBtn = $("#chipMore"), moreRow = $("#chipsMore");
+    var emptyMsg = $("#emptyMsg"), emptyReset = $("#emptyReset");
     var statusTimer = null;
+    var params = new URLSearchParams(window.location.search);
+    var state = { cat: params.get("cat") || "All", q: (params.get("q") || "").trim() };
+    if (!chips.some(function (c) { return c.getAttribute("data-cat") === state.cat; })) state.cat = "All";
+    input.value = state.q;
+    var DEFAULT_SUB = sub.textContent;
+    var reEsc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); };
+    var tokens = function (q) { return q.toLowerCase().split(/\s+/).filter(Boolean); };
+
     // Screen-reader announcement of the result count / empty state / category. Typing is debounced so
     // it is not read out on every keystroke; chip clicks and form submits announce immediately.
     var announce = function (shown, delay) {
@@ -355,27 +365,47 @@
       clearTimeout(statusTimer);
       statusTimer = setTimeout(function () { status.textContent = msg; }, delay);
     };
-    var params = new URLSearchParams(window.location.search);
-    var state = { cat: params.get("cat") || "All", q: (params.get("q") || "").trim() };
-    if (!chips.some(function (c) { return c.getAttribute("data-cat") === state.cat; })) state.cat = "All";
-    input.value = state.q;
+
+    // Highlight matched words in a card's title and description (text nodes only, never innerHTML from input).
+    cards.forEach(function (c) { $$("[data-hl]", c).forEach(function (el) { el._orig = el.textContent; }); });
+    var paint = function (el, re) {
+      el.textContent = "";
+      if (!re) { el.textContent = el._orig; return; }
+      el._orig.split(re).forEach(function (part, i) {
+        if (!part) return;
+        if (i % 2) { var m = document.createElement("mark"); m.textContent = part; el.appendChild(m); }
+        else el.appendChild(document.createTextNode(part));
+      });
+    };
+
+    var setMoreOpen = function (open) {
+      if (!moreBtn || !moreRow) return;
+      moreRow.hidden = !open;
+      moreBtn.setAttribute("aria-expanded", String(open));
+      moreBtn.firstChild.textContent = open ? "Fewer categories" : "More categories";
+    };
+
     var apply = function (updateUrl) {
-      var q = state.q.toLowerCase(), shown = 0;
+      var toks = tokens(state.q), shown = 0;
+      var re = toks.length ? new RegExp("(" + toks.map(reEsc).join("|") + ")", "gi") : null;
       cards.forEach(function (c) {
-        var ok = (state.cat === "All" || c.getAttribute("data-cat") === state.cat) && (!q || c.getAttribute("data-search").indexOf(q) !== -1);
-        c.hidden = !ok; 
+        var hay = c.getAttribute("data-search");
+        var ok = (state.cat === "All" || c.getAttribute("data-cat") === state.cat) && toks.every(function (t) { return hay.indexOf(t) !== -1; });
+        c.hidden = !ok;
         if (ok) {
           shown++;
-          // Trigger animation reflow
-          c.style.animation = 'none';
-          c.offsetHeight; /* trigger reflow */
-          c.style.animation = null; 
+          $$("[data-hl]", c).forEach(function (el) { paint(el, re); });
+          c.style.animation = "none"; c.offsetHeight; c.style.animation = null; // replay the fade-in
         }
       });
       chips.forEach(function (c) { var on = c.getAttribute("data-cat") === state.cat; c.classList.toggle("active", on); c.setAttribute("aria-pressed", String(on)); });
-      title.textContent = state.cat === "All" ? "All guides" : state.cat + " guides";
-      sub.textContent = q ? shown + (shown === 1 ? " result" : " results") + " for “" + state.q + "”" : "Hand-written study notes with interactive practice quizzes.";
+      // A category chosen from the hidden row (e.g. via ?cat=) keeps that row open so the active chip is visible.
+      if (moreRow && state.cat !== "All" && $(".chip[data-cat=\"" + state.cat.replace(/"/g, '\\"') + "\"]", moreRow)) setMoreOpen(true);
+      title.textContent = state.cat === "All" ? "All learning resources" : state.cat + " resources";
+      sub.textContent = state.q ? shown + (shown === 1 ? " result" : " results") + " for “" + state.q + "”" : DEFAULT_SUB;
       empty.hidden = shown !== 0;
+      if (emptyMsg) emptyMsg.textContent = "Nothing matches" + (state.q ? " “" + state.q + "”" : " this filter") + (state.cat !== "All" ? " in " + state.cat : "") + ". Check the spelling, try a broader word, or pick a subject below.";
+      if (clearBtn) clearBtn.hidden = !input.value;
       if (updateUrl) announce(shown, updateUrl === "typing" ? 600 : 50);
       if (updateUrl) {
         var p = new URLSearchParams();
@@ -384,9 +414,70 @@
         try { window.history.replaceState(null, "", window.location.pathname + (p.toString() ? "?" + p.toString() : "") + window.location.hash); } catch (e) { /* ignore */ }
       }
     };
+    var toGrid = function () { var g = $("#guides"); if (g) g.scrollIntoView({ behavior: SMOOTH, block: "start" }); };
+
+    /* suggestions: subjects, guide titles and skills, all built from the cards already on the page (no external API) */
+    var index = [], seen = {};
+    var addSug = function (type, label, extra) { var k = type + "|" + label.toLowerCase(); if (seen[k]) return; seen[k] = 1; var o = { type: type, label: label }; for (var x in extra) o[x] = extra[x]; index.push(o); };
+    chips.forEach(function (c) { var v = c.getAttribute("data-cat"); if (v !== "All") addSug("Subject", v, {}); });
+    cards.forEach(function (c) { addSug(c.classList.contains("rc-test") ? "Practice test" : "Guide", c.getAttribute("data-title") || "", { href: c.getAttribute("href") }); });
+    cards.forEach(function (c) { (c.getAttribute("data-kw") || "").split("|").filter(Boolean).forEach(function (k) { addSug("Skill", k, {}); }); });
+    var sugItems = [], active = -1;
+    var closeSug = function () { sugBox.hidden = true; sugBox.textContent = ""; sugItems = []; active = -1; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); };
+    var setActive = function (i) {
+      var opts = $$("[role=option]", sugBox);
+      opts.forEach(function (o, j) { o.setAttribute("aria-selected", String(j === i)); });
+      active = i;
+      if (i >= 0 && opts[i]) { input.setAttribute("aria-activedescendant", opts[i].id); opts[i].scrollIntoView({ block: "nearest" }); }
+      else input.removeAttribute("aria-activedescendant");
+    };
+    var renderSug = function () {
+      var toks = tokens(input.value);
+      if (!toks.length) { closeSug(); return; }
+      var re = new RegExp("(" + toks.map(reEsc).join("|") + ")", "gi");
+      sugItems = index.map(function (it) {
+        var l = it.label.toLowerCase();
+        if (!toks.every(function (t) { return l.indexOf(t) !== -1; })) return null;
+        var q = toks.join(" "), score = l.indexOf(q) === 0 ? 0 : (" " + l).indexOf(" " + toks[0]) !== -1 ? 1 : 2;
+        return { it: it, score: score + (it.type === "Subject" ? 0 : it.type === "Skill" ? 0.2 : 0.1) };
+      }).filter(Boolean).sort(function (a, b) { return a.score - b.score || a.it.label.length - b.it.label.length; }).slice(0, 7).map(function (x) { return x.it; });
+      sugBox.textContent = ""; active = -1;
+      if (!sugItems.length) { closeSug(); return; }
+      sugItems.forEach(function (it, i) {
+        var li = document.createElement("li");
+        li.id = "sug-" + i; li.setAttribute("role", "option"); li.setAttribute("aria-selected", "false");
+        var lab = document.createElement("span"); lab.className = "sug-label"; lab._orig = it.label; paint(lab, re);
+        var ty = document.createElement("span"); ty.className = "sug-type"; ty.textContent = it.type;
+        li.appendChild(lab); li.appendChild(ty);
+        li.addEventListener("mousedown", function (e) { e.preventDefault(); choose(it); });
+        sugBox.appendChild(li);
+      });
+      sugBox.hidden = false; input.setAttribute("aria-expanded", "true");
+    };
+    var choose = function (it) {
+      closeSug();
+      if (it.href) { window.location.href = it.href; return; }
+      if (it.type === "Subject") { state.cat = it.label; state.q = ""; input.value = ""; }
+      else { input.value = it.label; state.q = it.label; }
+      apply(true); toGrid();
+    };
+
+    input.addEventListener("input", function () { state.q = input.value.trim(); apply("typing"); renderSug(); });
+    input.addEventListener("focus", function () { if (input.value) renderSug(); });
+    input.addEventListener("blur", function () { setTimeout(closeSug, 120); });
+    input.addEventListener("keydown", function (e) {
+      var open = !sugBox.hidden && sugItems.length;
+      if (e.key === "ArrowDown") { if (!open) renderSug(); if (sugItems.length) { e.preventDefault(); setActive((active + 1) % sugItems.length); } }
+      else if (e.key === "ArrowUp" && open) { e.preventDefault(); setActive(active <= 0 ? sugItems.length - 1 : active - 1); }
+      else if (e.key === "Enter" && open && active >= 0) { e.preventDefault(); choose(sugItems[active]); }
+      else if (e.key === "Escape") { if (open) { e.preventDefault(); closeSug(); } else if (input.value) { e.preventDefault(); input.value = ""; state.q = ""; apply(true); } }
+    });
+    if (clearBtn) clearBtn.addEventListener("click", function () { input.value = ""; state.q = ""; closeSug(); apply(true); input.focus(); });
+    form.addEventListener("submit", function (e) { e.preventDefault(); closeSug(); state.q = input.value.trim(); apply(true); toGrid(); });
     chips.forEach(function (c) { c.addEventListener("click", function () { state.cat = c.getAttribute("data-cat"); apply(true); }); });
-    input.addEventListener("input", function () { state.q = input.value.trim(); apply("typing"); });
-    form.addEventListener("submit", function (e) { e.preventDefault(); state.q = input.value.trim(); apply(true); $("#guides").scrollIntoView({ behavior: SMOOTH }); });
+    if (moreBtn) moreBtn.addEventListener("click", function () { setMoreOpen(moreRow.hidden); });
+    $$("[data-try]", empty).forEach(function (b) { b.addEventListener("click", function () { state.cat = b.getAttribute("data-try"); state.q = ""; input.value = ""; apply(true); }); });
+    if (emptyReset) emptyReset.addEventListener("click", function () { state.cat = "All"; state.q = ""; input.value = ""; apply(true); input.focus(); });
     apply(false);
     if (state.q || state.cat !== "All") { var g = $("#guides"); if (g && !window.location.hash) setTimeout(function () { g.scrollIntoView(); }, 0); }
   }
@@ -641,6 +732,9 @@ document.querySelectorAll(".mock-hint").forEach(hint => {
       correctAttempts += correctCount;
 
       const cardClone = card.cloneNode(true);
+      // the original card may be filtered/highlighted by a ?q= search; the dashboard copy should be plain and visible
+      cardClone.removeAttribute("hidden");
+      cardClone.querySelectorAll("mark").forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
       // update action button text
       const btn = cardClone.querySelector(".btn");
       if (btn) btn.textContent = "Resume Learning";

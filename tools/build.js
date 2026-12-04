@@ -196,6 +196,10 @@ const posts = POSTS.map(withExtras).map((p, idx) => {
   return { ...p, idx, bankId, bankKey, sections, published: isoDate(p.date), reviewed: p.reviewed || cfg.lastReviewed, readTime, url: `guides/${p.slug}/`, sources: cfg.sources[p.slug] || [] };
 });
 const CATS = [...new Set(posts.map((p) => p.category))].filter(c => c !== "Getting started" && c !== "Getting Started");
+// Homepage chips: the featured six first, the rest behind "More categories" (every category stays reachable).
+const FEATURED = (cfg.featuredCategories || []).filter((c) => CATS.includes(c));
+if (FEATURED.length !== (cfg.featuredCategories || []).length) throw new Error("featuredCategories names a category with no guides");
+const MORE_CATS = CATS.filter((c) => !FEATURED.includes(c));
 const inlineQs = posts.reduce((n, p) => n + (p.sections.map((s) => s.body).join("").match(/data-quiz/g) || []).length, 0);
 const TOTAL_QS = inlineQs + Object.values(BANKS).reduce((n, b) => n + b.length, 0);
 // Single source of truth for every site-wide number shown on the homepage, About page and Practice Tests hub.
@@ -324,28 +328,75 @@ function getQuestionCount(p) {
   return inline;
 }
 
+/* Subject icons: small inline SVGs (24x24, stroke = currentColor) so cards need no image downloads. */
+const ICON_PATHS = {
+  "Excel": '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
+  "Google Sheets": '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 12h8v6H8zM8 15h8M12 12v6"/>',
+  "Python": '<path d="m4 17 6-5-6-5"/><path d="M12 19h8"/>',
+  "JavaScript": '<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/>',
+  "SQL": '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  "Power BI": '<path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/>',
+  "Git": '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 5.5"/>',
+  "Developer Skills": '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m7 10 3 2-3 2M13 15h4"/>',
+  "Project Management": '<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9zM9 12l2 2 4-4"/>',
+  "Marketing": '<path d="M3 11v3a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+  "PowerPoint": '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8M7 13l3-3 2 2 4-4"/>',
+  "Generative AI": '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  "AI": '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4z"/>',
+  "Lean Six Sigma": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  "Getting Started": '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'
+};
+const subjectIcon = (cat, size = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[cat] || ICON_PATHS["Getting Started"]}</svg>`;
+// Related keywords per subject: searchable, and offered as "Skill" suggestions in the homepage search box.
+const SUBJECT_KEYWORDS = {
+  "Excel": ["XLOOKUP", "VLOOKUP", "Pivot tables", "Spreadsheet formulas", "Conditional formatting"],
+  "Google Sheets": ["QUERY function", "IMPORTRANGE", "Apps Script", "Spreadsheet formulas"],
+  "Python": ["List comprehensions", "Exceptions", "Generators", "Decorators", "Dataclasses", "Async"],
+  "JavaScript": ["Closures", "Promises", "Hoisting", "Arrow functions", "Async/await"],
+  "SQL": ["Joins", "GROUP BY", "Window functions", "Subqueries", "Databases"],
+  "Power BI": ["DAX measures", "Power Query", "Star schema", "PL-300", "Data visualisation"],
+  "Git": ["GitHub", "Branching", "Merge conflicts", "Rebase", "Version control"],
+  "Developer Skills": ["Command line", "JSON", "Regular expressions", "HTTP", "Debugging"],
+  "Project Management": ["Agile", "Scrum", "Risk management", "Stakeholders", "Critical path"],
+  "Marketing": ["SEO", "Digital marketing", "Analytics", "Email marketing", "Social media"],
+  "PowerPoint": ["Slide design", "Presentations", "Slide master", "Animations"],
+  "Generative AI": ["Copilot", "Microsoft 365 Copilot", "Prompt engineering", "LLMs"],
+  "AI": ["Prompting", "AI ethics", "EU AI Act", "NIST AI RMF", "Data privacy"],
+  "Lean Six Sigma": ["DMAIC", "5 Whys", "PDCA", "Fishbone diagram", "Control charts", "Process improvement"],
+  "Getting Started": ["LinkedIn skill assessments"]
+};
+const shortTitle = (p) => p.title.replace(/:.*/, "");
+const ICON_SM = {
+  level: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 20v-6M12 20V9M18 20V4"/></svg>',
+  time: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  qs: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>',
+  arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+};
+
 function card(p, prefix) {
   const qCount = getQuestionCount(p);
   const isTest = /practice-test/.test(p.slug);
-  const difficulty = isTest ? "Intermediate - Advanced" : p.category === "Getting Started" ? "All levels" : "Beginner - Intermediate";
+  const difficulty = isTest ? "Intermediate – Advanced" : p.category === "Getting Started" ? "All levels" : "Beginner – Intermediate";
   const actionText = isTest ? "Start Practice Test" : p.category === "Getting Started" ? "Read Guide" : "Start Learning";
-  const timeLabel = p.readTime;
-  
+  const kws = SUBJECT_KEYWORDS[p.category] || [];
+  // Searchable text: title (incl. subtitle), excerpt, subject, related keywords and section headings (the skills each guide covers).
+  const searchText = [p.title, p.excerpt, p.category, kws.join(" "), p.sections.map((s) => stripTags(s.h)).join(" ")].join(" ").toLowerCase();
   // Full practice tests carry a bookmark storage key (the bank id) so the dashboard can list their bookmarks.
   const bmAttr = p.bankId ? ` data-bmkey="${p.bankId}"` : "";
-  return `<a class="post-card" href="${prefix}${p.url}"${bmAttr} data-cat="${esc(p.category)}" data-search="${esc((p.title + " " + p.excerpt + " " + p.category).toLowerCase())}">
-        <div class="thumb" style="background:${p.gradient}" aria-hidden="true">${p.icon}</div>
-        <div class="body">
-          <div class="cat">${esc(p.category)}</div>
-          <h3>${esc(p.title.replace(/:.*/, ''))}</h3>
-          <p class="excerpt">${esc(p.excerpt)}</p>
-          <div class="card-details">
-            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> ${difficulty}</span>
-            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> ${esc(timeLabel)}</span>
-            ${qCount > 0 ? `<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg> ${qCount} Questions</span>` : ''}
-          </div>
-          <div class="meta"><span class="btn btn-outline" style="width:100%">${actionText}</span></div>
+  return `<a class="post-card rc${isTest ? " rc-test" : ""}" href="${prefix}${p.url}"${bmAttr} data-cat="${esc(p.category)}" data-title="${esc(shortTitle(p))}" data-kw="${esc(kws.join("|"))}" data-search="${esc(searchText)}">
+        <div class="rc-top">
+          <span class="rc-icon">${subjectIcon(p.category)}</span>
+          <span class="cat">${esc(p.category)}</span>
+          ${isTest ? '<span class="rc-badge">Full assessment</span>' : ""}
         </div>
+        <h3 data-hl>${esc(shortTitle(p))}</h3>
+        <p class="excerpt" data-hl>${esc(p.excerpt)}</p>
+        <ul class="rc-meta">
+          <li>${ICON_SM.level}<span class="visually-hidden">Difficulty: </span>${difficulty}</li>
+          <li>${ICON_SM.time}${esc(p.readTime)}</li>
+          ${qCount > 0 ? `<li>${ICON_SM.qs}${qCount} questions</li>` : ""}
+        </ul>
+        <span class="btn rc-action">${actionText} ${ICON_SM.arrow}</span>
       </a>`;
 }
 
@@ -354,25 +405,30 @@ function homePage() {
   const redirect = `<script>(function(){var h=location.hash;if(h.indexOf("#/")!==0)return;var m=${legacy},p=h.slice(2).split("/");var t=null;if(p[0]==="post"&&m[p[1]])t="guides/"+m[p[1]]+"/";else if(p[0]==="about")t="about/";else if(p[0]==="contact")t="contact/";if(t)location.replace(t);})();</script>\n`;
   const tests = posts.filter((p) => /practice-test/.test(p.slug));
   const body = `
-<section class="hero">
+<section class="hero hero-v2">
   <div class="container">
+    <p class="hero-eyebrow">Free study guides · Practice tests · No sign-up</p>
     <h1>Build Skills. Test Knowledge. <span>Grow Your Career.</span></h1>
-    <p>Explore practical study guides, improve your technical knowledge and prepare for real-world skills assessments.</p>
+    <p class="hero-lead">Concept-first study guides and explained practice questions for Excel, SQL, Python, Power BI, AI and more — learn the “why” behind every answer.</p>
     <div class="hero-actions">
-      <a href="#guides" class="btn">Explore Study Guides</a>
-      <a href="practice-tests/" class="btn btn-outline" style="background:#fff">Start Practice Tests</a>
+      <a href="#guides" class="btn btn-lg">Explore Learning Resources</a>
+      <a href="practice-tests/" class="btn btn-lg btn-ghost">Practice Tests</a>
     </div>
-    <form class="search-bar" id="searchForm" role="search" action="./" method="get" style="margin-top: 30px;">
-      <label for="searchInput" class="visually-hidden">Search guides</label>
-      <input type="search" id="searchInput" name="q" placeholder="Search Excel, Python, SQL, Power BI, Generative AI..." autocomplete="off">
-      <button type="submit">Search</button>
+    <form class="search-bar sp-search" id="searchForm" role="search" action="./" method="get">
+      <label for="searchInput" class="visually-hidden">Search by subject, skill, guide title or keyword</label>
+      <svg class="sp-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="searchInput" name="q" placeholder="Search skills or guides…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchSuggest" aria-describedby="searchHint">
+      <button type="button" class="sp-search-clear" id="searchClear" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <button type="submit" class="sp-search-go">Search</button>
+      <ul class="sp-suggest" id="searchSuggest" role="listbox" aria-label="Search suggestions" hidden></ul>
     </form>
-    <div class="stats">
-      <div class="stat"><b>${STATS.guides}</b><small>Study Guides</small></div>
-      <div class="stat"><b>${STATS.questions}</b><small>Practice Questions</small></div>
-      <div class="stat"><b>${STATS.categories}</b><small>Skill Categories</small></div>
-      <div class="stat"><b>${STATS.assessments}</b><small>Full-Length Assessments</small></div>
-    </div>
+    <p class="sp-search-hint" id="searchHint">Try “pivot tables”, “DAX” or “closures”. Use ↑ ↓ to pick a suggestion.</p>
+    <dl class="hero-stats">
+      <div class="hero-stat"><dt>Study Guides</dt><dd>${STATS.guides}</dd></div>
+      <div class="hero-stat"><dt>Practice Questions</dt><dd>${STATS.questions}</dd></div>
+      <div class="hero-stat"><dt>Skill Categories</dt><dd>${STATS.categories}</dd></div>
+      <div class="hero-stat"><dt>Full-Length Assessments</dt><dd>${STATS.assessments}</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -407,20 +463,31 @@ function homePage() {
 
 <section class="section" id="guides">
   <div class="container">
-    <h2 class="section-title" id="gridTitle">All guides</h2>
+    <h2 class="section-title" id="gridTitle">All learning resources</h2>
     <p class="section-sub" id="gridSub">Hand-written study notes with interactive practice quizzes.</p>
     <p class="visually-hidden" id="searchStatus" role="status" aria-live="polite" aria-atomic="true"></p>
-    <div class="chip-row" id="chips" role="group" aria-label="Filter by category">
-      <button type="button" class="chip active" data-cat="All" aria-pressed="true">All</button>
-      ${CATS.map((c) => `<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("\n      ")}
+    <div class="chip-wrap" role="group" aria-label="Filter by category">
+      <div class="chip-row" id="chips">
+        <button type="button" class="chip active" data-cat="All" aria-pressed="true">All</button>
+        ${FEATURED.map((c) => `<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("\n        ")}
+        <button type="button" class="chip chip-more" id="chipMore" aria-expanded="false" aria-controls="chipsMore"><span>More categories</span> <span class="chip-count">${MORE_CATS.length}</span></button>
+      </div>
+      <div class="chip-row chip-extra" id="chipsMore" hidden>
+        ${MORE_CATS.map((c) => `<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("\n        ")}
+      </div>
     </div>
     <div class="post-grid" id="grid">
       ${posts.map((p) => card(p, "")).join("\n      ")}
     </div>
     <div class="empty-state" id="emptyState" hidden>
-      <div class="big" aria-hidden="true">🔍</div>
+      <div class="empty-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg></div>
       <h3>No guides found</h3>
-      <p>Try a different keyword or category.</p>
+      <p id="emptyMsg">Try a different keyword or category.</p>
+      <div class="empty-try">
+        <span>Popular subjects:</span>
+        ${FEATURED.slice(0, 4).map((c) => `<button type="button" class="chip" data-try="${esc(c)}">${esc(c)}</button>`).join("\n        ")}
+      </div>
+      <button type="button" class="btn btn-outline" id="emptyReset">Clear search and filters</button>
     </div>
   </div>
 </section>
