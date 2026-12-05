@@ -1,0 +1,33 @@
+name: IndexNow (Bing, Yandex and others)
+
+# After GitHub Pages publishes the site, tell IndexNow search engines which pages are new or changed.
+on:
+  page_build:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Submit every URL in sitemap.xml (not just changed ones)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event.build.status == 'built'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Wait until the key file is live
+        run: |
+          KEY=$(ls | grep -E '^[0-9a-f]{32}\.txt$' | head -1)
+          for i in $(seq 1 30); do
+            if [ "$(curl -s "https://skillsprep.github.io/$KEY")" = "${KEY%.txt}" ]; then echo "Key is live"; exit 0; fi
+            sleep 10
+          done
+          echo "Key file not reachable yet"; exit 1
+      - name: Submit URLs
+        run: python3 tools/indexnow.py ${{ inputs.all && '--all' || '' }}
