@@ -55,17 +55,74 @@
   <h1>Practice Projects with Downloadable Data</h1>
   <div class="meta"><span>3 projects</span><span>Free to download</span></div>
 </div></section>
+<section class="proj-section" aria-label="Projects">
+  <div class="container">
+    <div class="proj-grid">
+      <article class="proj-card">
+        <div class="rc-top">
+          <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span>
+          <span class="cat">Project 1</span>
+        </div>
+        <h3><a href="sales-cleanup-excel-sheets/">Clean and Analyse a Messy Sales File</a></h3>
+        <p class="excerpt">Download a deliberately messy synthetic sales CSV, clean it, then calculate totals, a regional breakdown, a monthly pivot and a chart. Includes an answer key.</p>
+        <dl class="exam-stats">
+          <div class="exam-stat"><dt>Difficulty</dt><dd>Beginner to intermediate</dd></div>
+          <div class="exam-stat"><dt>Tools</dt><dd>Excel or Google Sheets</dd></div>
+          <div class="exam-stat"><dt>Time</dt><dd>About 1 to 2 hours (estimate)</dd></div>
+          <div class="exam-stat"><dt>Dataset</dt><dd>1 file</dd></div>
+        </dl>
+        <div class="proj-files"><span>Download:</span> <a href="data/sales_raw.csv" download>sales_raw.csv</a></div>
+        <div class="exam-actions">
+          <a class="btn" href="sales-cleanup-excel-sheets/#tasks">Instructions</a>
+          <a class="btn btn-outline" href="sales-cleanup-excel-sheets/#answer-key">Answer key</a>
+        </div>
+      </article>
+      <article class="proj-card">
+        <div class="rc-top">
+          <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+          <span class="cat">Project 2</span>
+        </div>
+        <h3><a href="shop-sql-queries/">Answer Business Questions with SQL</a></h3>
+        <p class="excerpt">Load a small synthetic shop database into SQLite and write eight queries: joins, aggregation, a LEFT JOIN anti-join, HAVING and a window function. Includes tested solutions.</p>
+        <dl class="exam-stats">
+          <div class="exam-stat"><dt>Difficulty</dt><dd>Intermediate</dd></div>
+          <div class="exam-stat"><dt>Tools</dt><dd>SQL (SQLite)</dd></div>
+          <div class="exam-stat"><dt>Time</dt><dd>About 1 to 2 hours (estimate)</dd></div>
+          <div class="exam-stat"><dt>Dataset</dt><dd>1 file</dd></div>
+        </dl>
+        <div class="proj-files"><span>Download:</span> <a href="data/shop.sql" download>shop.sql</a></div>
+        <div class="exam-actions">
+          <a class="btn" href="shop-sql-queries/#tasks">Instructions</a>
+          <a class="btn btn-outline" href="shop-sql-queries/#tasks">Answer key (solutions in each task)</a>
+        </div>
+      </article>
+      <article class="proj-card">
+        <div class="rc-top">
+          <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/></svg></span>
+          <span class="cat">Project 3</span>
+        </div>
+        <h3><a href="power-bi-sales-model/">Build a Star Schema and DAX Measures in Power BI</a></h3>
+        <p class="excerpt">Load four synthetic CSV tables into Power BI Desktop, model them as a star schema with a date table, write three DAX measures and build a one-page report. Includes expected values.</p>
+        <dl class="exam-stats">
+          <div class="exam-stat"><dt>Difficulty</dt><dd>Intermediate</dd></div>
+          <div class="exam-stat"><dt>Tools</dt><dd>Power BI Desktop</dd></div>
+          <div class="exam-stat"><dt>Time</dt><dd>About 2 hours (estimate)</dd></div>
+          <div class="exam-stat"><dt>Dataset</dt><dd>4 files</dd></div>
+        </dl>
+        <div class="proj-files"><span>Download:</span> <a href="data/orders.csv" download>orders.csv</a> <a href="data/products.csv" download>products.csv</a> <a href="data/customers.csv" download>customers.csv</a> <a href="data/dim_date.csv" download>dim_date.csv</a></div>
+        <div class="exam-actions">
+          <a class="btn" href="power-bi-sales-model/#tasks">Instructions</a>
+          <a class="btn btn-outline" href="power-bi-sales-model/#expected-values">Answer key</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 <div class="container article-wrap">
   <article class="article-body">
     <p class="note"><b>Unofficial study resource.</b> These projects are independent practice material, not official content from any software vendor.</p>
     <p class="lead">Reading about a skill is not the same as using it. Each project gives you a dataset to download, a set of tasks, and an answer key so you can check your work.</p>
     <div class="callout"><b>Synthetic data</b> Every file is generated by a seeded script (<code>tools/make_data.py</code> in the site's repository). It describes no real company, person or sale.</div>
-    <table>
-      <tr><th>Project</th><th>Tool</th><th>Level</th><th>Files</th></tr>
-      <tr><td><a href="sales-cleanup-excel-sheets/">Clean and Analyse a Messy Sales File</a></td><td>Excel or Google Sheets</td><td>Beginner to intermediate</td><td>1</td></tr>
-      <tr><td><a href="shop-sql-queries/">Answer Business Questions with SQL</a></td><td>SQL (SQLite)</td><td>Intermediate</td><td>1</td></tr>
-      <tr><td><a href="power-bi-sales-model/">Build a Star Schema and DAX Measures in Power BI</a></td><td>Power BI Desktop</td><td>Intermediate</td><td>4</td></tr>
-    </table>
     <h2>How to use these projects</h2>
     <ol>
       <li>Download the data and read the task list.</li>
