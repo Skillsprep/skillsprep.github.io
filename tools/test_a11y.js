@@ -52,7 +52,7 @@ const pages = [];
 (function walk(d) {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
     if ([".git", "tools", "node_modules", "css", "js", "assets", "data"].includes(e.name)) continue;
-    const p = path.join(d, e.name); e.isDirectory() ? walk(p) : e.name.endsWith(".html") && pages.push(p);
+    const p = path.join(d, e.name); e.isDirectory() ? walk(p) : e.name.endsWith(".html") && !/^google[0-9a-f]+\.html$/.test(e.name) && pages.push(p); // skip Search Console verification files
   }
 })(ROOT);
 const pageIssues = (html) => {

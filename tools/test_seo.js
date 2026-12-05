@@ -11,7 +11,7 @@ const pages = [];
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
     if ([".git", "tools", "node_modules", "css", "js", "assets", "data"].includes(e.name)) continue;
     const p = path.join(d, e.name);
-    if (e.isDirectory()) walk(p); else if (e.name.endsWith(".html")) pages.push(p);
+    if (e.isDirectory()) walk(p); else if (e.name.endsWith(".html") && !/^google[0-9a-f]+\.html$/.test(e.name)) pages.push(p); // Search Console verification files are not pages
   }
 })(ROOT);
 const rel = (f) => path.relative(ROOT, f).replace(/\\/g, "/");
