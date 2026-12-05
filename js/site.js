@@ -131,7 +131,18 @@
     $(".q-result", quiz).textContent = "";
     var b = $(".check-btn", quiz); b.textContent = "Check answer"; quiz.removeAttribute("data-checked");
   }
-  $$("[data-quiz]").forEach(function (quiz) {
+  // Guide quizzes save the latest result per question ("0" unanswered, "1" correct, "2" wrong) plus a last-activity time,
+  // so the homepage dashboard can show real progress. Keys: skillprep:quiz:<page path>, skillprep:last:<page path>.
+  var pagePath = window.location.pathname.replace(/^\/|\/$/g, "") + "/";
+  var inlineQuizzes = $$("[data-quiz]");
+  function saveInline(i, ok) {
+    if (pagePath === "/" || inlineQuizzes.length > 100) return;
+    var k = "skillprep:quiz:" + pagePath, cur = store(k) || "";
+    if (!/^[012]*$/.test(cur) || cur.length !== inlineQuizzes.length) cur = new Array(inlineQuizzes.length + 1).join("0");
+    store(k, cur.slice(0, i) + (ok ? "1" : "2") + cur.slice(i + 1));
+    store("skillprep:last:" + pagePath, String(Date.now()));
+  }
+  inlineQuizzes.forEach(function (quiz, qi) {
     var btn = $(".check-btn", quiz), out = $(".q-result", quiz);
     btn.addEventListener("click", function () {
       if (quiz.getAttribute("data-checked")) { resetQuiz(quiz); return; }
@@ -143,6 +154,7 @@
       $$("input", quiz).forEach(function (i) { i.disabled = true; });
       $(".q-explain", quiz).classList.add("show");
       out.textContent = ok ? "✓ Correct!" : "✗ Not quite — read the explanation below.";
+      saveInline(qi, ok);
       btn.textContent = "Try again";
       quiz.setAttribute("data-checked", "1");
     });
@@ -307,7 +319,12 @@
       if (!path || path === "/") path = box.getAttribute("data-key");
       var saveNote = "";
       if (mode === "all") {
-        try { localStorage.setItem("skillprep:progress:" + path, done + "," + score + "," + total); }
+        try {
+          localStorage.setItem("skillprep:progress:" + path, done + "," + score + "," + total);
+          // per-topic "correct/questions" in page order (names come from the homepage card's data-topics) + activity time
+          localStorage.setItem("skillprep:topics:" + path, topics.map(function (t) { var s = parts[t] || { ok: 0, n: 0 }; return s.ok + "/" + s.n; }).join(","));
+          localStorage.setItem("skillprep:last:" + path, String(Date.now()));
+        }
         catch (e) { saveNote = " · progress couldn't be saved (browser storage is blocked or full)"; }
       }
       var rows = order.map(function (p) {
@@ -338,6 +355,15 @@
     });
   });
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+  /* ---------- practice tests hub: show the saved best score on each assessment card ---------- */
+  $$("[data-best-key]").forEach(function (c) {
+    var v = store("skillprep:best:" + c.getAttribute("data-best-key")), box = $(".exam-best", c);
+    if (!box || v === null || v === "" || !isFinite(+v) || +v < 0 || +v > 100) return;
+    $("b", box).textContent = v + "%" + (+v >= 70 ? " · pass mark reached" : "");
+    box.classList.toggle("low", +v < 70);
+    box.hidden = false;
+  });
 
   /* ---------- home page: search (suggestions, highlighting) + category filter ---------- */
   var grid = $("#grid");
@@ -600,6 +626,9 @@ importInput.onchange = function(e) {
             if (key === "skillprep:cookie_consent") return val === "accepted" || val === "declined";
             if (key.indexOf("skillprep:best:") === 0) { var n = Number(val); return val !== "" && isFinite(n) && n >= 0 && n <= 100; }
             if (key.indexOf("skillprep:bm:") === 0) return /^[0-9a-f]{8}(,[0-9a-f]{8}){0,499}$/.test(val);
+            if (key.indexOf("skillprep:quiz:") === 0) return /^[012]{1,100}$/.test(val);
+            if (key.indexOf("skillprep:last:") === 0) return /^\d{10,13}$/.test(val);
+            if (key.indexOf("skillprep:topics:") === 0) return /^\d{1,3}\/\d{1,3}(,\d{1,3}\/\d{1,3}){0,24}$/.test(val);
             if (key.indexOf("skillprep:progress:") === 0) {
                 var m = /^(\d{1,5}),(\d{1,5}),(\d{1,5})$/.exec(val);
                 return !!m && +m[2] <= +m[1] && +m[1] <= +m[3];
@@ -652,6 +681,24 @@ progressContainer.appendChild(importLabel);
 
 
 
+// Reusable Export/Import pair (dashboard toolbar).
+window.SkillPrepSync = function () {
+    const wrap = document.createElement("div");
+    wrap.className = "progress-sync-ui dash-sync";
+    const eBtn = document.createElement("button");
+    eBtn.type = "button"; eBtn.className = "btn btn-sm"; eBtn.textContent = "Export";
+    eBtn.setAttribute("aria-label", "Export progress as a JSON file");
+    eBtn.onclick = exportBtn.onclick;
+    const iLabel = document.createElement("label");
+    iLabel.className = "btn btn-alt btn-sm"; iLabel.textContent = "Import"; iLabel.style.cursor = "pointer";
+    iLabel.title = "Import progress from a JSON file";
+    const iInput = document.createElement("input");
+    iInput.type = "file"; iInput.accept = ".json"; iInput.className = "visually-hidden"; iInput.setAttribute("aria-label", "Import progress from a JSON file");
+    iInput.onchange = importInput.onchange;
+    iLabel.appendChild(iInput); wrap.appendChild(eBtn); wrap.appendChild(iLabel);
+    return wrap;
+};
+
 // Since cloneNode doesn't clone events, a better way is to instantiate it per element.
 document.querySelectorAll(".mock-hint").forEach(hint => {
     const pContainer = document.createElement("div");
@@ -702,86 +749,135 @@ document.querySelectorAll(".mock-hint").forEach(hint => {
 })();
 
 (function() {
+  // Learning dashboard: everything here is computed from keys SkillPrep itself saved in this browser. No estimates, no placeholders.
   const dash = document.getElementById("dashboard");
   if (!dash) return;
-  const cards = document.querySelectorAll("#grid .post-card");
-  const dashGrid = document.getElementById("dashGrid");
-  const dashTotalQs = document.getElementById("dashTotalQs");
-  const dashAccuracy = document.getElementById("dashAccuracy");
-  const dashCompleted = document.getElementById("dashCompleted");
-  const clearDashBtn = document.getElementById("clearDashBtn");
-
-  let totalAttempts = 0;
-  let correctAttempts = 0;
-  let modulesStarted = 0;
-  let hasData = false;
+  const $id = (id) => document.getElementById(id);
+  const get = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const cards = Array.from(document.querySelectorAll("#grid .post-card"));
+  const items = [];
+  let totalAvailable = 0, hasData = false;
 
   cards.forEach(card => {
-    const link = card.getAttribute("href").replace("./", "").replace("../../", "");
+    const link = (card.getAttribute("href") || "").replace("./", "");
     if (!link) return;
-    const progressKey = "skillprep:progress:" + link;
-    let stored = null;
-    try { stored = localStorage.getItem(progressKey); } catch (e) {}
-    // Ignore (but never delete) entries that are not in the "answered,correct,total" format SkillPrep writes.
-    const pm = stored && /^(\d{1,5}),(\d{1,5}),(\d{1,5})$/.exec(stored);
-    if (pm && +pm[2] <= +pm[1] && +pm[1] <= +pm[3]) {
-      hasData = true;
-      modulesStarted++;
-      const [answeredCount, correctCount, totalCount] = [+pm[1], +pm[2], +pm[3]];
-      totalAttempts += answeredCount;
-      correctAttempts += correctCount;
-
-      const cardClone = card.cloneNode(true);
-      // the original card may be filtered/highlighted by a ?q= search; the dashboard copy should be plain and visible
-      cardClone.removeAttribute("hidden");
-      cardClone.querySelectorAll("mark").forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
-      // update action button text
-      const btn = cardClone.querySelector(".btn");
-      if (btn) btn.textContent = "Resume Learning";
-      dashGrid.appendChild(cardClone);
+    const total = +card.getAttribute("data-total") || 0;
+    totalAvailable += total;
+    const title = card.getAttribute("data-title") || (card.querySelector("h3") || {}).textContent || "Guide";
+    const it = { card, link, title, total, answered: 0, correct: 0, last: 0, topics: [] };
+    // full assessments: latest full attempt
+    const pm = /^(\d{1,5}),(\d{1,5}),(\d{1,5})$/.exec(get("skillprep:progress:" + link) || "");
+    if (pm && +pm[2] <= +pm[1] && +pm[1] <= +pm[3]) { it.answered += +pm[1]; it.correct += +pm[2]; }
+    // guide quizzes: latest result per question
+    const q = get("skillprep:quiz:" + link);
+    if (q && /^[012]{1,100}$/.test(q)) { it.answered += (q.match(/[12]/g) || []).length; it.correct += (q.match(/1/g) || []).length; }
+    if (total) it.answered = Math.min(it.answered, total), it.correct = Math.min(it.correct, it.answered);
+    const ts = get("skillprep:last:" + link);
+    if (ts && /^\d{10,13}$/.test(ts)) it.last = +ts;
+    const tp = get("skillprep:topics:" + link), names = (card.getAttribute("data-topics") || "").split("|").filter(Boolean);
+    if (tp && names.length) tp.split(",").forEach((v, i) => { const m = /^(\d+)\/(\d+)$/.exec(v); if (m && names[i] && +m[2] > 0) it.topics.push({ name: names[i], ok: +m[1], n: +m[2] }); });
+    const bank = card.getAttribute("data-bmkey");
+    if (bank) {
+      const b = get("skillprep:best:" + bank);
+      if (b !== null && b !== "" && isFinite(+b) && +b >= 0 && +b <= 100) it.best = +b;
+      const bm = get("skillprep:bm:" + bank);
+      it.bookmarks = bm ? bm.split(",").filter(Boolean).length : 0;
     }
+    if (it.answered || it.best !== undefined || it.bookmarks) hasData = true;
+    items.push(it);
   });
+  if (!hasData) return;
+  dash.hidden = false;
 
-  // Bookmarked questions: one row per practice test that has bookmarks, linking straight to a bookmarked-only set.
-  const bmBox = document.getElementById("dashBookmarks"), bmList = document.getElementById("dashBmList");
-  if (bmBox && bmList) {
-    cards.forEach(card => {
-      const bk = card.getAttribute("data-bmkey");
-      if (!bk) return;
-      let v = null; try { v = localStorage.getItem("skillprep:bm:" + bk); } catch (e) {}
-      const n = v ? v.split(",").filter(Boolean).length : 0;
-      if (!n) return;
-      hasData = true;
-      const li = document.createElement("li");
-      const a = document.createElement("a");
-      a.href = card.getAttribute("href") + "#bookmarks";
-      const titleEl = card.querySelector("h3");
-      a.textContent = (titleEl ? titleEl.textContent.trim() : "Practice test") + " — practise " + n + " bookmarked question" + (n === 1 ? "" : "s");
-      li.appendChild(a); bmList.appendChild(li); bmBox.hidden = false;
-    });
+  const pct = (a, b) => b ? Math.round((a / b) * 100) : 0;
+  const started = items.filter(i => i.answered > 0);
+  const answered = started.reduce((n, i) => n + i.answered, 0), correct = started.reduce((n, i) => n + i.correct, 0);
+  $id("dashTotalQs").textContent = answered;
+  $id("dashTotalSub").textContent = "of " + totalAvailable + " available";
+  $id("dashAccuracy").textContent = answered ? pct(correct, answered) + "%" : "—";
+  $id("dashAccBar").style.width = pct(correct, answered) + "%";
+  $id("dashCompleted").textContent = started.length;
+  $id("dashModSub").textContent = "of " + items.filter(i => i.total).length + " with questions";
+  $id("dashOverall").textContent = pct(answered, totalAvailable) + "%";
+  $id("dashOverallBar").style.width = pct(answered, totalAvailable) + "%";
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const row = (href, label, sub, value, barPct, tone) => {
+    const li = el("li"), a = el("a", "dash-row");
+    a.href = href;
+    const txt = el("span", "dash-row-text");
+    txt.appendChild(el("span", "dash-row-label", label));
+    if (sub) txt.appendChild(el("span", "dash-row-sub", sub));
+    a.appendChild(txt);
+    if (value !== undefined) a.appendChild(el("span", "dash-row-val" + (tone ? " " + tone : ""), value));
+    if (barPct !== undefined) { const m = el("span", "dash-meter dash-row-bar"); m.setAttribute("aria-hidden", "true"); const i = el("i" + "", tone || ""); i.style.width = barPct + "%"; m.appendChild(i); a.appendChild(m); }
+    li.appendChild(a); return li;
+  };
+  const ago = (t) => {
+    const s = Math.max(0, (Date.now() - t) / 1000);
+    if (s < 60) return "just now";
+    if (s < 3600) return Math.floor(s / 60) + " min ago";
+    if (s < 86400) return Math.floor(s / 3600) + " h ago";
+    const d = Math.floor(s / 86400);
+    return d === 1 ? "yesterday" : d < 30 ? d + " days ago" : new Date(t).toLocaleDateString();
+  };
+  const fill = (listId, emptyId, rows) => { const l = $id(listId); rows.forEach(r => l.appendChild(r)); $id(emptyId).hidden = rows.length > 0; };
+
+  // Recent activity (only items with a saved date)
+  fill("dashRecent", "dashRecentEmpty", items.filter(i => i.last).sort((a, b) => b.last - a.last).slice(0, 5)
+    .map(i => row(i.link, i.title, ago(i.last) + " · " + i.answered + " of " + i.total + " answered", i.answered ? pct(i.correct, i.answered) + "%" : undefined, undefined, pct(i.correct, i.answered) < 70 ? "weak" : "ok")));
+
+  // Weakest topics: assessment topics plus guides as a whole; needs at least 3 answers to count
+  const weak = [];
+  items.forEach(i => {
+    i.topics.forEach(t => { if (t.n >= 3) weak.push({ href: i.link, label: t.name, sub: i.title + " · " + t.ok + "/" + t.n + " correct", p: pct(t.ok, t.n) }); });
+    if (!i.topics.length && i.answered >= 3) weak.push({ href: i.link, label: i.title, sub: i.correct + "/" + i.answered + " correct", p: pct(i.correct, i.answered) });
+  });
+  fill("dashWeak", "dashWeakEmpty", weak.filter(w => w.p < 100).sort((a, b) => a.p - b.p).slice(0, 4)
+    .map(w => row(w.href, w.label, w.sub, w.p + "%", w.p, w.p < 70 ? "weak" : "ok")));
+
+  // Best assessment scores
+  fill("dashBest", "dashBestEmpty", items.filter(i => i.best !== undefined).sort((a, b) => b.best - a.best)
+    .map(i => row(i.link, i.title, i.best >= 70 ? "Pass mark reached (70%)" : "Below the 70% pass mark", i.best + "%", i.best, i.best >= 70 ? "ok" : "weak")));
+
+  // Bookmarked questions: one row per practice test, linking straight to a bookmarked-only set
+  const bmItems = items.filter(i => i.bookmarks);
+  if (bmItems.length) {
+    const l = $id("dashBmList");
+    bmItems.forEach(i => { const li = el("li"), a = el("a", "", i.title + " — practise " + i.bookmarks + " bookmarked question" + (i.bookmarks === 1 ? "" : "s")); a.href = i.card.getAttribute("href") + "#bookmarks"; li.appendChild(a); l.appendChild(li); });
+    $id("dashBookmarks").hidden = false;
   }
 
-  if (hasData) {
-    dash.style.display = "block";
-    dashTotalQs.textContent = totalAttempts;
-    dashAccuracy.textContent = totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) + "%" : "0%";
-    dashCompleted.textContent = modulesStarted;
-  }
+  // Continue learning: started modules, most recent first, each with its real progress bar
+  const grid = $id("dashGrid");
+  started.sort((a, b) => b.last - a.last).slice(0, 6).forEach(i => {
+    const c = i.card.cloneNode(true);
+    // the original card may be filtered/highlighted by a ?q= search; the dashboard copy should be plain and visible
+    c.removeAttribute("hidden");
+    c.querySelectorAll("mark").forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
+    const btn = c.querySelector(".btn");
+    if (btn) btn.textContent = i.total && i.answered >= i.total ? "Review" : "Resume Learning";
+    const prog = el("div", "rc-progress");
+    prog.appendChild(el("span", "", i.answered + " of " + i.total + " answered · " + pct(i.correct, i.answered) + "% correct"));
+    const m = el("span", "dash-meter"); m.setAttribute("aria-hidden", "true"); const bar = el("i"); bar.style.width = pct(i.answered, i.total) + "%"; m.appendChild(bar); prog.appendChild(m);
+    const meta = c.querySelector(".rc-meta");
+    if (meta) meta.replaceWith(prog); else c.appendChild(prog);
+    grid.appendChild(c);
+  });
+  if (!grid.children.length) grid.previousElementSibling.hidden = true;
 
-  if (clearDashBtn) {
-    clearDashBtn.addEventListener("click", () => {
-      if (confirm("Are you sure you want to reset your learning progress? This cannot be undone.")) {
-        try {
-          Object.keys(localStorage).forEach(key => {
-            if (key.startsWith("skillprep:progress:")) {
-              localStorage.removeItem(key);
-            }
-          });
-        } catch (e) { alert("Your browser is blocking storage, so progress couldn't be reset."); return; }
-        window.location.reload();
-      }
-    });
-  }
+  // Export / import live here too (the same handlers the quiz pages use)
+  if (window.SkillPrepSync) $id("dashTools").prepend(window.SkillPrepSync());
+
+  $id("clearDashBtn").addEventListener("click", () => {
+    if (!confirm("Reset your learning progress on this device? Answers, activity and topic results are cleared. Best scores and bookmarks are kept. Export first if you want a backup.")) return;
+    try {
+      Object.keys(localStorage).forEach(key => {
+        if (/^skillprep:(progress|quiz|last|topics):/.test(key)) localStorage.removeItem(key);
+      });
+    } catch (e) { alert("Your browser is blocking storage, so progress couldn't be reset."); return; }
+    window.location.reload();
+  });
 })();
 
 (function () {

@@ -79,32 +79,49 @@
   </div>
 </section>
 
-<section class="section" id="dashboard" style="background: var(--bg); display: none;">
+<section class="section dash" id="dashboard" aria-labelledby="dashTitle" hidden>
   <div class="container">
-    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px;">
+    <div class="dash-head">
       <div>
-        <h2 class="section-title">Your Learning Dashboard</h2>
-        <p class="section-sub">Track your progress and resume practice where you left off.</p>
+        <h2 class="section-title" id="dashTitle">Your Learning Dashboard</h2>
+        <p class="section-sub">Built only from answers saved in this browser. Nothing is sent to a server.</p>
       </div>
-      <div>
-        <button class="btn btn-outline" id="clearDashBtn">Reset Progress</button>
+      <div class="dash-tools" id="dashTools">
+        <button type="button" class="btn btn-outline btn-sm" id="clearDashBtn">Reset progress</button>
       </div>
-    </div>
-    
-    <div class="stats" style="margin-bottom: 32px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;">
-      <div class="stat"><b id="dashTotalQs">0</b><small>Questions Attempted</small></div>
-      <div class="stat"><b id="dashAccuracy">0%</b><small>Accuracy Rate</small></div>
-      <div class="stat"><b id="dashCompleted">0</b><small>Modules Started</small></div>
-    </div>
-    
-    <div class="post-grid" id="dashGrid">
-      <!-- Populated by JS -->
     </div>
 
-    <div id="dashBookmarks" hidden style="margin-top: 32px;">
-      <h3 class="section-title" style="font-size: 1.15rem;">Bookmarked questions</h3>
-      <ul class="dash-bm-list" id="dashBmList"></ul>
+    <div class="dash-kpis">
+      <div class="dash-kpi"><span class="dash-kpi-label">Questions attempted</span><b id="dashTotalQs">0</b><span class="dash-kpi-sub" id="dashTotalSub"></span></div>
+      <div class="dash-kpi"><span class="dash-kpi-label">Accuracy rate</span><b id="dashAccuracy">0%</b><span class="dash-meter" aria-hidden="true"><i id="dashAccBar"></i></span></div>
+      <div class="dash-kpi"><span class="dash-kpi-label">Modules started</span><b id="dashCompleted">0</b><span class="dash-kpi-sub" id="dashModSub"></span></div>
+      <div class="dash-kpi"><span class="dash-kpi-label">Overall progress</span><b id="dashOverall">0%</b><span class="dash-meter" aria-hidden="true"><i id="dashOverallBar"></i></span></div>
     </div>
+
+    <div class="dash-panels">
+      <div class="dash-panel">
+        <h3 class="dash-h">Recent activity</h3>
+        <ol class="dash-list" id="dashRecent"></ol>
+        <p class="dash-empty" id="dashRecentEmpty" hidden>Activity dates are saved from now on. Answer a question or finish a test to start your log.</p>
+      </div>
+      <div class="dash-panel">
+        <h3 class="dash-h">Weakest topics</h3>
+        <ol class="dash-list" id="dashWeak"></ol>
+        <p class="dash-empty" id="dashWeakEmpty" hidden>Answer at least 3 questions in a guide, or finish a full assessment, to see where to focus.</p>
+      </div>
+      <div class="dash-panel">
+        <h3 class="dash-h">Best assessment scores</h3>
+        <ol class="dash-list" id="dashBest"></ol>
+        <p class="dash-empty" id="dashBestEmpty" hidden>Finish a full-length assessment to record a best score. <a href="practice-tests/">See practice tests</a></p>
+      </div>
+      <div class="dash-panel" id="dashBookmarks" hidden>
+        <h3 class="dash-h">Bookmarked questions</h3>
+        <ul class="dash-bm-list" id="dashBmList"></ul>
+      </div>
+    </div>
+
+    <h3 class="dash-h dash-h-lg">Continue learning</h3>
+    <div class="post-grid" id="dashGrid"></div>
   </div>
 </section>
 
@@ -136,7 +153,7 @@
       </div>
     </div>
     <div class="post-grid" id="grid">
-      <a class="post-card rc" href="guides/excel-study-guide/" data-cat="Excel" data-title="Excel Study Guide" data-kw="XLOOKUP|VLOOKUP|Pivot tables|Spreadsheet formulas|Conditional formatting" data-search="excel study guide: lookups, pivot tables &amp; core functions core excel skills for work, interviews and skills tests: lookup formulas, text and logical functions, pivot tables, and 20 practice questions with full explanations. excel xlookup vlookup pivot tables spreadsheet formulas conditional formatting core topics to know vlookup vs xlookup pivot table essentials exact versus approximate matching: what a lookup really does dynamic array functions and let, step by step pivot tables: how they work and why they go stale mistakes that cost marks and how to avoid them how to practise and quick glossary practical learning exercises practice questions final preparation checklist">
+      <a class="post-card rc" href="guides/excel-study-guide/" data-total="20" data-cat="Excel" data-title="Excel Study Guide" data-kw="XLOOKUP|VLOOKUP|Pivot tables|Spreadsheet formulas|Conditional formatting" data-search="excel study guide: lookups, pivot tables &amp; core functions core excel skills for work, interviews and skills tests: lookup formulas, text and logical functions, pivot tables, and 20 practice questions with full explanations. excel xlookup vlookup pivot tables spreadsheet formulas conditional formatting core topics to know vlookup vs xlookup pivot table essentials exact versus approximate matching: what a lookup really does dynamic array functions and let, step by step pivot tables: how they work and why they go stale mistakes that cost marks and how to avoid them how to practise and quick glossary practical learning exercises practice questions final preparation checklist">
         <div class="rc-top">
           <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span>
           <span class="cat">Excel</span>
@@ -151,7 +168,7 @@
         </ul>
         <span class="btn rc-action">Start Learning <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="post-card rc" href="guides/python-study-guide/" data-cat="Python" data-title="Python Fundamentals" data-kw="List comprehensions|Exceptions|Generators|Decorators|Dataclasses|Async" data-search="python fundamentals: study guide + practice quiz data structures, comprehensions, exceptions, and functions — the python fundamentals that interviews and skills tests keep returning to, with explained practice questions. python list comprehensions exceptions generators decorators dataclasses async topics to know cold the classic mutable default argument trap comprehension patterns names, objects and mutability: what assignment really does scope and the legb rule iterators and generators exceptions, dataclasses and type hints virtual environments, practice plan and glossary practical learning exercises practice questions preparation tips">
+      <a class="post-card rc" href="guides/python-study-guide/" data-total="20" data-cat="Python" data-title="Python Fundamentals" data-kw="List comprehensions|Exceptions|Generators|Decorators|Dataclasses|Async" data-search="python fundamentals: study guide + practice quiz data structures, comprehensions, exceptions, and functions — the python fundamentals that interviews and skills tests keep returning to, with explained practice questions. python list comprehensions exceptions generators decorators dataclasses async topics to know cold the classic mutable default argument trap comprehension patterns names, objects and mutability: what assignment really does scope and the legb rule iterators and generators exceptions, dataclasses and type hints virtual environments, practice plan and glossary practical learning exercises practice questions preparation tips">
         <div class="rc-top">
           <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 17 6-5-6-5"/><path d="M12 19h8"/></svg></span>
           <span class="cat">Python</span>
@@ -166,7 +183,7 @@
         </ul>
         <span class="btn rc-action">Start Learning <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="post-card rc" href="guides/advanced-python-study-guide/" data-cat="Python" data-title="Advanced Python Study Guide" data-kw="List comprehensions|Exceptions|Generators|Decorators|Dataclasses|Async" data-search="advanced python study guide: generators, decorators and async generators, closures, decorators, dataclasses, mro, context managers, exceptions and concurrency in python 3, with runnable examples, exercises with solutions and a 20-question quiz. python list comprehensions exceptions generators decorators dataclasses async what you will learn generators and iterators functions: closures, decorators and caching classes: properties, dunder methods, dataclasses and mro context managers errors and exceptions concurrency: threads, processes and asyncio practical standard-library tools common mistakes practical learning exercises interview questions practice questions preparation checklist">
+      <a class="post-card rc" href="guides/advanced-python-study-guide/" data-total="20" data-cat="Python" data-title="Advanced Python Study Guide" data-kw="List comprehensions|Exceptions|Generators|Decorators|Dataclasses|Async" data-search="advanced python study guide: generators, decorators and async generators, closures, decorators, dataclasses, mro, context managers, exceptions and concurrency in python 3, with runnable examples, exercises with solutions and a 20-question quiz. python list comprehensions exceptions generators decorators dataclasses async what you will learn generators and iterators functions: closures, decorators and caching classes: properties, dunder methods, dataclasses and mro context managers errors and exceptions concurrency: threads, processes and asyncio practical standard-library tools common mistakes practical learning exercises interview questions practice questions preparation checklist">
         <div class="rc-top">
           <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 17 6-5-6-5"/><path d="M12 19h8"/></svg></span>
           <span class="cat">Python</span>
@@ -181,7 +198,7 @@
         </ul>
         <span class="btn rc-action">Start Learning <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="post-card rc" href="guides/javascript-study-guide/" data-cat="JavaScript" data-title="JavaScript Fundamentals" data-kw="Closures|Promises|Hoisting|Arrow functions|Async/await" data-search="javascript fundamentals: key concepts explained hoisting, closures, == vs ===, arrow functions, and promises — the javascript fundamentals behind most interview and skills-test questions. javascript closures promises hoisting arrow functions async/await core topics to know truthy and falsy values async execution order closures and the value of this equality and coercion without memorising tables the event loop: how await fits in promise and async error handling array methods, immutability and a practice plan practical learning exercises practice questions last-minute tips">
+      <a class="post-card rc" href="guides/javascript-study-guide/" data-total="20" data-cat="JavaScript" data-title="JavaScript Fundamentals" data-kw="Closures|Promises|Hoisting|Arrow functions|Async/await" data-search="javascript fundamentals: key concepts explained hoisting, closures, == vs ===, arrow functions, and promises — the javascript fundamentals behind most interview and skills-test questions. javascript closures promises hoisting arrow functions async/await core topics to know truthy and falsy values async execution order closures and the value of this equality and coercion without memorising tables the event loop: how await fits in promise and async error handling array methods, immutability and a practice plan practical learning exercises practice questions last-minute tips">
         <div class="rc-top">
           <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg></span>
           <span class="cat">JavaScript</span>
@@ -196,7 +213,7 @@
         </ul>
         <span class="btn rc-action">Start Learning <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="post-card rc" href="guides/project-management-study-guide/" data-cat="Project Management" data-title="Project Management Study Guide" data-kw="Agile|Scrum|Risk management|Stakeholders|Critical path" data-search="project management study guide: concepts that matter agile vs waterfall, the iron triangle, raci matrices, and risk management — the core project management concepts, with practice questions. project management agile scrum risk management stakeholders critical path methodology knowledge key frameworks to recognize scenario question strategy scrum, waterfall and kanban: choosing by the shape of the work critical path and float: a worked example earned value worked example and the control documents stakeholders, change control and how to practise common exam and interview traps practical learning exercises practice questions final tips">
+      <a class="post-card rc" href="guides/project-management-study-guide/" data-total="20" data-cat="Project Management" data-title="Project Management Study Guide" data-kw="Agile|Scrum|Risk management|Stakeholders|Critical path" data-search="project management study guide: concepts that matter agile vs waterfall, the iron triangle, raci matrices, and risk management — the core project management concepts, with practice questions. project management agile scrum risk management stakeholders critical path methodology knowledge key frameworks to recognize scenario question strategy scrum, waterfall and kanban: choosing by the shape of the work critical path and float: a worked example earned value worked example and the control documents stakeholders, change control and how to practise common exam and interview traps practical learning exercises practice questions final tips">
         <div class="rc-top">
           <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9zM9 12l2 2 4-4"/></svg></span>
           <span class="cat">Project Management</span>
@@ -211,7 +228,7 @@
         </ul>
         <span class="btn rc-action">Start Learning <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="post-card rc" href="guides/sql-study-guide/" data-cat="SQL" data-title="SQL Study Guide" data-kw="Joins|GROUP BY|Window functions|Subqueries|Databases" data-search="sql study guide: queries you should master joins, group by, window functions, and subqueries — the sql patterns behind most interview and skills-test questions, explained with examples. sql joins group by window functions subqueries databases must-know query patterns where vs having — the classic trap join types at a glance how a query is really evaluated null and three-valued logic joins by hand, and the mistakes that follow window functions and ctes indexes, practice plan and glossary practical learning exercises practice questions preparation checklist">
+      <a class="post-card rc" href="guides/sql-study-guide/" data-total="20" data-cat="SQL" data-title="SQL Study Guide" data-kw="Joins|GROUP BY|Window functions|Subqueries|Databases" data-search="sql study guide: queries you should master joins, group by, window functions, and subqueries — the sql patterns behind most interview and skills-test questions, explained with examples. sql joins group by window functions subqueries databases must-know query patterns where vs having — the classic trap join types at a glance how a query is really evaluated null and three-valued logic joins by hand, and the mistakes that follow window functions and ctes indexes, practice plan and glossary practical learning exercises practice questions preparation checklist">
         <div class="rc-top">
           <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
           <span class="cat">SQL</span>
@@ -226,7 +243,7 @@
         </ul>
         <span class="btn rc-action">Start Learning <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="post-card rc" href="guides/power-bi-study-guide/" data-cat="Power BI" data-title="Power BI Study Guide" data-kw="DAX measures|Power Query|Star schema|PL-300|Data visualisation" data-search="power bi study guide: model, dax and reports power query, star-schema modelling, dax measures, reports and security: the power bi essentials behind interviews and the pl-300 skill areas, with exercises and a 20-question quiz. power bi dax measures power query star schema pl-300 data visualisation what you will learn how the pieces fit together prepare data with power query model the data: star schema and relationships dax essentials build reports that communicate publish, refresh and secure common mistakes practical learning exercises interview questions practice questions preparation checklist">
+      <a class="post-card rc" href="guides/power-bi-study-guide/" data-total="20" data-cat="Power BI" data-title="Power BI Study Guide" data-kw="DAX measures|Power Query|Star schema|PL-300|Data visualisation" data-search="power bi study guide: model, dax and reports power query, star-schema modelling, dax measures, reports and security: the power bi essentials behind interviews and the pl-300 skill areas, with exercises and a 20-question quiz. power bi dax measures power query star schema pl-300 data visualisation what you will learn how the pieces fit together prepare data with power query model the data: star schema and relationships dax essentials build reports that communicate publish, refresh and secure common mistakes practical learning exercises interview questions practice questions preparation checklist">
         <div class="rc-top">
           <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/></svg></span>
           <span class="cat">Power BI</span>
@@ -241,7 +258,7 @@
         </ul>
         <span class="btn rc-action">Start Learning <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="post-card rc rc-test" href="guides/power-bi-practice-test/" data-bmkey="mocktest-powerbi" data-cat="Power BI" data-title="Power BI Practice Test" data-kw="DAX measures|Power Query|Star schema|PL-300|Data visualisation" data-search="power bi practice test: 40 unofficial questions 40 unofficial practice questions across the four pl-300 skill areas — prepare, model, visualize and secure — with topic practice, bookmarks, an optional timer and an explanation for every answer. power bi dax measures power query star schema pl-300 data visualisation about this practice test practice test (40 questions) after the test: a study checklist">
+      <a class="post-card rc rc-test" href="guides/power-bi-practice-test/" data-bmkey="mocktest-powerbi" data-topics="Prepare the data|Model and DAX|Visualize and analyze|Manage and secure Power BI" data-total="40" data-cat="Power BI" data-title="Power BI Practice Test" data-kw="DAX measures|Power Query|Star schema|PL-300|Data visualisation" data-search="power bi practice test: 40 unofficial questions 40 unofficial practice questions across the four pl-300 skill areas — prepare, model, visualize and secure — with topic practice, bookmarks, an optional timer and an explanation for every answer. power bi dax measures power query star schema pl-300 data visualisation about this practice test practice test (40 questions) after the test: a study checklist">
         <div class="rc-top">
           <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/></svg></span>
           <span class="cat">Power BI</span>
@@ -256,7 +273,7 @@
         </ul>
         <span class="btn rc-action">Start Practice Test <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="post-card rc" href="guides/google-sheets-study-guide/" data-cat="Google Sheets" data-title="Google Sheets Study Guide" data-kw="QUERY function|IMPORTRANGE|Apps Script|Spreadsheet formulas" data-search="google sheets study guide: formulas, query and automation the google sheets skills interviews ask about: core and advanced formulas, query, importing and cleaning data, pivot tables, sharing and protection, and a tested apps script example, with exercises and a 20-question quiz. google sheets query function importrange apps script spreadsheet formulas what you will learn essential formulas advanced formulas query: sql-style summaries in one formula clean and import data pivot tables, charts and dashboards share and protect your work automate with macros and apps script common mistakes practical learning exercises interview questions practice questions preparation checklist">
+      <a class="post-card rc" href="guides/google-sheets-study-guide/" data-total="20" data-cat="Google Sheets" data-title="Google Sheets Study Guide" data-kw="QUERY function|IMPORTRANGE|Apps Script|Spreadsheet formulas" data-search="google sheets study guide: formulas, query and automation the google sheets skills interviews ask about: core and advanced formulas, query, importing and cleaning data, pivot tables, sharing and protection, and a tested apps script example, with exercises and a 20-question quiz. google sheets query function importrange apps script spreadsheet formulas what you will learn essential formulas advanced formulas query: sql-style summaries in one formula clean and import data pivot tables, charts and dashboards share and protect your work automate with macros and apps script common mistakes practical learning exercises interview questions practice questions preparation checklist">
         <div class="rc-top">
           <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 12h8v6H8zM8 15h8M12 12v6"/></svg></span>
           <span class="cat">Google Sheets</span>
@@ -271,7 +288,7 @@
         </ul>
         <span class="btn rc-action">Start Learning <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="post-card rc" href="guides/digital-marketing-study-guide/" data-cat="Marketing" data-title="Digital Marketing Study Guide" data-kw="SEO|Digital marketing|Analytics|Email marketing|Social media" data-search="digital marketing study guide: seo, funnels &amp; metrics seo fundamentals, funnel metrics, a/b testing, and campaign attribution — condensed study notes with practice questions. marketing seo digital marketing analytics email marketing social media seo essentials funnel metrics a/b testing basics seo in four layers funnel metrics with worked arithmetic a/b testing and attribution email compliance, practice and glossary putting it together: a diagnosis walk-through practical learning exercises practice questions final tips">
+      <a class="post-card rc" href="guides/digital-marketing-study-guide/" data-total="20" data-cat="Marketing" data-title="Digital Marketing Study Guide" data-kw="SEO|Digital marketing|Analytics|Email marketing|Social media" data-search="digital marketing study guide: seo, funnels &amp; metrics seo fundamentals, funnel metrics, a/b testing, and campaign attribution — condensed study notes with practice questions. marketing seo digital marketing analytics email marketing social media seo essentials funnel metrics a/b testing basics seo in four layers funnel metrics with worked arithmetic a/b testing and attribution email compliance, practice and glossary putting it together: a diagnosis walk-through practical learning exercises practice questions final tips">
         <div class="rc-top">
           <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11v3a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
           <span class="cat">Marketing</span>
@@ -286,7 +303,7 @@
         </ul>
         <span class="btn rc-action">Start Learning <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="post-card rc" href="guides/git-study-guide/" data-cat="Git" data-title="Git Study Guide" data-kw="GitHub|Branching|Merge conflicts|Rebase|Version control" data-search="git study guide: commands and concepts branching, merging vs rebasing, staging, and undoing mistakes — the git knowledge every developer needs, with quizzes. git github branching merge conflicts rebase version control core workflow commands undoing things — a favorite topic merge vs rebase the mental model: snapshots, pointers and head merging, rebasing and conflicts undoing: reset, revert, restore and the reflog ignoring, stashing and tagging a team workflow, practice plan and glossary practical learning exercises practice questions final tips">
+      <a class="post-card rc" href="guides/git-study-guide/" data-total="20" data-cat="Git" data-title="Git Study Guide" data-kw="GitHub|Branching|Merge conflicts|Rebase|Version control" data-search="git study guide: commands and concepts branching, merging vs rebasing, staging, and undoing mistakes — the git knowledge every developer needs, with quizzes. git github branching merge conflicts rebase version control core workflow commands undoing things — a favorite topic merge vs rebase the mental model: snapshots, pointers and head merging, rebasing and conflicts undoing: reset, revert, restore and the reflog ignoring, stashing and tagging a team workflow, practice plan and glossary practical learning exercises practice questions final tips">
         <div class="rc-top">
           <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 5.5"/></svg></span>
           <span class="cat">Git</span>
@@ -301,7 +318,7 @@
         </ul>
         <span class="btn rc-action">Start Learning <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="post-card rc" href="guides/developer-skills-study-guide/" data-cat="Developer Skills" data-title="Developer Fundamentals" data-kw="Command line|JSON|Regular expressions|HTTP|Debugging" data-search="developer fundamentals: http, apis, debugging and testing the everyday skills around the code: the command line, http and status codes, rest and json, debugging, testing and security basics, with runnable examples, exercises and a 20-question quiz. developer skills command line json regular expressions http debugging what you will learn the command line http: methods and status codes rest apis and json debugging testing code review and reading documentation security basics common mistakes practical learning exercises interview questions practice questions preparation checklist">
+      <a class="post-card rc" href="guides/developer-skills-study-guide/" data-total="20" data-cat="Developer Skills" data-title="Developer Fundamentals" data-kw="Command line|JSON|Regular expressions|HTTP|Debugging" data-search="developer fundamentals: http, apis, debugging and testing the everyday skills around the code: the command line, http and status codes, rest and json, debugging, testing and security basics, with runnable examples, exercises and a 20-question quiz. developer skills command line json regular expressions http debugging what you will learn the command line http: methods and status codes rest apis and json debugging testing code review and reading documentation security basics common mistakes practical learning exercises interview questions practice questions preparation checklist">
         <div class="rc-top">
           <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m7 10 3 2-3 2M13 15h4"/></svg></span>
           <span class="cat">Developer Skills</span>
@@ -316,7 +333,7 @@
         </ul>
         <span class="btn rc-action">Start Learning <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="post-card rc" href="guides/powerpoint-study-guide/" data-cat="PowerPoint" data-title="PowerPoint Study Guide" data-kw="Slide design|Presentations|Slide master|Animations" data-search="powerpoint study guide: efficient slide skills slide masters, presenter view, smartart, and the productivity features that separate casual users from efficient ones. powerpoint slide design presentations slide master animations features worth mastering slide master vs layouts masters, layouts and themes: format once, not forty times designing for the audience accessibility: build it in from the start presenting, sections, sharing and practice a before-and-after redesign and common mistakes practical learning exercises practice questions final tips">
+      <a class="post-card rc" href="guides/powerpoint-study-guide/" data-total="20" data-cat="PowerPoint" data-title="PowerPoint Study Guide" data-kw="Slide design|Presentations|Slide master|Animations" data-search="powerpoint study guide: efficient slide skills slide masters, presenter view, smartart, and the productivity features that separate casual users from efficient ones. powerpoint slide design presentations slide master animations features worth mastering slide master vs layouts masters, layouts and themes: format once, not forty times designing for the audience accessibility: build it in from the start presenting, sections, sharing and practice a before-and-after redesign and common mistakes practical learning exercises practice questions final tips">
         <div class="rc-top">
           <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8M7 13l3-3 2 2 4-4"/></svg></span>
           <span class="cat">PowerPoint</span>
@@ -331,7 +348,7 @@
         </ul>
         <span class="btn rc-action">Start Learning <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="post-card rc" href="guides/linkedin-skill-assessments-retired/" data-cat="Getting Started" data-title="LinkedIn Skill Assessments Are Retired" data-kw="LinkedIn skill assessments" data-search="linkedin skill assessments are retired: what to do instead linkedin skill assessments are no longer available. here is what that means for your profile and the best ways to prove and practise your skills today. getting started linkedin skill assessments what happened to skill assessments? what this means for you better ways to show your skills why a retired quiz badge was never the real goal build a small portfolio that proves skills write your about section and experience bullets with outcomes choose certifications sensibly a 30-day skill-building plan talking about skills in interviews, and what employers look at how to use skillprep now">
+      <a class="post-card rc" href="guides/linkedin-skill-assessments-retired/" data-total="0" data-cat="Getting Started" data-title="LinkedIn Skill Assessments Are Retired" data-kw="LinkedIn skill assessments" data-search="linkedin skill assessments are retired: what to do instead linkedin skill assessments are no longer available. here is what that means for your profile and the best ways to prove and practise your skills today. getting started linkedin skill assessments what happened to skill assessments? what this means for you better ways to show your skills why a retired quiz badge was never the real goal build a small portfolio that proves skills write your about section and experience bullets with outcomes choose certifications sensibly a 30-day skill-building plan talking about skills in interviews, and what employers look at how to use skillprep now">
         <div class="rc-top">
           <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
           <span class="cat">Getting Started</span>
@@ -346,7 +363,7 @@
         </ul>
         <span class="btn rc-action">Read Guide <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="post-card rc" href="guides/practical-ai-study-guide/" data-cat="AI" data-title="Practical AI at Work" data-kw="Prompting|AI ethics|EU AI Act|NIST AI RMF|Data privacy" data-search="practical ai at work: prompting, checking and using it safely how to write clear prompts, iterate, check ai output, protect private data and understand the nist and eu frameworks, with exercises, interview questions and a 20-question quiz. ai prompting ai ethics eu ai act nist ai rmf data privacy what you will learn how assistants behave, in practice writing prompts that work iterating on the answer checking the output everyday work uses privacy and responsible use risk frameworks at a glance common mistakes practical learning exercises interview questions practice questions preparation checklist">
+      <a class="post-card rc" href="guides/practical-ai-study-guide/" data-total="20" data-cat="AI" data-title="Practical AI at Work" data-kw="Prompting|AI ethics|EU AI Act|NIST AI RMF|Data privacy" data-search="practical ai at work: prompting, checking and using it safely how to write clear prompts, iterate, check ai output, protect private data and understand the nist and eu frameworks, with exercises, interview questions and a 20-question quiz. ai prompting ai ethics eu ai act nist ai rmf data privacy what you will learn how assistants behave, in practice writing prompts that work iterating on the answer checking the output everyday work uses privacy and responsible use risk frameworks at a glance common mistakes practical learning exercises interview questions practice questions preparation checklist">
         <div class="rc-top">
           <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4z"/></svg></span>
           <span class="cat">AI</span>
@@ -361,7 +378,7 @@
         </ul>
         <span class="btn rc-action">Start Learning <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="post-card rc rc-test" href="guides/generative-ai-career-essentials-practice-test/" data-bmkey="mocktest" data-cat="Generative AI" data-title="Career Essentials in Generative AI" data-kw="Copilot|Microsoft 365 Copilot|Prompt engineering|LLMs" data-search="career essentials in generative ai: 164-question practice test an unofficial 164-question practice test on generative ai: copilot in microsoft 365, llms, gans and vaes, prompt engineering, machine-learning types, data fundamentals and ai ethics — with instant scoring, a per-topic breakdown and explanations. generative ai copilot microsoft 365 copilot prompt engineering llms about this practice test topics covered practice test (164 questions) after the test: a study checklist">
+      <a class="post-card rc rc-test" href="guides/generative-ai-career-essentials-practice-test/" data-bmkey="mocktest" data-topics="Copilot &amp; Microsoft 365|Generative AI Fundamentals|Machine Learning Basics|Responsible AI &amp; Ethics|Data Fundamentals|Microsoft Copilot Exam" data-total="164" data-cat="Generative AI" data-title="Career Essentials in Generative AI" data-kw="Copilot|Microsoft 365 Copilot|Prompt engineering|LLMs" data-search="career essentials in generative ai: 164-question practice test an unofficial 164-question practice test on generative ai: copilot in microsoft 365, llms, gans and vaes, prompt engineering, machine-learning types, data fundamentals and ai ethics — with instant scoring, a per-topic breakdown and explanations. generative ai copilot microsoft 365 copilot prompt engineering llms about this practice test topics covered practice test (164 questions) after the test: a study checklist">
         <div class="rc-top">
           <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
           <span class="cat">Generative AI</span>
@@ -376,7 +393,7 @@
         </ul>
         <span class="btn rc-action">Start Practice Test <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="post-card rc" href="guides/lean-six-sigma-study-guide/" data-cat="Lean Six Sigma" data-title="Lean Six Sigma Study Guide" data-kw="DMAIC|5 Whys|PDCA|Fishbone diagram|Control charts|Process improvement" data-search="lean six sigma study guide: dmaic, root-cause tools &amp; control charts a beginner-to-intermediate guide to dmaic, pdca, 5 whys, fishbone diagrams, pareto analysis, process capability, control charts and the downtime wastes, with worked examples, interview questions and a 20-question quiz. lean six sigma dmaic 5 whys pdca fishbone diagram control charts process improvement what you will learn lean and six sigma in one page dmaic pdca root-cause tools: 5 whys and fishbone pareto analysis process capability: cp and cpk control charts the downtime wastes sustainability practical business scenarios exercises interview questions practice questions preparation checklist">
+      <a class="post-card rc" href="guides/lean-six-sigma-study-guide/" data-total="20" data-cat="Lean Six Sigma" data-title="Lean Six Sigma Study Guide" data-kw="DMAIC|5 Whys|PDCA|Fishbone diagram|Control charts|Process improvement" data-search="lean six sigma study guide: dmaic, root-cause tools &amp; control charts a beginner-to-intermediate guide to dmaic, pdca, 5 whys, fishbone diagrams, pareto analysis, process capability, control charts and the downtime wastes, with worked examples, interview questions and a 20-question quiz. lean six sigma dmaic 5 whys pdca fishbone diagram control charts process improvement what you will learn lean and six sigma in one page dmaic pdca root-cause tools: 5 whys and fishbone pareto analysis process capability: cp and cpk control charts the downtime wastes sustainability practical business scenarios exercises interview questions practice questions preparation checklist">
         <div class="rc-top">
           <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
           <span class="cat">Lean Six Sigma</span>
@@ -391,7 +408,7 @@
         </ul>
         <span class="btn rc-action">Start Learning <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="post-card rc rc-test" href="guides/lean-six-sigma-practice-test/" data-bmkey="mocktest-lean" data-cat="Lean Six Sigma" data-title="Lean Six Sigma &amp; Sustainability" data-kw="DMAIC|5 Whys|PDCA|Fishbone diagram|Control charts|Process improvement" data-search="lean six sigma &amp; sustainability: 30-question practice test 30 practice questions on the 5-whys, pdca, the downtime wastes, stakeholder engagement and the pillars of sustainability — with instant scoring and explanations. lean six sigma dmaic 5 whys pdca fishbone diagram control charts process improvement about this practice test topics covered dmaic phases with a worked example the eight wastes (downtime), 5s and kaizen value-stream mapping, takt time, pdca and dmaic 5-whys versus the fishbone diagram sustainability pillars and stakeholder engagement practice test (30 questions) after the test: a study checklist">
+      <a class="post-card rc rc-test" href="guides/lean-six-sigma-practice-test/" data-bmkey="mocktest-lean" data-topics="Process Improvement|Sustainability|Lean Fundamentals" data-total="30" data-cat="Lean Six Sigma" data-title="Lean Six Sigma &amp; Sustainability" data-kw="DMAIC|5 Whys|PDCA|Fishbone diagram|Control charts|Process improvement" data-search="lean six sigma &amp; sustainability: 30-question practice test 30 practice questions on the 5-whys, pdca, the downtime wastes, stakeholder engagement and the pillars of sustainability — with instant scoring and explanations. lean six sigma dmaic 5 whys pdca fishbone diagram control charts process improvement about this practice test topics covered dmaic phases with a worked example the eight wastes (downtime), 5s and kaizen value-stream mapping, takt time, pdca and dmaic 5-whys versus the fishbone diagram sustainability pillars and stakeholder engagement practice test (30 questions) after the test: a study checklist">
         <div class="rc-top">
           <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
           <span class="cat">Lean Six Sigma</span>
@@ -419,6 +436,77 @@
         <button type="button" class="chip" data-try="Power BI">Power BI</button>
       </div>
       <button type="button" class="btn btn-outline" id="emptyReset">Clear search and filters</button>
+    </div>
+  </div>
+</section>
+
+<section class="section proj-band" id="projects" aria-labelledby="projTitle">
+  <div class="container">
+    <div class="dash-head">
+      <div>
+        <h2 class="section-title" id="projTitle">Hands-on practice projects</h2>
+        <p class="section-sub">Download a synthetic dataset, work through the tasks, then check your results against the answer key.</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="projects/">All projects</a>
+    </div>
+    <div class="proj-grid">
+      <article class="proj-card">
+        <div class="rc-top">
+          <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span>
+          <span class="cat">Project 1</span>
+        </div>
+        <h3><a href="projects/sales-cleanup-excel-sheets/">Clean and Analyse a Messy Sales File</a></h3>
+        <p class="excerpt">Download a deliberately messy synthetic sales CSV, clean it, then calculate totals, a regional breakdown, a monthly pivot and a chart. Includes an answer key.</p>
+        <dl class="exam-stats">
+          <div class="exam-stat"><dt>Difficulty</dt><dd>Beginner to intermediate</dd></div>
+          <div class="exam-stat"><dt>Tools</dt><dd>Excel or Google Sheets</dd></div>
+          <div class="exam-stat"><dt>Time</dt><dd>About 1 to 2 hours (estimate)</dd></div>
+          <div class="exam-stat"><dt>Dataset</dt><dd>1 file</dd></div>
+        </dl>
+        <div class="proj-files"><span>Download:</span> <a href="projects/data/sales_raw.csv" download>sales_raw.csv</a></div>
+        <div class="exam-actions">
+          <a class="btn" href="projects/sales-cleanup-excel-sheets/#tasks">Instructions</a>
+          <a class="btn btn-outline" href="projects/sales-cleanup-excel-sheets/#answer-key">Answer key</a>
+        </div>
+      </article>
+      <article class="proj-card">
+        <div class="rc-top">
+          <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+          <span class="cat">Project 2</span>
+        </div>
+        <h3><a href="projects/shop-sql-queries/">Answer Business Questions with SQL</a></h3>
+        <p class="excerpt">Load a small synthetic shop database into SQLite and write eight queries: joins, aggregation, a LEFT JOIN anti-join, HAVING and a window function. Includes tested solutions.</p>
+        <dl class="exam-stats">
+          <div class="exam-stat"><dt>Difficulty</dt><dd>Intermediate</dd></div>
+          <div class="exam-stat"><dt>Tools</dt><dd>SQL (SQLite)</dd></div>
+          <div class="exam-stat"><dt>Time</dt><dd>About 1 to 2 hours (estimate)</dd></div>
+          <div class="exam-stat"><dt>Dataset</dt><dd>1 file</dd></div>
+        </dl>
+        <div class="proj-files"><span>Download:</span> <a href="projects/data/shop.sql" download>shop.sql</a></div>
+        <div class="exam-actions">
+          <a class="btn" href="projects/shop-sql-queries/#tasks">Instructions</a>
+          <a class="btn btn-outline" href="projects/shop-sql-queries/#tasks">Answer key (solutions in each task)</a>
+        </div>
+      </article>
+      <article class="proj-card">
+        <div class="rc-top">
+          <span class="rc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/></svg></span>
+          <span class="cat">Project 3</span>
+        </div>
+        <h3><a href="projects/power-bi-sales-model/">Build a Star Schema and DAX Measures in Power BI</a></h3>
+        <p class="excerpt">Load four synthetic CSV tables into Power BI Desktop, model them as a star schema with a date table, write three DAX measures and build a one-page report. Includes expected values.</p>
+        <dl class="exam-stats">
+          <div class="exam-stat"><dt>Difficulty</dt><dd>Intermediate</dd></div>
+          <div class="exam-stat"><dt>Tools</dt><dd>Power BI Desktop</dd></div>
+          <div class="exam-stat"><dt>Time</dt><dd>About 2 hours (estimate)</dd></div>
+          <div class="exam-stat"><dt>Dataset</dt><dd>4 files</dd></div>
+        </dl>
+        <div class="proj-files"><span>Download:</span> <a href="projects/data/orders.csv" download>orders.csv</a> <a href="projects/data/products.csv" download>products.csv</a> <a href="projects/data/customers.csv" download>customers.csv</a> <a href="projects/data/dim_date.csv" download>dim_date.csv</a></div>
+        <div class="exam-actions">
+          <a class="btn" href="projects/power-bi-sales-model/#tasks">Instructions</a>
+          <a class="btn btn-outline" href="projects/power-bi-sales-model/#expected-values">Answer key</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>

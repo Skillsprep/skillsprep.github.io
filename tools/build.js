@@ -383,7 +383,9 @@ function card(p, prefix) {
   const searchText = [p.title, p.excerpt, p.category, kws.join(" "), p.sections.map((s) => stripTags(s.h)).join(" ")].join(" ").toLowerCase();
   // Full practice tests carry a bookmark storage key (the bank id) so the dashboard can list their bookmarks.
   const bmAttr = p.bankId ? ` data-bmkey="${p.bankId}"` : "";
-  return `<a class="post-card rc${isTest ? " rc-test" : ""}" href="${prefix}${p.url}"${bmAttr} data-cat="${esc(p.category)}" data-title="${esc(shortTitle(p))}" data-kw="${esc(kws.join("|"))}" data-search="${esc(searchText)}">
+  // Dashboard data: total questions and, for full assessments, topic names in the order the test saves per-topic scores.
+  const topicAttr = p.bankKey ? ` data-topics="${esc([...new Set(BANKS[p.bankKey].map((q) => q.p))].join("|"))}"` : "";
+  return `<a class="post-card rc${isTest ? " rc-test" : ""}" href="${prefix}${p.url}"${bmAttr}${topicAttr} data-total="${qCount}" data-cat="${esc(p.category)}" data-title="${esc(shortTitle(p))}" data-kw="${esc(kws.join("|"))}" data-search="${esc(searchText)}">
         <div class="rc-top">
           <span class="rc-icon">${subjectIcon(p.category)}</span>
           <span class="cat">${esc(p.category)}</span>
@@ -432,32 +434,49 @@ function homePage() {
   </div>
 </section>
 
-<section class="section" id="dashboard" style="background: var(--bg); display: none;">
+<section class="section dash" id="dashboard" aria-labelledby="dashTitle" hidden>
   <div class="container">
-    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px;">
+    <div class="dash-head">
       <div>
-        <h2 class="section-title">Your Learning Dashboard</h2>
-        <p class="section-sub">Track your progress and resume practice where you left off.</p>
+        <h2 class="section-title" id="dashTitle">Your Learning Dashboard</h2>
+        <p class="section-sub">Built only from answers saved in this browser. Nothing is sent to a server.</p>
       </div>
-      <div>
-        <button class="btn btn-outline" id="clearDashBtn">Reset Progress</button>
+      <div class="dash-tools" id="dashTools">
+        <button type="button" class="btn btn-outline btn-sm" id="clearDashBtn">Reset progress</button>
       </div>
-    </div>
-    
-    <div class="stats" style="margin-bottom: 32px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;">
-      <div class="stat"><b id="dashTotalQs">0</b><small>Questions Attempted</small></div>
-      <div class="stat"><b id="dashAccuracy">0%</b><small>Accuracy Rate</small></div>
-      <div class="stat"><b id="dashCompleted">0</b><small>Modules Started</small></div>
-    </div>
-    
-    <div class="post-grid" id="dashGrid">
-      <!-- Populated by JS -->
     </div>
 
-    <div id="dashBookmarks" hidden style="margin-top: 32px;">
-      <h3 class="section-title" style="font-size: 1.15rem;">Bookmarked questions</h3>
-      <ul class="dash-bm-list" id="dashBmList"></ul>
+    <div class="dash-kpis">
+      <div class="dash-kpi"><span class="dash-kpi-label">Questions attempted</span><b id="dashTotalQs">0</b><span class="dash-kpi-sub" id="dashTotalSub"></span></div>
+      <div class="dash-kpi"><span class="dash-kpi-label">Accuracy rate</span><b id="dashAccuracy">0%</b><span class="dash-meter" aria-hidden="true"><i id="dashAccBar"></i></span></div>
+      <div class="dash-kpi"><span class="dash-kpi-label">Modules started</span><b id="dashCompleted">0</b><span class="dash-kpi-sub" id="dashModSub"></span></div>
+      <div class="dash-kpi"><span class="dash-kpi-label">Overall progress</span><b id="dashOverall">0%</b><span class="dash-meter" aria-hidden="true"><i id="dashOverallBar"></i></span></div>
     </div>
+
+    <div class="dash-panels">
+      <div class="dash-panel">
+        <h3 class="dash-h">Recent activity</h3>
+        <ol class="dash-list" id="dashRecent"></ol>
+        <p class="dash-empty" id="dashRecentEmpty" hidden>Activity dates are saved from now on. Answer a question or finish a test to start your log.</p>
+      </div>
+      <div class="dash-panel">
+        <h3 class="dash-h">Weakest topics</h3>
+        <ol class="dash-list" id="dashWeak"></ol>
+        <p class="dash-empty" id="dashWeakEmpty" hidden>Answer at least 3 questions in a guide, or finish a full assessment, to see where to focus.</p>
+      </div>
+      <div class="dash-panel">
+        <h3 class="dash-h">Best assessment scores</h3>
+        <ol class="dash-list" id="dashBest"></ol>
+        <p class="dash-empty" id="dashBestEmpty" hidden>Finish a full-length assessment to record a best score. <a href="practice-tests/">See practice tests</a></p>
+      </div>
+      <div class="dash-panel" id="dashBookmarks" hidden>
+        <h3 class="dash-h">Bookmarked questions</h3>
+        <ul class="dash-bm-list" id="dashBmList"></ul>
+      </div>
+    </div>
+
+    <h3 class="dash-h dash-h-lg">Continue learning</h3>
+    <div class="post-grid" id="dashGrid"></div>
   </div>
 </section>
 
@@ -488,6 +507,21 @@ function homePage() {
         ${FEATURED.slice(0, 4).map((c) => `<button type="button" class="chip" data-try="${esc(c)}">${esc(c)}</button>`).join("\n        ")}
       </div>
       <button type="button" class="btn btn-outline" id="emptyReset">Clear search and filters</button>
+    </div>
+  </div>
+</section>
+
+<section class="section proj-band" id="projects" aria-labelledby="projTitle">
+  <div class="container">
+    <div class="dash-head">
+      <div>
+        <h2 class="section-title" id="projTitle">Hands-on practice projects</h2>
+        <p class="section-sub">Download a synthetic dataset, work through the tasks, then check your results against the answer key.</p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="projects/">All projects</a>
+    </div>
+    <div class="proj-grid">
+      ${PROJECTS.map((pr, i) => projectCard(pr, i, "projects/")).join("\n      ")}
     </div>
   </div>
 </section>
@@ -640,37 +674,60 @@ function testsHub() {
   // Full-length assessments = guides that carry a question bank. Everything is derived from the existing data.
   const tests = posts.filter((p) => p.bankKey);
   const total = STATS.assessmentQuestions;
+  const st = (label, value) => `<div class="exam-stat"><dt>${label}</dt><dd>${value}</dd></div>`;
   const cardHtml = (p) => {
     const n = BANKS[p.bankKey].length;
-    const topics = new Set(BANKS[p.bankKey].map((q) => q.p)).size;
+    const topicList = [...new Set(BANKS[p.bankKey].map((q) => q.p))];
+    const shown = topicList.slice(0, 5);
     const guide = posts.find((g) => g.slug === ((cfg.related || {})[p.slug] || [])[0]);
-    return `<article class="post-card">
-        <div class="thumb" style="background:${p.gradient}" aria-hidden="true">${p.icon}</div>
-        <div class="body">
-          <div class="cat">${esc(p.category)}</div>
-          <h2 style="font-size:1.08rem;color:var(--navy);line-height:1.35">${esc(p.title.replace(/:.*/, ""))}</h2>
-          <p class="excerpt">${esc(p.excerpt)}</p>
-          <div class="card-details">
-            <span>${n} questions across ${topics} topics</span>
-            <span>Untimed: about ${untimedMin(n)} min (rough estimate)</span>
-            <span>Optional timer: ${timedMin(n)} min (${TIMING.timedSecPerQ} s per question)</span>
-          </div>
-          <div class="meta" style="flex-direction:column;align-items:stretch;gap:10px">
-            <a class="btn" href="../${p.url}" aria-label="Start assessment: ${esc(p.title.replace(/:.*/, ""))}">Start Assessment</a>
-            ${guide ? `<a class="btn btn-outline" href="../${guide.url}">Study guide: ${esc(guide.title.replace(/:.*/, ""))}</a>` : ""}
-          </div>
+    const name = esc(shortTitle(p));
+    return `<article class="exam-card" data-best-key="${p.bankId}">
+        <div class="rc-top">
+          <span class="rc-icon">${subjectIcon(p.category)}</span>
+          <span class="cat">${esc(p.category)}</span>
+          <span class="rc-badge">Full assessment</span>
+        </div>
+        <h3>${name}</h3>
+        <p class="excerpt">${esc(p.excerpt)}</p>
+        <dl class="exam-stats">
+          ${st("Questions", n)}
+          ${st("Duration", `~${untimedMin(n)} min`)}
+          ${st("Timed mode", `${timedMin(n)} min`)}
+          ${st("Difficulty", "Intermediate – Advanced")}
+        </dl>
+        <div class="exam-topics">
+          <span class="exam-topics-label">${topicList.length} topics covered</span>
+          <ul>${shown.map((t) => `<li>${esc(t)}</li>`).join("")}${topicList.length > shown.length ? `<li class="more">+${topicList.length - shown.length} more</li>` : ""}</ul>
+        </div>
+        <p class="exam-best" hidden>Your best score: <b></b></p>
+        <div class="exam-actions">
+          <a class="btn" href="../${p.url}" aria-label="Start assessment: ${name}">Start Assessment</a>
+          ${guide ? `<a class="exam-guide-link" href="../${guide.url}">Related study guide: <b>${esc(shortTitle(guide))}</b> →</a>` : ""}
         </div>
       </article>`;
   };
+  // Short guide quizzes: guides with inline questions, linked to the section that holds them.
+  const quizzes = posts.filter((p) => !p.bankKey && getQuestionCount(p) > 0).map((p) => {
+    const s = p.sections.find((x) => x.body.includes("data-quiz"));
+    return { p, n: getQuestionCount(p), href: `../${p.url}${s ? "#" + s.id : ""}` };
+  });
   const body = `${pageHero("Practice Tests", "Full-length unofficial practice assessments. Choose one, answer at your own pace and get an explanation for every question.")}
-<div class="container" style="padding-top:32px;padding-bottom:32px">
+<div class="container" style="padding-top:32px;padding-bottom:40px">
   <p class="note"><b>Unofficial practice material.</b> These tests are independent study aids written by SkillPrep. They are not official exam content and are not affiliated with or endorsed by any exam provider, employer or software vendor. Scores here do not predict results on any real assessment.</p>
-  <h2 class="section-title" style="margin:24px 0 6px">${STATS.assessments} full-length assessments · ${total} questions</h2>
-  <p class="section-sub">Your answers and bookmarks are saved only in this browser. Want to revise first? Each assessment links to its study guide.</p>
-  <div class="post-grid" style="margin-top:20px">
+  <div class="exam-compare">
+    <div><b>Full-length assessment</b><span>${STATS.assessments} available · scored at the end · topic breakdown · best score saved · optional timer</span></div>
+    <div><b>Guide quiz</b><span>${quizzes.length} guides · short · instant feedback on each question · inside the study guide</span></div>
+  </div>
+  <h2 class="section-title" style="margin:32px 0 6px">${STATS.assessments} full-length assessments · ${total} questions</h2>
+  <p class="section-sub">Your answers and bookmarks are saved only in this browser. Durations are rough estimates (about ${TIMING.untimedSecPerQ} s per question untimed; the optional timer allows ${TIMING.timedSecPerQ} s).</p>
+  <div class="exam-grid">
       ${tests.map(cardHtml).join("\n      ")}
   </div>
-  <p style="margin-top:28px">Looking for shorter quizzes? Every <a href="../guides/">study guide</a> includes its own practice questions.</p>
+  <h2 class="section-title" style="margin:44px 0 6px" id="guide-quizzes">Short guide quizzes</h2>
+  <p class="section-sub">Quick checks at the end of each study guide. Answer one question at a time and see the explanation straight away.</p>
+  <ul class="quiz-list">
+    ${quizzes.map(({ p, n, href }) => `<li><a href="${href}"><span class="rc-icon rc-icon-sm">${subjectIcon(p.category, 18)}</span><span class="quiz-list-title">${esc(shortTitle(p))}<small>${esc(p.category)}</small></span><span class="quiz-list-n">${n} questions</span></a></li>`).join("\n    ")}
+  </ul>
 </div>`;
   return layout({
     title: `Practice Tests: Unofficial Full-Length Assessments | ${cfg.siteName}`,
@@ -840,6 +897,34 @@ for (const pr of PROJECTS) {
   if (!posts.some((x) => x.slug === pr.guide[0])) throw new Error(`Project ${pr.slug}: guide ${pr.guide[0]} not found`);
 }
 
+// Project cards: icon from the related guide's subject; links go to real anchors on the project page.
+const projSecId = (pr, re) => { const s = pr.sections.find((x) => re.test(x.h)); return s ? slugify(s.h) : ""; };
+function projectCard(pr, i, base = "") {
+  const guide = posts.find((x) => x.slug === pr.guide[0]);
+  const tasks = projSecId(pr, /^Tasks$/);
+  const key = projSecId(pr, /^(Answer key|Expected values)$/);
+  const name = esc(pr.title.replace(/^Project \d: /, ""));
+  return `<article class="proj-card">
+        <div class="rc-top">
+          <span class="rc-icon">${subjectIcon(guide ? guide.category : "")}</span>
+          <span class="cat">Project ${i + 1}</span>
+        </div>
+        <h3><a href="${base}${pr.slug}/">${name}</a></h3>
+        <p class="excerpt">${esc(pr.excerpt)}</p>
+        <dl class="exam-stats">
+          <div class="exam-stat"><dt>Difficulty</dt><dd>${esc(pr.level)}</dd></div>
+          <div class="exam-stat"><dt>Tools</dt><dd>${esc(pr.tool)}</dd></div>
+          <div class="exam-stat"><dt>Time</dt><dd>${esc(pr.time)}</dd></div>
+          <div class="exam-stat"><dt>Dataset</dt><dd>${pr.files.length} file${pr.files.length === 1 ? "" : "s"}</dd></div>
+        </dl>
+        <div class="proj-files"><span>Download:</span> ${pr.files.map((f) => `<a href="${base}data/${f}" download>${esc(f)}</a>`).join(" ")}</div>
+        <div class="exam-actions">
+          <a class="btn" href="${base}${pr.slug}/${tasks ? "#" + tasks : ""}">Instructions</a>
+          <a class="btn btn-outline" href="${base}${pr.slug}/${key ? "#" + key : tasks ? "#" + tasks : ""}">${key ? "Answer key" : "Answer key (solutions in each task)"}</a>
+        </div>
+      </article>`;
+}
+
 function projectsHub() {
   const body = `<section class="article-hero"><div class="container">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> <span aria-hidden="true" class="sep">›</span> <span aria-current="page">Projects</span></nav>
@@ -847,15 +932,18 @@ function projectsHub() {
   <h1>Practice Projects with Downloadable Data</h1>
   <div class="meta"><span>${PROJECTS.length} projects</span><span>Free to download</span></div>
 </div></section>
+<section class="proj-section" aria-label="Projects">
+  <div class="container">
+    <div class="proj-grid">
+      ${PROJECTS.map((pr, i) => projectCard(pr, i)).join("\n      ")}
+    </div>
+  </div>
+</section>
 <div class="container article-wrap">
   <article class="article-body">
     <p class="note"><b>Unofficial study resource.</b> These projects are independent practice material, not official content from any software vendor.</p>
     <p class="lead">Reading about a skill is not the same as using it. Each project gives you a dataset to download, a set of tasks, and an answer key so you can check your work.</p>
     <div class="callout"><b>Synthetic data</b> Every file is generated by a seeded script (<code>tools/make_data.py</code> in the site's repository). It describes no real company, person or sale.</div>
-    <table>
-      <tr><th>Project</th><th>Tool</th><th>Level</th><th>Files</th></tr>
-      ${PROJECTS.map((pr) => `<tr><td><a href="${pr.slug}/">${esc(pr.title.replace(/^Project \d: /, ""))}</a></td><td>${esc(pr.tool)}</td><td>${esc(pr.level)}</td><td>${pr.files.length}</td></tr>`).join("\n      ")}
-    </table>
     <h2>How to use these projects</h2>
     <ol>
       <li>Download the data and read the task list.</li>
@@ -891,7 +979,7 @@ function projectPage(pr) {
   <article class="article-body">
     <p class="note"><b>Unofficial study resource.</b> Independent practice material, not affiliated with any software vendor.</p>
     <p class="lead">${pr.intro}</p>
-    ${pr.sections.map((s) => `<h2>${esc(s.h)}</h2>${s.body}`).join("\n    ")}
+    ${pr.sections.map((s) => `<h2 id="${slugify(s.h)}">${esc(s.h)}</h2>${s.body}`).join("\n    ")}
     <hr class="sep">
     <a href="../" class="btn btn-link">← All projects</a>
   </article>
