@@ -741,9 +741,18 @@ document.querySelectorAll(".mock-hint").forEach(hint => {
     if (!seen) {
       consent.hidden = false;
     }
+    // While the notice is showing, reserve its height at the bottom of the page (and lift the back-to-top button) so it never covers content.
+    var reserve = function () {
+      var open = !consent.hidden;
+      document.documentElement.classList.toggle("cookie-open", open);
+      document.documentElement.style.setProperty("--cookie-h", open ? Math.ceil(consent.getBoundingClientRect().height) + "px" : "0px");
+    };
+    reserve();
+    window.addEventListener("resize", reserve);
     btnAccept.addEventListener("click", function() {
       try { localStorage.setItem("skillprep:cookie_consent", "accepted"); } catch (e) {}
       consent.hidden = true;
+      reserve();
     });
   }
 })();
@@ -890,4 +899,46 @@ document.querySelectorAll(".mock-hint").forEach(hint => {
   }
   markScrollableTables();
   window.addEventListener("resize", markScrollableTables);
+})();
+
+(function () {
+  // Copy buttons for code blocks in study guides. A small bar is added above each <pre>; the code itself is untouched.
+  var pres = document.querySelectorAll(".article-body pre");
+  if (!pres.length) return;
+  var fallbackCopy = function (text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  };
+  Array.prototype.forEach.call(pres, function (pre) {
+    var wrap = document.createElement("div");
+    wrap.className = "code-block";
+    var bar = document.createElement("div");
+    bar.className = "code-bar";
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "code-copy"; btn.textContent = "Copy";
+    btn.setAttribute("aria-label", "Copy code to clipboard");
+    var live = document.createElement("span");
+    live.className = "visually-hidden"; live.setAttribute("role", "status");
+    var timer = null;
+    var done = function (ok) {
+      btn.textContent = ok ? "Copied" : "Press Ctrl+C";
+      live.textContent = ok ? "Code copied to clipboard" : "Could not copy automatically";
+      clearTimeout(timer);
+      timer = setTimeout(function () { btn.textContent = "Copy"; live.textContent = ""; }, 2000);
+    };
+    btn.addEventListener("click", function () {
+      var text = pre.innerText.replace(/\n$/, "");
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+      } else { done(fallbackCopy(text)); }
+    });
+    bar.appendChild(btn); bar.appendChild(live);
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(bar); wrap.appendChild(pre);
+  });
 })();
