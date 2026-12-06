@@ -778,8 +778,8 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1
 .proj-card { border-top-color: var(--navy); }
 [data-theme="dark"] .proj-card { border-top-color: var(--teal); }
 .exam-card .cat, .proj-card .cat { margin: 0; color: var(--teal-text); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.exam-card h3, .proj-card h3 { margin: 14px 0 6px; font-size: 1.15rem; line-height: 1.35; color: var(--navy); }
-.proj-card h3 a { color: inherit; }
+.exam-card h3, .proj-card h2, .proj-card h3 { margin: 14px 0 6px; font-size: 1.15rem; line-height: 1.35; color: var(--navy); }
+.proj-card h2 a, .proj-card h3 a { color: inherit; }
 .exam-card .excerpt, .proj-card .excerpt { font-size: .9rem; line-height: 1.55; color: var(--muted); margin: 0; }
 .exam-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 16px 0 0; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .exam-stat { padding: 10px 12px; background: var(--card); min-width: 0; }

@@ -910,7 +910,7 @@ for (const pr of PROJECTS) {
 
 // Project cards: icon from the related guide's subject; links go to real anchors on the project page.
 const projSecId = (pr, re) => { const s = pr.sections.find((x) => re.test(x.h)); return s ? slugify(s.h) : ""; };
-function projectCard(pr, i, base = "") {
+function projectCard(pr, i, base = "", lvl = 3) {
   const guide = posts.find((x) => x.slug === pr.guide[0]);
   const tasks = projSecId(pr, /^Tasks$/);
   const key = projSecId(pr, /^(Answer key|Expected values)$/);
@@ -920,7 +920,7 @@ function projectCard(pr, i, base = "") {
           <span class="rc-icon">${subjectIcon(guide ? guide.category : "")}</span>
           <span class="cat">Project ${i + 1}</span>
         </div>
-        <h3><a href="${base}${pr.slug}/">${name}</a></h3>
+        <h${lvl}><a href="${base}${pr.slug}/">${name}</a></h${lvl}>
         <p class="excerpt">${esc(pr.excerpt)}</p>
         <dl class="exam-stats">
           <div class="exam-stat"><dt>Difficulty</dt><dd>${esc(pr.level)}</dd></div>
@@ -946,7 +946,7 @@ function projectsHub() {
 <section class="proj-section" aria-label="Projects">
   <div class="container">
     <div class="proj-grid">
-      ${PROJECTS.map((pr, i) => projectCard(pr, i)).join("\n      ")}
+      ${PROJECTS.map((pr, i) => projectCard(pr, i, "", 2)).join("\n      ")}
     </div>
   </div>
 </section>
