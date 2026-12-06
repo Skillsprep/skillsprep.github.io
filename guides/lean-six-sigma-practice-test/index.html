@@ -46,7 +46,7 @@
       <a href="../../about/">About</a>
       <a href="../../contact/">Contact</a>
     </nav>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">◐</button>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   </div>
 </header>
 <main id="main">
@@ -522,6 +522,14 @@
     <h2 id="sources">Sources &amp; further reading</h2>
     <ul class="sources"><li><a href="https://asq.org/quality-resources/pdca-cycle" rel="noopener noreferrer" target="_blank">PDCA cycle — ASQ</a></li><li><a href="https://asq.org/quality-resources/five-whys" rel="noopener noreferrer" target="_blank">Five Whys — ASQ</a></li><li><a href="https://www.engineeringchallenges.org/" rel="noopener noreferrer" target="_blank">NAE Grand Challenges for Engineering</a></li></ul>
     <hr class="sep">
+    <section class="rel-guides" aria-labelledby="relTitle">
+      <h2 id="relTitle">Keep learning</h2>
+      <div class="rel-grid">
+        <a class="rel-card" href="../../guides/lean-six-sigma-study-guide/"><span class="rc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="rel-text"><small>Lean Six Sigma</small><b>Lean Six Sigma Study Guide</b><span>14 min read</span></span></a>
+        <a class="rel-card" href="../../guides/project-management-study-guide/"><span class="rc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9zM9 12l2 2 4-4"/></svg></span><span class="rel-text"><small>Project Management</small><b>Project Management Study Guide</b><span>8 min read</span></span></a>
+        <a class="rel-card" href="../../guides/excel-study-guide/"><span class="rc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><span class="rel-text"><small>Excel</small><b>Excel Study Guide</b><span>8 min read</span></span></a>
+      </div>
+    </section>
     <nav class="prevnext" aria-label="More guides">
       <a class="prev" href="../../guides/lean-six-sigma-study-guide/"><small>← Previous</small>Lean Six Sigma Study Guide: DMAIC, Root-Cause Tools &amp; Control Charts</a>
       <span></span>
@@ -566,27 +574,34 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div>
+      <div class="foot-intro">
         <h2 class="foot-h">SkillPrep</h2>
-        <p class="foot-about">Concept-first study guides and practice tests for everyday work skills. Learn the "why" behind every answer.</p>
+        <p class="foot-about">Free, concept-first study guides and unofficial practice tests for everyday work skills. Learn the "why" behind every answer.</p>
       </div>
-      <div>
-        <h2 class="foot-h">Explore</h2>
-        <a href="../../">All guides</a>
-        <a href="../../guides/">Guides</a>
-        <a href="../../practice-tests/">Practice Tests</a>
-        <a href="../../projects/">Projects</a>
-        <a href="../../about/">About</a>
-        <a href="../../contact/">Contact</a>
-        <a href="../../privacy/">Privacy</a>
-        <a href="../../terms/">Terms</a>
-      </div>
-      <div>
-        <h2 class="foot-h">Popular guides</h2>
+      <nav aria-labelledby="footLearn">
+        <h2 class="foot-h" id="footLearn">Learning resources</h2>
+        <a href="../.././#guides">All learning resources</a>
+        <a href="../../guides/">Study guides by subject</a>
         <a href="../../guides/excel-study-guide/">Excel Study Guide</a>
         <a href="../../guides/python-study-guide/">Python Fundamentals</a>
         <a href="../../guides/advanced-python-study-guide/">Advanced Python Study Guide</a>
-      </div>
+      </nav>
+      <nav aria-labelledby="footPractice">
+        <h2 class="foot-h" id="footPractice">Practice &amp; projects</h2>
+        <a href="../../practice-tests/">Practice tests</a>
+        <a href="../../practice-tests/#guide-quizzes">Short guide quizzes</a>
+        <a href="../../projects/">Hands-on projects</a>
+        <a href="../../projects/sales-cleanup-excel-sheets/">Clean and Analyse a Messy Sales File</a>
+        <a href="../../projects/shop-sql-queries/">Answer Business Questions with SQL</a>
+        <a href="../../projects/power-bi-sales-model/">Build a Star Schema and DAX Measures in Power BI</a>
+      </nav>
+      <nav aria-labelledby="footAbout">
+        <h2 class="foot-h" id="footAbout">About &amp; policies</h2>
+        <a href="../../about/">About</a>
+        <a href="../../contact/">Contact</a>
+        <a href="../../privacy/">Privacy policy</a>
+        <a href="../../terms/">Terms of use</a>
+      </nav>
     </div>
     <div class="footer-bottom">
       <span>© 2026 SkillPrep. All rights reserved.</span>
@@ -597,7 +612,7 @@
 <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
 <div id="cookieConsent" class="cookie-consent" role="region" aria-label="Cookie and advertising notice" hidden>
   <div class="cookie-inner">
-    <p>SkillPrep stores your quiz progress, theme choice and this notice in your browser's local storage, and sets no cookies of its own. Ads are served by Google AdSense, which may use cookies; where the law requires it, Google shows its own consent choices. See our <a href="../../privacy/">Privacy Policy</a>.</p>
+    <p>SkillPrep stores your quiz progress, theme choice and this notice in your browser's local storage, and sets no cookies of its own. Ads are served by Google AdSense, which may use cookies<span class="ck-more">; where the law requires it, Google shows its own consent choices</span>. See our <a href="../../privacy/">Privacy Policy</a>.</p>
     <div class="cookie-actions">
       <button id="cookieAccept" class="btn">OK</button>
     </div>

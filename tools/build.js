@@ -271,7 +271,7 @@ ${extraHead}${ld.map(jsonLd).join("\n")}
       ${navItem("about", "About", link("about/"))}
       ${navItem("contact", "Contact", link("contact/"))}
     </nav>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">◐</button>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   </div>
 </header>
 <main id="main">
@@ -280,25 +280,30 @@ ${body}
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div>
+      <div class="foot-intro">
         <h2 class="foot-h">${esc(cfg.siteName)}</h2>
-        <p class="foot-about">Concept-first study guides and practice tests for everyday work skills. Learn the "why" behind every answer.</p>
+        <p class="foot-about">Free, concept-first study guides and unofficial practice tests for everyday work skills. Learn the "why" behind every answer.</p>
       </div>
-      <div>
-        <h2 class="foot-h">Explore</h2>
-        <a href="${home}">All guides</a>
-        <a href="${link("guides/")}">Guides</a>
-        <a href="${link("practice-tests/")}">Practice Tests</a>
-        <a href="${link("projects/")}">Projects</a>
+      <nav aria-labelledby="footLearn">
+        <h2 class="foot-h" id="footLearn">Learning resources</h2>
+        <a href="${link("./#guides")}">All learning resources</a>
+        <a href="${link("guides/")}">Study guides by subject</a>
+        ${popular.map((p) => `<a href="${link(p.url)}">${esc(p.title.split(":")[0])}</a>`).join("\n        ")}
+      </nav>
+      <nav aria-labelledby="footPractice">
+        <h2 class="foot-h" id="footPractice">Practice &amp; projects</h2>
+        <a href="${link("practice-tests/")}">Practice tests</a>
+        <a href="${link("practice-tests/#guide-quizzes")}">Short guide quizzes</a>
+        <a href="${link("projects/")}">Hands-on projects</a>
+        ${typeof PROJECTS !== "undefined" ? PROJECTS.map((pr) => `<a href="${link("projects/" + pr.slug + "/")}">${esc(pr.title.replace(/^Project \d: /, ""))}</a>`).join("\n        ") : ""}
+      </nav>
+      <nav aria-labelledby="footAbout">
+        <h2 class="foot-h" id="footAbout">About &amp; policies</h2>
         <a href="${link("about/")}">About</a>
         <a href="${link("contact/")}">Contact</a>
-        <a href="${link("privacy/")}">Privacy</a>
-        <a href="${link("terms/")}">Terms</a>
-      </div>
-      <div>
-        <h2 class="foot-h">Popular guides</h2>
-        ${popular.map((p) => `<a href="${link(p.url)}">${esc(p.title.split(":")[0])}</a>`).join("\n        ")}
-      </div>
+        <a href="${link("privacy/")}">Privacy policy</a>
+        <a href="${link("terms/")}">Terms of use</a>
+      </nav>
     </div>
     <div class="footer-bottom">
       <span>© 2026 ${esc(cfg.siteName)}. All rights reserved.</span>
@@ -309,7 +314,7 @@ ${body}
 <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
 <div id="cookieConsent" class="cookie-consent" role="region" aria-label="Cookie and advertising notice" hidden>
   <div class="cookie-inner">
-    <p>SkillPrep stores your quiz progress, theme choice and this notice in your browser's local storage, and sets no cookies of its own. Ads are served by Google AdSense, which may use cookies; where the law requires it, Google shows its own consent choices. See our <a href="${link("privacy/")}">Privacy Policy</a>.</p>
+    <p>SkillPrep stores your quiz progress, theme choice and this notice in your browser's local storage, and sets no cookies of its own. Ads are served by Google AdSense, which may use cookies<span class="ck-more">; where the law requires it, Google shows its own consent choices</span>. See our <a href="${link("privacy/")}">Privacy Policy</a>.</p>
     <div class="cookie-actions">
       <button id="cookieAccept" class="btn">OK</button>
     </div>
@@ -593,6 +598,12 @@ function guidePage(p) {
     ${p.sources.length ? `<h2 id="sources">Sources &amp; further reading</h2>
     <ul class="sources">${p.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener noreferrer" target="_blank">${esc(t)}</a></li>`).join("")}</ul>` : ""}
     <hr class="sep">
+    <section class="rel-guides" aria-labelledby="relTitle">
+      <h2 id="relTitle">Keep learning</h2>
+      <div class="rel-grid">
+        ${rel.map((r) => `<a class="rel-card" href="${prefix}${r.url}"><span class="rc-icon">${subjectIcon(r.category, 20)}</span><span class="rel-text"><small>${esc(r.category)}</small><b>${esc(shortTitle(r))}</b><span>${esc(r.readTime)}</span></span></a>`).join("\n        ")}
+      </div>
+    </section>
     <nav class="prevnext" aria-label="More guides">
       ${prev ? `<a class="prev" href="${prefix}${prev.url}"><small>← Previous</small>${esc(prev.title)}</a>` : "<span></span>"}
       ${next ? `<a class="next" href="${prefix}${next.url}"><small>Next →</small>${esc(next.title)}</a>` : "<span></span>"}

@@ -46,7 +46,7 @@
       <a href="../../about/">About</a>
       <a href="../../contact/">Contact</a>
     </nav>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">◐</button>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   </div>
 </header>
 <main id="main">
@@ -599,6 +599,14 @@ unittest.main()</code></pre></li>
     <h2 id="sources">Sources &amp; further reading</h2>
     <ul class="sources"><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods" rel="noopener noreferrer" target="_blank">HTTP request methods — MDN Web Docs</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status" rel="noopener noreferrer" target="_blank">HTTP response status codes — MDN Web Docs</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON" rel="noopener noreferrer" target="_blank">JSON — MDN Web Docs</a></li><li><a href="https://docs.python.org/3/library/unittest.html" rel="noopener noreferrer" target="_blank">unittest — The Python Standard Library</a></li><li><a href="https://owasp.org/www-project-top-ten/" rel="noopener noreferrer" target="_blank">OWASP Top Ten</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" rel="noopener noreferrer" target="_blank">SQL Injection Prevention Cheat Sheet — OWASP</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html" rel="noopener noreferrer" target="_blank">Input Validation Cheat Sheet — OWASP</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="noopener noreferrer" target="_blank">Secrets Management Cheat Sheet — OWASP</a></li></ul>
     <hr class="sep">
+    <section class="rel-guides" aria-labelledby="relTitle">
+      <h2 id="relTitle">Keep learning</h2>
+      <div class="rel-grid">
+        <a class="rel-card" href="../../guides/git-study-guide/"><span class="rc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 5.5"/></svg></span><span class="rel-text"><small>Git</small><b>Git Study Guide</b><span>9 min read</span></span></a>
+        <a class="rel-card" href="../../guides/javascript-study-guide/"><span class="rc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg></span><span class="rel-text"><small>JavaScript</small><b>JavaScript Fundamentals</b><span>9 min read</span></span></a>
+        <a class="rel-card" href="../../guides/python-study-guide/"><span class="rc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 17 6-5-6-5"/><path d="M12 19h8"/></svg></span><span class="rel-text"><small>Python</small><b>Python Fundamentals</b><span>9 min read</span></span></a>
+      </div>
+    </section>
     <nav class="prevnext" aria-label="More guides">
       <a class="prev" href="../../guides/git-study-guide/"><small>← Previous</small>Git Study Guide: Commands and Concepts</a>
       <a class="next" href="../../guides/powerpoint-study-guide/"><small>Next →</small>PowerPoint Study Guide: Efficient Slide Skills</a>
@@ -647,27 +655,34 @@ unittest.main()</code></pre></li>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div>
+      <div class="foot-intro">
         <h2 class="foot-h">SkillPrep</h2>
-        <p class="foot-about">Concept-first study guides and practice tests for everyday work skills. Learn the "why" behind every answer.</p>
+        <p class="foot-about">Free, concept-first study guides and unofficial practice tests for everyday work skills. Learn the "why" behind every answer.</p>
       </div>
-      <div>
-        <h2 class="foot-h">Explore</h2>
-        <a href="../../">All guides</a>
-        <a href="../../guides/">Guides</a>
-        <a href="../../practice-tests/">Practice Tests</a>
-        <a href="../../projects/">Projects</a>
-        <a href="../../about/">About</a>
-        <a href="../../contact/">Contact</a>
-        <a href="../../privacy/">Privacy</a>
-        <a href="../../terms/">Terms</a>
-      </div>
-      <div>
-        <h2 class="foot-h">Popular guides</h2>
+      <nav aria-labelledby="footLearn">
+        <h2 class="foot-h" id="footLearn">Learning resources</h2>
+        <a href="../.././#guides">All learning resources</a>
+        <a href="../../guides/">Study guides by subject</a>
         <a href="../../guides/excel-study-guide/">Excel Study Guide</a>
         <a href="../../guides/python-study-guide/">Python Fundamentals</a>
         <a href="../../guides/advanced-python-study-guide/">Advanced Python Study Guide</a>
-      </div>
+      </nav>
+      <nav aria-labelledby="footPractice">
+        <h2 class="foot-h" id="footPractice">Practice &amp; projects</h2>
+        <a href="../../practice-tests/">Practice tests</a>
+        <a href="../../practice-tests/#guide-quizzes">Short guide quizzes</a>
+        <a href="../../projects/">Hands-on projects</a>
+        <a href="../../projects/sales-cleanup-excel-sheets/">Clean and Analyse a Messy Sales File</a>
+        <a href="../../projects/shop-sql-queries/">Answer Business Questions with SQL</a>
+        <a href="../../projects/power-bi-sales-model/">Build a Star Schema and DAX Measures in Power BI</a>
+      </nav>
+      <nav aria-labelledby="footAbout">
+        <h2 class="foot-h" id="footAbout">About &amp; policies</h2>
+        <a href="../../about/">About</a>
+        <a href="../../contact/">Contact</a>
+        <a href="../../privacy/">Privacy policy</a>
+        <a href="../../terms/">Terms of use</a>
+      </nav>
     </div>
     <div class="footer-bottom">
       <span>© 2026 SkillPrep. All rights reserved.</span>
@@ -678,7 +693,7 @@ unittest.main()</code></pre></li>
 <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
 <div id="cookieConsent" class="cookie-consent" role="region" aria-label="Cookie and advertising notice" hidden>
   <div class="cookie-inner">
-    <p>SkillPrep stores your quiz progress, theme choice and this notice in your browser's local storage, and sets no cookies of its own. Ads are served by Google AdSense, which may use cookies; where the law requires it, Google shows its own consent choices. See our <a href="../../privacy/">Privacy Policy</a>.</p>
+    <p>SkillPrep stores your quiz progress, theme choice and this notice in your browser's local storage, and sets no cookies of its own. Ads are served by Google AdSense, which may use cookies<span class="ck-more">; where the law requires it, Google shows its own consent choices</span>. See our <a href="../../privacy/">Privacy Policy</a>.</p>
     <div class="cookie-actions">
       <button id="cookieAccept" class="btn">OK</button>
     </div>

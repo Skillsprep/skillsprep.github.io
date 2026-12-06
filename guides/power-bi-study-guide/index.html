@@ -46,7 +46,7 @@
       <a href="../../about/">About</a>
       <a href="../../contact/">Contact</a>
     </nav>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">◐</button>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   </div>
 </header>
 <main id="main">
@@ -491,6 +491,14 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
         </ul>
     
     <hr class="sep">
+    <section class="rel-guides" aria-labelledby="relTitle">
+      <h2 id="relTitle">Keep learning</h2>
+      <div class="rel-grid">
+        <a class="rel-card" href="../../guides/power-bi-practice-test/"><span class="rc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/></svg></span><span class="rel-text"><small>Power BI</small><b>Power BI Practice Test</b><span>About 20 min (untimed)</span></span></a>
+        <a class="rel-card" href="../../guides/excel-study-guide/"><span class="rc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><span class="rel-text"><small>Excel</small><b>Excel Study Guide</b><span>8 min read</span></span></a>
+        <a class="rel-card" href="../../guides/sql-study-guide/"><span class="rc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="rel-text"><small>SQL</small><b>SQL Study Guide</b><span>9 min read</span></span></a>
+      </div>
+    </section>
     <nav class="prevnext" aria-label="More guides">
       <a class="prev" href="../../guides/sql-study-guide/"><small>← Previous</small>SQL Study Guide: Queries You Should Master</a>
       <a class="next" href="../../guides/power-bi-practice-test/"><small>Next →</small>Power BI Practice Test: 40 Unofficial Questions</a>
@@ -542,27 +550,34 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div>
+      <div class="foot-intro">
         <h2 class="foot-h">SkillPrep</h2>
-        <p class="foot-about">Concept-first study guides and practice tests for everyday work skills. Learn the "why" behind every answer.</p>
+        <p class="foot-about">Free, concept-first study guides and unofficial practice tests for everyday work skills. Learn the "why" behind every answer.</p>
       </div>
-      <div>
-        <h2 class="foot-h">Explore</h2>
-        <a href="../../">All guides</a>
-        <a href="../../guides/">Guides</a>
-        <a href="../../practice-tests/">Practice Tests</a>
-        <a href="../../projects/">Projects</a>
-        <a href="../../about/">About</a>
-        <a href="../../contact/">Contact</a>
-        <a href="../../privacy/">Privacy</a>
-        <a href="../../terms/">Terms</a>
-      </div>
-      <div>
-        <h2 class="foot-h">Popular guides</h2>
+      <nav aria-labelledby="footLearn">
+        <h2 class="foot-h" id="footLearn">Learning resources</h2>
+        <a href="../.././#guides">All learning resources</a>
+        <a href="../../guides/">Study guides by subject</a>
         <a href="../../guides/excel-study-guide/">Excel Study Guide</a>
         <a href="../../guides/python-study-guide/">Python Fundamentals</a>
         <a href="../../guides/advanced-python-study-guide/">Advanced Python Study Guide</a>
-      </div>
+      </nav>
+      <nav aria-labelledby="footPractice">
+        <h2 class="foot-h" id="footPractice">Practice &amp; projects</h2>
+        <a href="../../practice-tests/">Practice tests</a>
+        <a href="../../practice-tests/#guide-quizzes">Short guide quizzes</a>
+        <a href="../../projects/">Hands-on projects</a>
+        <a href="../../projects/sales-cleanup-excel-sheets/">Clean and Analyse a Messy Sales File</a>
+        <a href="../../projects/shop-sql-queries/">Answer Business Questions with SQL</a>
+        <a href="../../projects/power-bi-sales-model/">Build a Star Schema and DAX Measures in Power BI</a>
+      </nav>
+      <nav aria-labelledby="footAbout">
+        <h2 class="foot-h" id="footAbout">About &amp; policies</h2>
+        <a href="../../about/">About</a>
+        <a href="../../contact/">Contact</a>
+        <a href="../../privacy/">Privacy policy</a>
+        <a href="../../terms/">Terms of use</a>
+      </nav>
     </div>
     <div class="footer-bottom">
       <span>© 2026 SkillPrep. All rights reserved.</span>
@@ -573,7 +588,7 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
 <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
 <div id="cookieConsent" class="cookie-consent" role="region" aria-label="Cookie and advertising notice" hidden>
   <div class="cookie-inner">
-    <p>SkillPrep stores your quiz progress, theme choice and this notice in your browser's local storage, and sets no cookies of its own. Ads are served by Google AdSense, which may use cookies; where the law requires it, Google shows its own consent choices. See our <a href="../../privacy/">Privacy Policy</a>.</p>
+    <p>SkillPrep stores your quiz progress, theme choice and this notice in your browser's local storage, and sets no cookies of its own. Ads are served by Google AdSense, which may use cookies<span class="ck-more">; where the law requires it, Google shows its own consent choices</span>. See our <a href="../../privacy/">Privacy Policy</a>.</p>
     <div class="cookie-actions">
       <button id="cookieAccept" class="btn">OK</button>
     </div>
