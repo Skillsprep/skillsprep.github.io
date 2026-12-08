@@ -86,6 +86,7 @@
       </div>
     </details>
     <p class="lead">JavaScript interviews and skills tests lean heavily on language fundamentals. Questions about output, scope, and type coercion are common — framework knowledge matters far less.</p>
+    <aside class="takeaways" aria-labelledby="takeTitle"><h2 id="takeTitle">Key takeaways</h2><ul><li>Only a fixed set of values are falsy. [], {} and &quot;0&quot; are truthy. Prefer === over ==.</li><li>?? falls back only on null or undefined, whereas || also replaces legitimate values such as 0.</li><li>Execution order is synchronous code, then microtasks (promises, code after await), then macrotasks such as setTimeout.</li><li>this is set by the call site, except in arrow functions. A method detached from its object loses this; use bind or an arrow wrapper. Closures capture variables: var is shared across a loop, let is per iteration.</li><li>fetch rejects only on network failure, so check res.ok. forEach ignores async callbacks, and await in a loop runs sequentially while Promise.all runs concurrently.</li><li>sort without a comparator compares as strings ([10, 9, 1] becomes [1, 10, 9]). map, filter and slice return new arrays; push, splice, sort and reverse mutate. Give reduce an initial value.</li></ul></aside>
     <h2 id="core-topics-to-know">Core topics to know</h2>
         <ul>
           <li><b>var vs let vs const</b> — scoping, hoisting, and the temporal dead zone</li>

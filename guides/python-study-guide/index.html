@@ -86,6 +86,7 @@
       </div>
     </details>
     <p class="lead">Python interviews and skills tests usually probe core language knowledge rather than frameworks. A solid grip on built-in data types, iteration, error handling, and a few intermediate features like comprehensions and decorators covers most of it.</p>
+    <aside class="takeaways" aria-labelledby="takeTitle"><h2 id="takeTitle">Key takeaways</h2><ul><li>A variable is a name pointing to an object. b = a creates a second name for the same object; == compares values, while is compares identity (use is for None).</li><li>Default arguments are evaluated once, when the function is defined, so a mutable default is shared between calls. Use None and create the object inside.</li><li>Scope follows LEGB. Assigning to a name anywhere in a function makes it local for the whole function, and naming a variable after a built-in hides that built-in.</li><li>Closures bind late; a default argument fixes a loop variable. Generators are lazy and can be used only once.</li><li>Catch the narrowest exception you can. A bare except: also catches KeyboardInterrupt and SystemExit, and type hints are not enforced at runtime.</li></ul></aside>
     <h2 id="topics-to-know-cold">Topics to know cold</h2>
         <p>These are the areas worth being able to explain from memory:</p>
         <ul>

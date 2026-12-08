@@ -927,3 +927,11 @@ html.cookie-open .back-top { bottom: calc(var(--cookie-h) + 32px); }
 @media (max-width: 600px) { .cookie-inner .ck-more { display: none; } .cookie-inner p { font-size: .78rem; } }
 
 .sidebar .btn.btn-link { padding: 9px 16px; min-height: 40px; }
+
+/* ===== Key takeaways (guides) ===== */
+.article-body .takeaways { margin: 24px 0 8px; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--teal-text); border-radius: var(--radius); }
+.article-body .takeaways h2 { margin: 0 0 10px; padding: 0; border: 0; font-size: var(--fs-h3); line-height: var(--lh-head); color: var(--navy); }
+.article-body .takeaways ul { margin: 0; padding-left: 20px; }
+.article-body .takeaways li { margin: 0 0 8px; color: var(--body); }
+.article-body .takeaways li:last-child { margin-bottom: 0; }
+@media (max-width: 480px) { .article-body .takeaways { padding: 14px 14px 14px 16px; } }
