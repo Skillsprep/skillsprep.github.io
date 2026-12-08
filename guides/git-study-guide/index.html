@@ -86,6 +86,7 @@
       </div>
     </details>
     <p class="lead">Interviews and skills tests focus on everyday version-control workflows. Questions often present a situation ("you committed to the wrong branch") and ask for the correct command sequence.</p>
+    <aside class="takeaways" aria-labelledby="takeTitle"><h2 id="takeTitle">Key takeaways</h2><ul><li>Changes move from working tree to index (git add) to repository (git commit). Commits are immutable snapshots.</li><li>A branch is a movable label and HEAD is &quot;you are here&quot;. Commits made in a detached HEAD are not on any branch, so run git switch -c before leaving.</li><li>reset rewrites history, so avoid it after pushing; revert adds a new commit that undoes an old one and is safe for shared history.</li><li>Merge preserves history; rebase replays your commits as new ones. The rule of thumb: rebase local work, merge shared work.</li><li>To resolve a conflict, edit the file, remove the markers, git add, then commit (or rebase --continue). git reflog can recover lost commits but not uncommitted work.</li><li>.gitignore does not untrack files that are already tracked (use git rm --cached), and a committed secret must be rotated.</li></ul></aside>
     <h2 id="core-workflow-commands">Core workflow commands</h2>
         <pre tabindex="0"><code>git status              # what's changed / staged
 git add file.txt        # stage a file

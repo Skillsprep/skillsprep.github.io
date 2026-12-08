@@ -7,6 +7,7 @@
 const fs = require("fs");
 const path = require("path");
 const cfg = require("./config");
+const TAKEAWAYS = require("./content/takeaways");
 // Power BI and Google Sheets guides live in their own files; place it right after the SQL guide in the site order.
 const POSTS = (() => {
   const base = require("./content/guides"), extra = require("./content/powerbi"), sheets = require("./content/sheets");
@@ -594,6 +595,7 @@ function guidePage(p) {
       </div>
     </details>
     <p class="lead">${p.intro}</p>
+    ${TAKEAWAYS[p.slug] ? `<aside class="takeaways" aria-labelledby="takeTitle"><h2 id="takeTitle">Key takeaways</h2><ul>${TAKEAWAYS[p.slug].map((t) => `<li>${esc(t)}</li>`).join("")}</ul></aside>` : ""}
     ${p.sections.map((s) => `<h2 id="${s.id}">${esc(s.h)}</h2>${s.body}`).join("\n    ")}
     ${p.sources.length ? `<h2 id="sources">Sources &amp; further reading</h2>
     <ul class="sources">${p.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener noreferrer" target="_blank">${esc(t)}</a></li>`).join("")}</ul>` : ""}

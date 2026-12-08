@@ -86,6 +86,7 @@
       </div>
     </details>
     <p class="lead">SQL interviews and skills tests often ask you to read and reason about queries more than to write them from scratch. JOIN types, aggregation, and the difference between WHERE and HAVING come up constantly.</p>
+    <aside class="takeaways" aria-labelledby="takeTitle"><h2 id="takeTitle">Key takeaways</h2><ul><li>Queries are logically evaluated as FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, then the row limit. That order explains why aggregates cannot go in WHERE and why a SELECT alias cannot be used in WHERE.</li><li>WHERE filters rows before grouping; HAVING filters groups afterwards.</li><li>NULL means unknown, and WHERE keeps only rows that are TRUE. One NULL in a NOT IN list empties the result, so use NOT EXISTS or LEFT JOIN with IS NULL.</li><li>A WHERE condition on the right table of a LEFT JOIN turns it into an inner join; put it in ON. COUNT(column) ignores NULLs while COUNT(*) does not.</li><li>Joining to the many side repeats rows (fan-out) and inflates SUM, so aggregate first. ROW_NUMBER never repeats, RANK repeats then skips, DENSE_RANK repeats without skipping.</li></ul></aside>
     <h2 id="must-know-query-patterns">Must-know query patterns</h2>
         <ul>
           <li><b>JOIN types</b> — INNER, LEFT, RIGHT, FULL OUTER, and CROSS — and which rows survive each</li>

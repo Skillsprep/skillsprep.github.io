@@ -88,6 +88,7 @@
       </div>
     </details>
     <p class="lead">If you already know Excel, you know most of Google Sheets. This guide focuses on what is different or especially useful in Sheets: array formulas, FILTER and QUERY, LET and LAMBDA, IMPORTRANGE, sharing and Apps Script. For lookups and pivot tables in general, see the <a href="../excel-study-guide/">Excel study guide</a>. This is an unofficial study aid and is not affiliated with or endorsed by Google. Function behaviour was checked against Google's help pages on 20 November 2026, and Google can change it.</p>
+    <aside class="takeaways" aria-labelledby="takeTitle"><h2 id="takeTitle">Key takeaways</h2><ul><li>XLOOKUP in Sheets matches exactly by default and returns #N/A when nothing matches unless you supply a missing value.</li><li>FILTER returns #N/A when no rows match, so wrap it in IFERROR. It cannot mix row and column conditions.</li><li>QUERY decides each column's type by majority, and values of the other type become null.</li><li>The first IMPORTRANGE shows #REF! until you click Allow access. It has size and refresh limits and cannot use volatile functions such as NOW or RAND.</li><li>Protected ranges are not a security measure; control who the sheet is shared with.</li><li>Simple triggers cannot use authorised services and do not fire on script edits; installable triggers can.</li></ul></aside>
     <h2 id="what-you-will-learn">What you will learn</h2>
         <p>By the end you should be able to:</p>
         <ul>
