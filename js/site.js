@@ -624,6 +624,7 @@ importInput.onchange = function(e) {
             if (typeof key !== "string" || typeof val !== "string" || key.length > 200 || val.length > 100) return false;
             if (key === "skillprep:theme") return val === "light" || val === "dark";
             if (key === "skillprep:cookie_consent") return val === "accepted" || val === "declined";
+            if (key.indexOf("skillprep:apt:") === 0) { var a = /^(\d{1,3}),(\d{1,3})$/.exec(val); return !!a && +a[1] <= +a[2]; }
             if (key.indexOf("skillprep:best:") === 0) { var n = Number(val); return val !== "" && isFinite(n) && n >= 0 && n <= 100; }
             if (key.indexOf("skillprep:bm:") === 0) return /^[0-9a-f]{8}(,[0-9a-f]{8}){0,499}$/.test(val);
             if (key.indexOf("skillprep:quiz:") === 0) return /^[012]{1,100}$/.test(val);
@@ -882,7 +883,7 @@ document.querySelectorAll(".mock-hint").forEach(hint => {
     if (!confirm("Reset your learning progress on this device? Answers, activity and topic results are cleared. Best scores and bookmarks are kept. Export first if you want a backup.")) return;
     try {
       Object.keys(localStorage).forEach(key => {
-        if (/^skillprep:(progress|quiz|last|topics):/.test(key)) localStorage.removeItem(key);
+        if (/^skillprep:(progress|quiz|last|topics|apt):/.test(key)) localStorage.removeItem(key);
       });
     } catch (e) { alert("Your browser is blocking storage, so progress couldn't be reset."); return; }
     window.location.reload();
