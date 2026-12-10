@@ -8,6 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const cfg = require("./config");
 const TAKEAWAYS = require("./content/takeaways");
+const APTITUDE = require("./content/aptitude.json");
 // Power BI and Google Sheets guides live in their own files; place it right after the SQL guide in the site order.
 const POSTS = (() => {
   const base = require("./content/guides"), extra = require("./content/powerbi"), sheets = require("./content/sheets");
@@ -268,6 +269,7 @@ ${extraHead}${ld.map(jsonLd).join("\n")}
       ${navItem("home", "Home", home)}
       ${navItem("guides", "Guides", link("guides/"))}
       ${navItem("tests", "Practice Tests", link("practice-tests/"))}
+      ${navItem("aptitude", "Aptitude", link("aptitude/"))}
       ${navItem("projects", "Projects", link("projects/"))}
       ${navItem("about", "About", link("about/"))}
       ${navItem("contact", "Contact", link("contact/"))}
@@ -294,6 +296,7 @@ ${body}
       <nav aria-labelledby="footPractice">
         <h2 class="foot-h" id="footPractice">Practice &amp; projects</h2>
         <a href="${link("practice-tests/")}">Practice tests</a>
+        <a href="${link("aptitude/")}">Aptitude practice</a>
         <a href="${link("practice-tests/#guide-quizzes")}">Short guide quizzes</a>
         <a href="${link("projects/")}">Hands-on projects</a>
         ${typeof PROJECTS !== "undefined" ? PROJECTS.map((pr) => `<a href="${link("projects/" + pr.slug + "/")}">${esc(pr.title.replace(/^Project \d: /, ""))}</a>`).join("\n        ") : ""}
@@ -513,6 +516,18 @@ function homePage() {
         ${FEATURED.slice(0, 4).map((c) => `<button type="button" class="chip" data-try="${esc(c)}">${esc(c)}</button>`).join("\n        ")}
       </div>
       <button type="button" class="btn btn-outline" id="emptyReset">Clear search and filters</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="aptitude" aria-labelledby="aptTitle">
+  <div class="container">
+    <div class="dash-head">
+      <div>
+        <h2 class="section-title" id="aptTitle">Placement aptitude practice</h2>
+        <p class="section-sub">${APTITUDE.length} quantitative topics with explained answers, in practice or timed mode.</p>
+      </div>
+      <a class="btn btn-sm" href="aptitude/">Start practising</a>
     </div>
   </div>
 </section>
@@ -1028,10 +1043,53 @@ for (const e of fs.existsSync(path.join(ROOT, "projects")) ? fs.readdirSync(path
   if (e !== "data") fs.rmSync(path.join(ROOT, "projects", e), { recursive: true, force: true });
 }
 
+/* ---------------- aptitude practice ---------------- */
+const crumbList = (...items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + u })) });
+const aptCount = APTITUDE.reduce((n, t) => n + t.questions.length, 0);
+
+function aptitudeHub() {
+  const body = `${pageHero("Placement Aptitude Practice", `Free quantitative aptitude practice for campus placements and entry-level tests: ${APTITUDE.length} topics, ${aptCount} explained questions, no sign-up.`)}
+<div class="container">
+  <div class="apt-topics">
+    ${APTITUDE.map((t) => `<a class="card" href="${t.slug}/"><h2>${esc(t.name)}</h2><p>${esc(t.description.split(": ")[1].replace(/^./, (c) => c.toUpperCase()))}</p><p class="muted">${t.questions.length} questions · practice or timed</p></a>`).join("\n    ")}
+  </div>
+  <div class="card prose">
+    <h2>How to use these sets</h2>
+    <p>Start a topic in practice mode, where each answer is checked and explained as soon as you choose it. Once the method feels familiar, retake it as a timed test with one minute per question. Questions and options are shuffled each time.</p>
+    <p>These are original practice questions. They are not taken from any employer’s test, and a score here does not predict a placement result.</p>
+  </div>
+</div>`;
+  return layout({ title: "Placement Aptitude Practice Questions | SkillPrep", desc: `Free aptitude practice for placements: ${APTITUDE.length} quantitative topics, ${aptCount} explained questions, practice and timed modes. No sign-up.`, path: "aptitude/", prefix: "../", nav: "aptitude", body,
+    ld: [crumbList(["Home", ""], ["Aptitude", "aptitude/"])] });
+}
+
+function aptitudePage(t, i) {
+  const next = APTITUDE[(i + 1) % APTITUDE.length], prev = APTITUDE[(i + APTITUDE.length - 1) % APTITUDE.length];
+  const list = (a, tag = "ul") => `<${tag}>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</${tag}>`;
+  const payload = JSON.stringify({ slug: t.slug, questions: t.questions }).replace(/</g, "\\u003c");
+  const body = `<section class="page-hero"><div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true" class="sep">›</span> <a href="../">Aptitude</a> <span aria-hidden="true" class="sep">›</span> <span aria-current="page">${esc(t.name)}</span></nav>
+  <h1>${esc(t.name)} Practice Questions</h1><p>${esc(t.intro)}</p></div></section>
+<div class="container apt-wrap">
+  <div class="card" id="apt"><p>The interactive practice needs JavaScript. The formulas and worked example below work without it.</p></div>
+  <div class="card"><h2>Key formulas</h2>${list(t.formulas)}</div>
+  <div class="card"><h2>Worked example</h2><p><b>${esc(t.example.question)}</b></p>${list(t.example.steps, "ol")}</div>
+  <div class="card"><h2>Common mistakes</h2>${list(t.mistakes)}</div>
+  <div class="card"><h2>More topics</h2><ul><li><a href="../${prev.slug}/">${esc(prev.name)}</a></li><li><a href="../${next.slug}/">${esc(next.name)}</a></li><li><a href="../">All aptitude topics</a></li></ul></div>
+</div>
+<script type="application/json" id="aptData">${payload}</script>
+<script src="../../js/aptitude.js" defer></script>`;
+  const short = `${t.name} Questions | SkillPrep`;
+  return layout({ title: short, desc: t.description, path: `aptitude/${t.slug}/`, prefix: "../../", nav: "aptitude", body,
+    ld: [crumbList(["Home", ""], ["Aptitude", "aptitude/"], [t.name, `aptitude/${t.slug}/`])] });
+}
+
 write("index.html", homePage());
 write("guides/index.html", guidesHub());
 write("practice-tests/index.html", testsHub());
 posts.forEach((p) => write(p.url + "index.html", guidePage(p)));
+write("aptitude/index.html", aptitudeHub());
+APTITUDE.forEach((t, i) => write(`aptitude/${t.slug}/index.html`, aptitudePage(t, i)));
 write("projects/index.html", projectsHub());
 PROJECTS.forEach((pr) => write(`projects/${pr.slug}/index.html`, projectPage(pr)));
 write("about/index.html", aboutPage());
@@ -1046,7 +1104,8 @@ const pageDate = (key, fallback) => (cfg.pageUpdated || {})[key] || fallback;
 const urls = [["", latestGuide], ["guides/", latestGuide], ["practice-tests/", pageDate("practice-tests/", latestGuide)], ["about/", pageDate("about/", cfg.lastReviewed)], ["contact/", pageDate("contact/", cfg.lastReviewed)],
   ["privacy/", cfg.privacyUpdated || cfg.lastReviewed], ["terms/", cfg.lastReviewed],
   ["projects/", pageDate("projects/", cfg.lastReviewed)], ...PROJECTS.map((pr) => [`projects/${pr.slug}/`, pageDate("projects/", cfg.lastReviewed)]),
-  ...posts.map((p) => [p.url, p.reviewed])];
+  ...posts.map((p) => [p.url, p.reviewed]),
+  ["aptitude/", pageDate("aptitude/", cfg.lastReviewed)], ...APTITUDE.map((t) => [`aptitude/${t.slug}/`, pageDate("aptitude/", cfg.lastReviewed)])];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, d]) => `  <url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod></url>`).join("\n")}
@@ -1063,4 +1122,4 @@ if (!new RegExp("n \\* " + TIMING.timedSecPerQ + "\\b").test(fs.readFileSync(pat
   nums.forEach((n) => { if (!h.includes(`>${n}<`) && !h.includes(`${n} full-length`) && !h.includes(`${n} questions`) && !h.includes(`${n} entries`)) throw new Error(`Stats mismatch: ${f} does not show ${n}`); });
 });
 
-console.log(`Built ${posts.length} guides + 6 pages + 404 + sitemap (${urls.length} URLs). Practice questions: ${TOTAL_QS}.`);
+console.log(`Built ${posts.length} guides + 6 pages + ${APTITUDE.length + 1} aptitude pages + 404 + sitemap (${urls.length} URLs). Practice questions: ${TOTAL_QS}.`);

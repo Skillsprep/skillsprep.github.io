@@ -1,0 +1,1472 @@
+[
+ {
+  "slug": "percentages",
+  "name": "Percentages",
+  "description": "Practise percentage questions for placement tests: increase, decrease and reverse percentages, with 10 explained questions and a timer.",
+  "intro": "A percentage is a fraction out of 100. Most placement questions come down to one decision: which number is the base, the 100%? Find that first and the arithmetic is usually short.",
+  "formulas": [
+   "x% of N = (x / 100) × N",
+   "Percentage change = (new − old) / old × 100",
+   "After a rise of r%, new value = old × (1 + r/100)",
+   "Net change after a% then b% = a + b + ab/100 (use a minus sign for a fall)"
+  ],
+  "example": {
+   "question": "A ₹1,500 jacket gets 20% more expensive and is then discounted by 10%. What is the net change?",
+   "steps": [
+    "After the rise: 1500 × 1.20 = ₹1,800.",
+    "After the discount: 1800 × 0.90 = ₹1,620.",
+    "Net change = (1620 − 1500) / 1500 × 100 = 8% increase."
+   ]
+  },
+  "mistakes": [
+   "Adding successive percentages directly: +20% then −10% is not +10%.",
+   "Dividing the change by the new value instead of the old value.",
+   "Assuming “A is 25% more than B” means B is 25% less than A."
+  ],
+  "questions": [
+   {
+    "id": "percentages-1",
+    "q": "What is 35% of 480?",
+    "options": [
+     "168",
+     "158",
+     "178",
+     "148"
+    ],
+    "answer": 0,
+    "why": "0.35 × 480 = 168."
+   },
+   {
+    "id": "percentages-2",
+    "q": "A student scores 432 marks out of 600. What is the percentage?",
+    "options": [
+     "72%",
+     "70%",
+     "74%",
+     "68%"
+    ],
+    "answer": 0,
+    "why": "432 / 600 × 100 = 72%."
+   },
+   {
+    "id": "percentages-3",
+    "q": "A price rises from ₹800 to ₹920. What is the percentage increase?",
+    "options": [
+     "15%",
+     "12%",
+     "13%",
+     "18%"
+    ],
+    "answer": 0,
+    "why": "The rise is 120 on a base of 800: 120 / 800 × 100 = 15%."
+   },
+   {
+    "id": "percentages-4",
+    "q": "A town of 25,000 people grows by 8% in a year. What is the new population?",
+    "options": [
+     "27,000",
+     "26,800",
+     "27,500",
+     "25,800"
+    ],
+    "answer": 0,
+    "why": "25,000 × 1.08 = 27,000."
+   },
+   {
+    "id": "percentages-5",
+    "q": "A salary is raised by 20% and later cut by 20%. What is the net change?",
+    "options": [
+     "4% decrease",
+     "No change",
+     "4% increase",
+     "2% decrease"
+    ],
+    "answer": 0,
+    "why": "1.20 × 0.80 = 0.96, which is 4% less than the start."
+   },
+   {
+    "id": "percentages-6",
+    "q": "If A is 25% more than B, then B is what percentage less than A?",
+    "options": [
+     "20%",
+     "25%",
+     "15%",
+     "30%"
+    ],
+    "answer": 0,
+    "why": "Take B = 100, so A = 125. The gap of 25 on a base of 125 is 20%."
+   },
+   {
+    "id": "percentages-7",
+    "q": "40% of a number is 96. What is the number?",
+    "options": [
+     "240",
+     "200",
+     "256",
+     "280"
+    ],
+    "answer": 0,
+    "why": "0.40 × N = 96, so N = 240."
+   },
+   {
+    "id": "percentages-8",
+    "q": "In a two-candidate election the winner got 55% of the valid votes and won by 1,200 votes. How many valid votes were cast?",
+    "options": [
+     "12,000",
+     "10,000",
+     "11,000",
+     "24,000"
+    ],
+    "answer": 0,
+    "why": "The margin is 55% − 45% = 10% of valid votes. 10% = 1,200, so the total is 12,000."
+   },
+   {
+    "id": "percentages-9",
+    "q": "After a 30% increase a number becomes 390. What was it originally?",
+    "options": [
+     "300",
+     "273",
+     "360",
+     "320"
+    ],
+    "answer": 0,
+    "why": "N × 1.30 = 390, so N = 300."
+   },
+   {
+    "id": "percentages-10",
+    "q": "The pass mark is 40% of the maximum. A student scores 178 and fails by 22 marks. What is the maximum?",
+    "options": [
+     "500",
+     "400",
+     "450",
+     "550"
+    ],
+    "answer": 0,
+    "why": "Pass mark = 178 + 22 = 200, which is 40% of the maximum, so the maximum is 500."
+   }
+  ]
+ },
+ {
+  "slug": "profit-and-loss",
+  "name": "Profit and Loss",
+  "description": "Profit and loss aptitude practice: cost price, selling price, marked price and discounts, with 10 explained questions and an optional timer.",
+  "intro": "Profit and loss questions are percentage questions with named quantities. Unless a question says otherwise, profit and loss percentages are measured on the cost price, while discount is measured on the marked price.",
+  "formulas": [
+   "Profit = selling price − cost price",
+   "Profit % = profit / cost price × 100",
+   "Selling price = cost price × (100 + profit %) / 100",
+   "Selling price = marked price × (100 − discount %) / 100"
+  ],
+  "example": {
+   "question": "A bag costing ₹400 is marked 50% above cost and sold at a 20% discount. Find the profit percentage.",
+   "steps": [
+    "Marked price = 400 × 1.5 = ₹600.",
+    "Selling price = 600 × 0.8 = ₹480.",
+    "Profit % = (480 − 400) / 400 × 100 = 20%."
+   ]
+  },
+  "mistakes": [
+   "Calculating profit percentage on the selling price.",
+   "Subtracting the discount percentage from the markup percentage.",
+   "Assuming equal gain and loss percentages on two equal selling prices cancel out."
+  ],
+  "questions": [
+   {
+    "id": "profit-and-loss-1",
+    "q": "An item bought for ₹500 is sold for ₹600. What is the profit percentage?",
+    "options": [
+     "20%",
+     "16.67%",
+     "25%",
+     "10%"
+    ],
+    "answer": 0,
+    "why": "Profit 100 on cost 500 = 20%."
+   },
+   {
+    "id": "profit-and-loss-2",
+    "q": "An item bought for ₹800 is sold for ₹680. What is the loss percentage?",
+    "options": [
+     "15%",
+     "12%",
+     "17.65%",
+     "20%"
+    ],
+    "answer": 0,
+    "why": "Loss 120 on cost 800 = 15%."
+   },
+   {
+    "id": "profit-and-loss-3",
+    "q": "Selling a watch for ₹720 gives a 20% profit. What was its cost price?",
+    "options": [
+     "₹600",
+     "₹576",
+     "₹650",
+     "₹620"
+    ],
+    "answer": 0,
+    "why": "Cost × 1.20 = 720, so cost = ₹600."
+   },
+   {
+    "id": "profit-and-loss-4",
+    "q": "An article costs ₹1,250. At what price must it be sold for a 12% profit?",
+    "options": [
+     "₹1,400",
+     "₹1,262",
+     "₹1,375",
+     "₹1,450"
+    ],
+    "answer": 0,
+    "why": "1250 × 1.12 = 1400."
+   },
+   {
+    "id": "profit-and-loss-5",
+    "q": "A ₹2,000 marked price gets successive discounts of 10% and 5%. What is the selling price?",
+    "options": [
+     "₹1,710",
+     "₹1,700",
+     "₹1,800",
+     "₹1,690"
+    ],
+    "answer": 0,
+    "why": "2000 × 0.90 × 0.95 = 1710."
+   },
+   {
+    "id": "profit-and-loss-6",
+    "q": "Selling an item for ₹450 causes a 10% loss. What price gives a 20% profit?",
+    "options": [
+     "₹600",
+     "₹540",
+     "₹585",
+     "₹660"
+    ],
+    "answer": 0,
+    "why": "Cost = 450 / 0.9 = 500. For 20% profit sell at 500 × 1.2 = 600."
+   },
+   {
+    "id": "profit-and-loss-7",
+    "q": "The cost price of 12 pens equals the selling price of 10 pens. What is the profit percentage?",
+    "options": [
+     "20%",
+     "16.67%",
+     "2%",
+     "25%"
+    ],
+    "answer": 0,
+    "why": "Cost of 10 pens is 10 units and they sell for 12 units: profit 2 on 10 = 20%."
+   },
+   {
+    "id": "profit-and-loss-8",
+    "q": "Goods are marked 40% above cost and sold at a 25% discount. What is the result?",
+    "options": [
+     "5% profit",
+     "15% profit",
+     "5% loss",
+     "No profit, no loss"
+    ],
+    "answer": 0,
+    "why": "1.40 × 0.75 = 1.05, a 5% profit."
+   },
+   {
+    "id": "profit-and-loss-9",
+    "q": "Two items are sold at ₹990 each, one at 10% profit and the other at 10% loss. What is the overall result?",
+    "options": [
+     "1% loss",
+     "No profit, no loss",
+     "1% profit",
+     "2% loss"
+    ],
+    "answer": 0,
+    "why": "Costs are 990/1.1 = 900 and 990/0.9 = 1100. Total cost 2000, total sales 1980: a 1% loss."
+   },
+   {
+    "id": "profit-and-loss-10",
+    "q": "Oranges are bought at 6 for ₹20 and sold at 4 for ₹20. What is the profit percentage?",
+    "options": [
+     "50%",
+     "33.33%",
+     "40%",
+     "25%"
+    ],
+    "answer": 0,
+    "why": "Take 12 oranges: cost ₹40, sales ₹60. Profit 20 on 40 = 50%."
+   }
+  ]
+ },
+ {
+  "slug": "ratio-and-proportion",
+  "name": "Ratio and Proportion",
+  "description": "Ratio and proportion practice for campus placements: sharing, mixtures, proportionals and partnership, with 10 explained questions.",
+  "intro": "A ratio compares quantities in parts. Turn the parts into an unknown multiplier, such as 5x and 7x, and most questions become one simple equation.",
+  "formulas": [
+   "a : b = c : d means a × d = b × c",
+   "Share of the first part in a : b = a / (a + b) × total",
+   "Mean proportional of a and b = √(a × b)",
+   "Partnership profit is shared in the ratio of investment × time"
+  ],
+  "example": {
+   "question": "Split ₹900 between P and Q in the ratio 4 : 5.",
+   "steps": [
+    "Total parts = 4 + 5 = 9.",
+    "One part = 900 / 9 = ₹100.",
+    "P gets ₹400 and Q gets ₹500."
+   ]
+  },
+  "mistakes": [
+   "Joining A : B and B : C without first making the B terms equal.",
+   "Adding the same number to both terms and expecting the ratio to stay the same.",
+   "Ignoring the time period in partnership questions."
+  ],
+  "questions": [
+   {
+    "id": "ratio-and-proportion-1",
+    "q": "₹720 is divided in the ratio 5 : 7. What is the smaller share?",
+    "options": [
+     "₹300",
+     "₹360",
+     "₹420",
+     "₹280"
+    ],
+    "answer": 0,
+    "why": "720 / 12 = 60 per part, so the smaller share is 5 × 60 = 300."
+   },
+   {
+    "id": "ratio-and-proportion-2",
+    "q": "If A : B = 2 : 3 and B : C = 4 : 5, what is A : B : C?",
+    "options": [
+     "8 : 12 : 15",
+     "2 : 3 : 5",
+     "6 : 9 : 10",
+     "8 : 10 : 15"
+    ],
+    "answer": 0,
+    "why": "Make B equal to 12: A : B = 8 : 12 and B : C = 12 : 15."
+   },
+   {
+    "id": "ratio-and-proportion-3",
+    "q": "Find x if 3 : 4 = x : 36.",
+    "options": [
+     "27",
+     "24",
+     "30",
+     "48"
+    ],
+    "answer": 0,
+    "why": "4x = 108, so x = 27."
+   },
+   {
+    "id": "ratio-and-proportion-4",
+    "q": "Boys and girls in a college are in the ratio 7 : 5 among 480 students. How many are girls?",
+    "options": [
+     "200",
+     "280",
+     "240",
+     "180"
+    ],
+    "answer": 0,
+    "why": "480 / 12 = 40 per part, so girls = 5 × 40 = 200."
+   },
+   {
+    "id": "ratio-and-proportion-5",
+    "q": "The incomes of A and B are in the ratio 5 : 4 and their spending is 3 : 2. Each saves ₹1,600. What is A’s income?",
+    "options": [
+     "₹4,000",
+     "₹3,200",
+     "₹4,800",
+     "₹5,000"
+    ],
+    "answer": 0,
+    "why": "5x − 3y = 1600 and 4x − 2y = 1600 give x = 800, so A earns 5 × 800 = 4000."
+   },
+   {
+    "id": "ratio-and-proportion-6",
+    "q": "A 60-litre mixture has milk and water in the ratio 2 : 1. How much water must be added to make it 1 : 2?",
+    "options": [
+     "60 litres",
+     "20 litres",
+     "40 litres",
+     "80 litres"
+    ],
+    "answer": 0,
+    "why": "There are 40 L of milk and 20 L of water. For 1 : 2 the water must be 80 L, so add 60 L."
+   },
+   {
+    "id": "ratio-and-proportion-7",
+    "q": "Two numbers are in the ratio 3 : 5. Adding 8 to each makes the ratio 2 : 3. What is the smaller number?",
+    "options": [
+     "24",
+     "18",
+     "30",
+     "40"
+    ],
+    "answer": 0,
+    "why": "(3x + 8) / (5x + 8) = 2/3 gives x = 8, so the smaller number is 24."
+   },
+   {
+    "id": "ratio-and-proportion-8",
+    "q": "What is the fourth proportional to 4, 9 and 12?",
+    "options": [
+     "27",
+     "24",
+     "16",
+     "36"
+    ],
+    "answer": 0,
+    "why": "4 : 9 = 12 : x, so x = 9 × 12 / 4 = 27."
+   },
+   {
+    "id": "ratio-and-proportion-9",
+    "q": "What is the mean proportional between 9 and 16?",
+    "options": [
+     "12",
+     "12.5",
+     "11",
+     "14"
+    ],
+    "answer": 0,
+    "why": "√(9 × 16) = 12."
+   },
+   {
+    "id": "ratio-and-proportion-10",
+    "q": "A invests ₹20,000 for 12 months and B invests ₹30,000 for 6 months. From a profit of ₹14,000, what is A’s share?",
+    "options": [
+     "₹8,000",
+     "₹6,000",
+     "₹5,600",
+     "₹7,000"
+    ],
+    "answer": 0,
+    "why": "Ratio = 240,000 : 180,000 = 4 : 3. A gets 4/7 × 14,000 = 8,000."
+   }
+  ]
+ },
+ {
+  "slug": "time-and-work",
+  "name": "Time and Work",
+  "description": "Time and work aptitude questions: combined work, efficiency, pipes and cisterns and man-days, with 10 explained practice questions.",
+  "intro": "Treat the whole job as 1 unit, or as the LCM of the given days. Work rates add together; times do not.",
+  "formulas": [
+   "Rate = 1 / time taken",
+   "Combined time for A and B = ab / (a + b)",
+   "Men × days × hours stays constant for the same job",
+   "An emptying pipe has a negative rate"
+  ],
+  "example": {
+   "question": "A finishes a job in 6 days and B in 12 days. How long do they take together?",
+   "steps": [
+    "Take the job as 12 units.",
+    "A does 2 units a day and B does 1, so together 3 units a day.",
+    "Time = 12 / 3 = 4 days."
+   ]
+  },
+  "mistakes": [
+   "Averaging the two times instead of adding the two rates.",
+   "Forgetting work already done before someone joins or leaves.",
+   "Counting a full last day when only part of it is needed."
+  ],
+  "questions": [
+   {
+    "id": "time-and-work-1",
+    "q": "A can do a job in 12 days and B in 24 days. How long do they take together?",
+    "options": [
+     "8 days",
+     "18 days",
+     "9 days",
+     "6 days"
+    ],
+    "answer": 0,
+    "why": "1/12 + 1/24 = 1/8, so 8 days."
+   },
+   {
+    "id": "time-and-work-2",
+    "q": "A and B together take 10 days. A alone takes 15 days. How long does B alone take?",
+    "options": [
+     "30 days",
+     "25 days",
+     "5 days",
+     "20 days"
+    ],
+    "answer": 0,
+    "why": "1/10 − 1/15 = 1/30."
+   },
+   {
+    "id": "time-and-work-3",
+    "q": "6 workers finish a job in 12 days. How long do 9 equally fast workers take?",
+    "options": [
+     "8 days",
+     "18 days",
+     "9 days",
+     "10 days"
+    ],
+    "answer": 0,
+    "why": "6 × 12 = 72 worker-days; 72 / 9 = 8."
+   },
+   {
+    "id": "time-and-work-4",
+    "q": "A takes 20 days and B 30 days. After working together for 6 days, what fraction of the job remains?",
+    "options": [
+     "1/2",
+     "1/3",
+     "2/5",
+     "3/5"
+    ],
+    "answer": 0,
+    "why": "Together they do 1/12 a day, so 6 days is 1/2 and 1/2 remains."
+   },
+   {
+    "id": "time-and-work-5",
+    "q": "A is twice as efficient as B. Together they take 14 days. How long does A alone take?",
+    "options": [
+     "21 days",
+     "28 days",
+     "42 days",
+     "18 days"
+    ],
+    "answer": 0,
+    "why": "Their rates are 2 and 1, total work 3 × 14 = 42 units, so A takes 42 / 2 = 21 days."
+   },
+   {
+    "id": "time-and-work-6",
+    "q": "One pipe fills a tank in 6 hours and another empties it in 8 hours. With both open, how long to fill the empty tank?",
+    "options": [
+     "24 hours",
+     "14 hours",
+     "48 hours",
+     "12 hours"
+    ],
+    "answer": 0,
+    "why": "1/6 − 1/8 = 1/24."
+   },
+   {
+    "id": "time-and-work-7",
+    "q": "A, B and C can do a job in 10, 15 and 30 days. How long do they take together?",
+    "options": [
+     "5 days",
+     "6 days",
+     "8 days",
+     "4 days"
+    ],
+    "answer": 0,
+    "why": "1/10 + 1/15 + 1/30 = 1/5."
+   },
+   {
+    "id": "time-and-work-8",
+    "q": "15 people working 8 hours a day finish a job in 20 days. How many days for 20 people working 6 hours a day?",
+    "options": [
+     "20 days",
+     "15 days",
+     "18 days",
+     "24 days"
+    ],
+    "answer": 0,
+    "why": "15 × 8 × 20 = 2400 person-hours; 2400 / (20 × 6) = 20."
+   },
+   {
+    "id": "time-and-work-9",
+    "q": "A can do a job in 15 days. A works for 5 days and B finishes the rest in 12 days. How long would B alone take?",
+    "options": [
+     "18 days",
+     "24 days",
+     "16 days",
+     "20 days"
+    ],
+    "answer": 0,
+    "why": "A does 1/3, so B does 2/3 in 12 days and the whole job in 18."
+   },
+   {
+    "id": "time-and-work-10",
+    "q": "A takes 8 days and B 12 days. They work on alternate days, A first. How long does the job take?",
+    "options": [
+     "9½ days",
+     "9 days",
+     "10 days",
+     "4⅘ days"
+    ],
+    "answer": 0,
+    "why": "Take 24 units: A does 3, B does 2. Eight days give 20 units, day 9 gives 3 more, and B needs half of day 10 for the last unit."
+   }
+  ]
+ },
+ {
+  "slug": "speed-time-distance",
+  "name": "Speed, Time and Distance",
+  "description": "Speed, time and distance practice with trains, relative speed, boats and average speed: 10 explained aptitude questions with a timer.",
+  "intro": "Everything here follows from distance = speed × time. Check units before calculating, and use relative speed when two things move at once.",
+  "formulas": [
+   "Distance = speed × time",
+   "km/h to m/s: multiply by 5/18",
+   "Average speed for two equal distances = 2ab / (a + b)",
+   "Relative speed: add for opposite directions, subtract for the same direction"
+  ],
+  "example": {
+   "question": "A 100 m train travelling at 36 km/h crosses a 150 m bridge. How long does it take?",
+   "steps": [
+    "36 km/h = 36 × 5/18 = 10 m/s.",
+    "Distance to cover = 100 + 150 = 250 m.",
+    "Time = 250 / 10 = 25 seconds."
+   ]
+  },
+  "mistakes": [
+   "Mixing km/h with metres and seconds.",
+   "Taking the simple average of two speeds over equal distances.",
+   "Leaving out the train’s own length."
+  ],
+  "questions": [
+   {
+    "id": "speed-time-distance-1",
+    "q": "Convert 72 km/h into metres per second.",
+    "options": [
+     "20 m/s",
+     "18 m/s",
+     "25 m/s",
+     "259.2 m/s"
+    ],
+    "answer": 0,
+    "why": "72 × 5/18 = 20."
+   },
+   {
+    "id": "speed-time-distance-2",
+    "q": "A car covers 150 km in 2.5 hours. What is its speed?",
+    "options": [
+     "60 km/h",
+     "75 km/h",
+     "50 km/h",
+     "65 km/h"
+    ],
+    "answer": 0,
+    "why": "150 / 2.5 = 60."
+   },
+   {
+    "id": "speed-time-distance-3",
+    "q": "A 180 m train runs at 54 km/h. How long does it take to pass a pole?",
+    "options": [
+     "12 seconds",
+     "10 seconds",
+     "15 seconds",
+     "18 seconds"
+    ],
+    "answer": 0,
+    "why": "54 km/h = 15 m/s; 180 / 15 = 12."
+   },
+   {
+    "id": "speed-time-distance-4",
+    "q": "A 200 m train at 90 km/h passes a 300 m platform. How long does it take?",
+    "options": [
+     "20 seconds",
+     "12 seconds",
+     "8 seconds",
+     "25 seconds"
+    ],
+    "answer": 0,
+    "why": "90 km/h = 25 m/s; (200 + 300) / 25 = 20."
+   },
+   {
+    "id": "speed-time-distance-5",
+    "q": "You drive somewhere at 40 km/h and return at 60 km/h. What is the average speed?",
+    "options": [
+     "48 km/h",
+     "50 km/h",
+     "45 km/h",
+     "52 km/h"
+    ],
+    "answer": 0,
+    "why": "2 × 40 × 60 / 100 = 48."
+   },
+   {
+    "id": "speed-time-distance-6",
+    "q": "Two trains 540 km apart move towards each other at 60 km/h and 48 km/h. After how long do they meet?",
+    "options": [
+     "5 hours",
+     "45 hours",
+     "4.5 hours",
+     "6 hours"
+    ],
+    "answer": 0,
+    "why": "540 / (60 + 48) = 5."
+   },
+   {
+    "id": "speed-time-distance-7",
+    "q": "A boat moves at 12 km/h in still water and the stream flows at 3 km/h. How long to go 45 km downstream?",
+    "options": [
+     "3 hours",
+     "5 hours",
+     "3.75 hours",
+     "4 hours"
+    ],
+    "answer": 0,
+    "why": "Downstream speed is 15 km/h; 45 / 15 = 3."
+   },
+   {
+    "id": "speed-time-distance-8",
+    "q": "Walking at 4/5 of your usual speed makes you 10 minutes late. What is your usual time?",
+    "options": [
+     "40 minutes",
+     "50 minutes",
+     "30 minutes",
+     "45 minutes"
+    ],
+    "answer": 0,
+    "why": "Time becomes 5/4 of usual; the extra 1/4 is 10 minutes, so usual time is 40."
+   },
+   {
+    "id": "speed-time-distance-9",
+    "q": "A runner at 10 m/s chases one at 8 m/s who is 200 m ahead. How long to catch up?",
+    "options": [
+     "100 seconds",
+     "25 seconds",
+     "20 seconds",
+     "11 seconds"
+    ],
+    "answer": 0,
+    "why": "The gap closes at 2 m/s; 200 / 2 = 100."
+   },
+   {
+    "id": "speed-time-distance-10",
+    "q": "Trains 120 m and 130 m long run the same way at 72 km/h and 54 km/h. How long for the faster to completely pass the slower?",
+    "options": [
+     "50 seconds",
+     "7 seconds",
+     "25 seconds",
+     "40 seconds"
+    ],
+    "answer": 0,
+    "why": "Relative speed = 18 km/h = 5 m/s; (120 + 130) / 5 = 50."
+   }
+  ]
+ },
+ {
+  "slug": "averages",
+  "name": "Averages",
+  "description": "Average aptitude questions for placement tests: combined averages, replacement and missing values, with 10 explained practice questions.",
+  "intro": "The most useful idea is that total = average × count. Convert every average in a question into a total, then add or subtract.",
+  "formulas": [
+   "Average = sum / number of values",
+   "Sum = average × number of values",
+   "Combined average = (n₁a₁ + n₂a₂) / (n₁ + n₂)",
+   "Average of the first n natural numbers = (n + 1) / 2"
+  ],
+  "example": {
+   "question": "The average of 4 numbers is 15. A fifth number makes the average 18. What is it?",
+   "steps": [
+    "Total of 4 numbers = 4 × 15 = 60.",
+    "Total of 5 numbers = 5 × 18 = 90.",
+    "The fifth number = 90 − 60 = 30."
+   ]
+  },
+  "mistakes": [
+   "Averaging two group averages when the groups differ in size.",
+   "Forgetting that the count changes when someone joins or leaves.",
+   "Rounding in the middle of a calculation."
+  ],
+  "questions": [
+   {
+    "id": "averages-1",
+    "q": "What is the average of 12, 18, 24, 30 and 36?",
+    "options": [
+     "24",
+     "22",
+     "26",
+     "25"
+    ],
+    "answer": 0,
+    "why": "The sum is 120; 120 / 5 = 24."
+   },
+   {
+    "id": "averages-2",
+    "q": "What is the average of the first 20 natural numbers?",
+    "options": [
+     "10.5",
+     "10",
+     "11",
+     "9.5"
+    ],
+    "answer": 0,
+    "why": "(20 + 1) / 2 = 10.5."
+   },
+   {
+    "id": "averages-3",
+    "q": "The average of 5 numbers is 27. Removing one makes the average 25. Which number was removed?",
+    "options": [
+     "35",
+     "33",
+     "37",
+     "29"
+    ],
+    "answer": 0,
+    "why": "5 × 27 − 4 × 25 = 135 − 100 = 35."
+   },
+   {
+    "id": "averages-4",
+    "q": "A batter averages 32 over 10 innings. What score in the 11th innings raises the average to 34?",
+    "options": [
+     "54",
+     "36",
+     "52",
+     "56"
+    ],
+    "answer": 0,
+    "why": "11 × 34 − 10 × 32 = 374 − 320 = 54."
+   },
+   {
+    "id": "averages-5",
+    "q": "30 students average 15 years of age. Including the teacher the average is 16. How old is the teacher?",
+    "options": [
+     "46",
+     "45",
+     "31",
+     "47"
+    ],
+    "answer": 0,
+    "why": "31 × 16 − 30 × 15 = 496 − 450 = 46."
+   },
+   {
+    "id": "averages-6",
+    "q": "A class of 20 averages 60 marks and a class of 30 averages 70. What is the combined average?",
+    "options": [
+     "66",
+     "65",
+     "64",
+     "68"
+    ],
+    "answer": 0,
+    "why": "(20 × 60 + 30 × 70) / 50 = 66."
+   },
+   {
+    "id": "averages-7",
+    "q": "The average of 8 numbers is 21. If each is multiplied by 3, what is the new average?",
+    "options": [
+     "63",
+     "24",
+     "21",
+     "168"
+    ],
+    "answer": 0,
+    "why": "Multiplying every value by 3 multiplies the average by 3."
+   },
+   {
+    "id": "averages-8",
+    "q": "The average of 6 consecutive even numbers is 25. What is the largest?",
+    "options": [
+     "30",
+     "28",
+     "32",
+     "31"
+    ],
+    "answer": 0,
+    "why": "The numbers are 20, 22, 24, 26, 28, 30."
+   },
+   {
+    "id": "averages-9",
+    "q": "Replacing a 65 kg person in a group of 8 raises the average weight by 2.5 kg. What does the new person weigh?",
+    "options": [
+     "85 kg",
+     "67.5 kg",
+     "80 kg",
+     "87.5 kg"
+    ],
+    "answer": 0,
+    "why": "The total rises by 8 × 2.5 = 20 kg, so 65 + 20 = 85."
+   },
+   {
+    "id": "averages-10",
+    "q": "11 numbers average 50. The first six average 49 and the last six average 52. What is the sixth number?",
+    "options": [
+     "56",
+     "50",
+     "54",
+     "58"
+    ],
+    "answer": 0,
+    "why": "6 × 49 + 6 × 52 − 11 × 50 = 606 − 550 = 56."
+   }
+  ]
+ },
+ {
+  "slug": "simple-and-compound-interest",
+  "name": "Simple and Compound Interest",
+  "description": "Simple and compound interest practice: amount, rate, time and half-yearly compounding, with 10 explained aptitude questions.",
+  "intro": "Simple interest is charged only on the original sum. Compound interest is charged on the sum plus the interest already added, so it grows faster after the first period.",
+  "formulas": [
+   "Simple interest = P × R × T / 100",
+   "Compound amount = P × (1 + R/100)ᵀ",
+   "Half-yearly compounding: use R/2 and 2T",
+   "Two-year difference between CI and SI = P × (R/100)²"
+  ],
+  "example": {
+   "question": "Find the compound interest on ₹2,000 at 10% a year for 2 years.",
+   "steps": [
+    "Amount = 2000 × 1.1 × 1.1 = ₹2,420.",
+    "Interest = 2420 − 2000 = ₹420.",
+    "Simple interest would have been ₹400."
+   ]
+  },
+  "mistakes": [
+   "Giving the amount when the question asks for the interest.",
+   "Keeping the annual rate when compounding half-yearly.",
+   "Mixing months and years."
+  ],
+  "questions": [
+   {
+    "id": "simple-and-compound-interest-1",
+    "q": "What is the simple interest on ₹5,000 at 8% a year for 3 years?",
+    "options": [
+     "₹1,200",
+     "₹1,000",
+     "₹1,298",
+     "₹6,200"
+    ],
+    "answer": 0,
+    "why": "5000 × 8 × 3 / 100 = 1200."
+   },
+   {
+    "id": "simple-and-compound-interest-2",
+    "q": "What is the compound interest on ₹10,000 at 10% a year for 2 years?",
+    "options": [
+     "₹2,100",
+     "₹2,000",
+     "₹2,200",
+     "₹12,100"
+    ],
+    "answer": 0,
+    "why": "10,000 × 1.1² = 12,100, so interest is 2,100."
+   },
+   {
+    "id": "simple-and-compound-interest-3",
+    "q": "What amount does ₹6,000 become at 5% simple interest in 4 years?",
+    "options": [
+     "₹7,200",
+     "₹1,200",
+     "₹7,293",
+     "₹7,000"
+    ],
+    "answer": 0,
+    "why": "Interest = 6000 × 5 × 4 / 100 = 1200; amount = 7200."
+   },
+   {
+    "id": "simple-and-compound-interest-4",
+    "q": "A sum doubles in 8 years at simple interest. What is the annual rate?",
+    "options": [
+     "12.5%",
+     "10%",
+     "8%",
+     "25%"
+    ],
+    "answer": 0,
+    "why": "Interest equals the sum, so R × 8 = 100 and R = 12.5."
+   },
+   {
+    "id": "simple-and-compound-interest-5",
+    "q": "What is the difference between compound and simple interest on ₹8,000 at 5% for 2 years?",
+    "options": [
+     "₹20",
+     "₹40",
+     "₹200",
+     "₹10"
+    ],
+    "answer": 0,
+    "why": "8000 × (0.05)² = 20."
+   },
+   {
+    "id": "simple-and-compound-interest-6",
+    "q": "What is the compound interest on ₹8,000 at 10% a year for 1 year, compounded half-yearly?",
+    "options": [
+     "₹820",
+     "₹800",
+     "₹840",
+     "₹880"
+    ],
+    "answer": 0,
+    "why": "8000 × 1.05² = 8820, so interest is 820."
+   },
+   {
+    "id": "simple-and-compound-interest-7",
+    "q": "Simple interest of ₹900 is earned at 6% in 3 years. What was the principal?",
+    "options": [
+     "₹5,000",
+     "₹4,500",
+     "₹5,400",
+     "₹15,000"
+    ],
+    "answer": 0,
+    "why": "900 × 100 / (6 × 3) = 5000."
+   },
+   {
+    "id": "simple-and-compound-interest-8",
+    "q": "What amount does ₹5,000 become at 20% compound interest in 3 years?",
+    "options": [
+     "₹8,640",
+     "₹8,000",
+     "₹7,200",
+     "₹8,600"
+    ],
+    "answer": 0,
+    "why": "5000 × 1.2³ = 8640."
+   },
+   {
+    "id": "simple-and-compound-interest-9",
+    "q": "How long does ₹4,000 take to earn ₹900 simple interest at 7.5% a year?",
+    "options": [
+     "3 years",
+     "2 years",
+     "4 years",
+     "2.5 years"
+    ],
+    "answer": 0,
+    "why": "900 × 100 / (4000 × 7.5) = 3."
+   },
+   {
+    "id": "simple-and-compound-interest-10",
+    "q": "A sum becomes ₹5,600 in 2 years and ₹6,500 in 5 years at simple interest. What is the annual rate?",
+    "options": [
+     "6%",
+     "5%",
+     "5.36%",
+     "8%"
+    ],
+    "answer": 0,
+    "why": "Interest per year = 900 / 3 = 300, so the principal is 5600 − 600 = 5000 and the rate is 6%."
+   }
+  ]
+ },
+ {
+  "slug": "number-systems",
+  "name": "Number Systems",
+  "description": "Number system aptitude questions: unit digits, HCF and LCM, remainders, factors and divisibility, with 10 explained practice questions.",
+  "intro": "Number system questions reward pattern spotting. Unit digits repeat in short cycles, and prime factorisation answers most HCF, LCM and factor questions.",
+  "formulas": [
+   "HCF × LCM = product of the two numbers",
+   "If N = pᵃ × qᵇ, it has (a + 1)(b + 1) factors",
+   "Sum of the first n natural numbers = n(n + 1)/2",
+   "Divisible by 11: the alternating digit sum is 0 or a multiple of 11"
+  ],
+  "example": {
+   "question": "What is the unit digit of 3²²?",
+   "steps": [
+    "Unit digits of powers of 3 repeat: 3, 9, 7, 1.",
+    "22 leaves remainder 2 when divided by 4.",
+    "The second digit in the cycle is 9."
+   ]
+  },
+  "mistakes": [
+   "Using HCF × LCM for three or more numbers.",
+   "Mishandling a remainder of 0 in a cycle (it means the last item).",
+   "Forgetting 1 and the number itself when counting factors."
+  ],
+  "questions": [
+   {
+    "id": "number-systems-1",
+    "q": "What is the unit digit of 7⁹⁵?",
+    "options": [
+     "3",
+     "7",
+     "9",
+     "1"
+    ],
+    "answer": 0,
+    "why": "The cycle is 7, 9, 3, 1. 95 leaves remainder 3 when divided by 4, giving 3."
+   },
+   {
+    "id": "number-systems-2",
+    "q": "What is the LCM of 12, 18 and 30?",
+    "options": [
+     "180",
+     "90",
+     "360",
+     "6"
+    ],
+    "answer": 0,
+    "why": "12 = 2²·3, 18 = 2·3², 30 = 2·3·5, so LCM = 2²·3²·5 = 180."
+   },
+   {
+    "id": "number-systems-3",
+    "q": "What is the HCF of 84 and 126?",
+    "options": [
+     "42",
+     "21",
+     "14",
+     "6"
+    ],
+    "answer": 0,
+    "why": "84 = 42 × 2 and 126 = 42 × 3."
+   },
+   {
+    "id": "number-systems-4",
+    "q": "What is the remainder when 2¹⁰ is divided by 7?",
+    "options": [
+     "2",
+     "1",
+     "4",
+     "3"
+    ],
+    "answer": 0,
+    "why": "1024 = 7 × 146 + 2."
+   },
+   {
+    "id": "number-systems-5",
+    "q": "What is the sum of the first 50 natural numbers?",
+    "options": [
+     "1275",
+     "1250",
+     "1225",
+     "2550"
+    ],
+    "answer": 0,
+    "why": "50 × 51 / 2 = 1275."
+   },
+   {
+    "id": "number-systems-6",
+    "q": "How many positive factors does 360 have?",
+    "options": [
+     "24",
+     "18",
+     "12",
+     "36"
+    ],
+    "answer": 0,
+    "why": "360 = 2³·3²·5, giving 4 × 3 × 2 = 24."
+   },
+   {
+    "id": "number-systems-7",
+    "q": "Which of these numbers is divisible by 11?",
+    "options": [
+     "2728",
+     "2718",
+     "2738",
+     "2748"
+    ],
+    "answer": 0,
+    "why": "For 2728 the alternating sum is 8 − 2 + 7 − 2 = 11."
+   },
+   {
+    "id": "number-systems-8",
+    "q": "How many zeros are at the end of 100! (100 factorial)?",
+    "options": [
+     "24",
+     "20",
+     "25",
+     "22"
+    ],
+    "answer": 0,
+    "why": "Count factors of 5: 100/5 + 100/25 = 20 + 4 = 24."
+   },
+   {
+    "id": "number-systems-9",
+    "q": "Two numbers have a product of 2160 and an HCF of 12. What is their LCM?",
+    "options": [
+     "180",
+     "120",
+     "360",
+     "144"
+    ],
+    "answer": 0,
+    "why": "LCM = 2160 / 12 = 180."
+   },
+   {
+    "id": "number-systems-10",
+    "q": "What is the largest four-digit number divisible by 88?",
+    "options": [
+     "9944",
+     "9988",
+     "9856",
+     "9968"
+    ],
+    "answer": 0,
+    "why": "9999 leaves remainder 55 when divided by 88, and 9999 − 55 = 9944."
+   }
+  ]
+ },
+ {
+  "slug": "permutations-and-combinations",
+  "name": "Permutations and Combinations",
+  "description": "Permutation and combination practice: arrangements, selections, repeated letters and circular seating, with 10 explained questions.",
+  "intro": "Ask one question first: does order matter? If it does, count arrangements (permutations). If it does not, count selections (combinations).",
+  "formulas": [
+   "n! = n × (n − 1) × … × 1",
+   "nPr = n! / (n − r)!",
+   "nCr = n! / (r! (n − r)!)",
+   "Circular arrangements of n people = (n − 1)!"
+  ],
+  "example": {
+   "question": "In how many ways can a captain and a vice-captain be chosen from 5 players?",
+   "steps": [
+    "The two roles differ, so order matters.",
+    "Captain: 5 choices. Vice-captain: 4 remaining.",
+    "5 × 4 = 20 ways."
+   ]
+  },
+  "mistakes": [
+   "Using nPr when the order of selection does not matter.",
+   "Counting repeated letters as different.",
+   "Adding counts for stages that happen together, which should be multiplied."
+  ],
+  "questions": [
+   {
+    "id": "permutations-and-combinations-1",
+    "q": "How many ways can the letters of DELHI be arranged?",
+    "options": [
+     "120",
+     "60",
+     "24",
+     "720"
+    ],
+    "answer": 0,
+    "why": "Five different letters: 5! = 120."
+   },
+   {
+    "id": "permutations-and-combinations-2",
+    "q": "How many distinct arrangements are there of the letters of LEVEL?",
+    "options": [
+     "30",
+     "120",
+     "60",
+     "20"
+    ],
+    "answer": 0,
+    "why": "L and E each repeat twice: 5! / (2! × 2!) = 30."
+   },
+   {
+    "id": "permutations-and-combinations-3",
+    "q": "In how many ways can a committee of 3 be chosen from 8 people?",
+    "options": [
+     "56",
+     "336",
+     "24",
+     "28"
+    ],
+    "answer": 0,
+    "why": "8C3 = 56."
+   },
+   {
+    "id": "permutations-and-combinations-4",
+    "q": "12 people each shake hands once with every other person. How many handshakes are there?",
+    "options": [
+     "66",
+     "132",
+     "144",
+     "72"
+    ],
+    "answer": 0,
+    "why": "12C2 = 66."
+   },
+   {
+    "id": "permutations-and-combinations-5",
+    "q": "How many 3-digit numbers can be formed from 1, 2, 3, 4, 5 without repeating a digit?",
+    "options": [
+     "60",
+     "125",
+     "10",
+     "20"
+    ],
+    "answer": 0,
+    "why": "5 × 4 × 3 = 60."
+   },
+   {
+    "id": "permutations-and-combinations-6",
+    "q": "How many ways can 2 men and 2 women be chosen from 5 men and 4 women?",
+    "options": [
+     "60",
+     "16",
+     "126",
+     "120"
+    ],
+    "answer": 0,
+    "why": "5C2 × 4C2 = 10 × 6 = 60."
+   },
+   {
+    "id": "permutations-and-combinations-7",
+    "q": "In how many ways can 6 people sit around a round table?",
+    "options": [
+     "120",
+     "720",
+     "60",
+     "24"
+    ],
+    "answer": 0,
+    "why": "(6 − 1)! = 120."
+   },
+   {
+    "id": "permutations-and-combinations-8",
+    "q": "How many diagonals does an octagon have?",
+    "options": [
+     "20",
+     "28",
+     "16",
+     "40"
+    ],
+    "answer": 0,
+    "why": "8C2 − 8 sides = 20."
+   },
+   {
+    "id": "permutations-and-combinations-9",
+    "q": "How many arrangements of the letters of EQUATION keep all the vowels together?",
+    "options": [
+     "2,880",
+     "720",
+     "40,320",
+     "1,440"
+    ],
+    "answer": 0,
+    "why": "Treat the 5 vowels as one block: 4! arrangements of the block and consonants, times 5! inside it."
+   },
+   {
+    "id": "permutations-and-combinations-10",
+    "q": "Using digits 1 to 6 with repetition allowed, how many 3-digit even numbers can be formed?",
+    "options": [
+     "108",
+     "60",
+     "216",
+     "120"
+    ],
+    "answer": 0,
+    "why": "6 × 6 × 3 even last digits = 108."
+   }
+  ]
+ },
+ {
+  "slug": "probability",
+  "name": "Probability",
+  "description": "Probability aptitude questions on coins, dice, cards and balls, with independent events: 10 explained practice questions and a timer.",
+  "intro": "For equally likely outcomes, probability is favourable outcomes divided by total outcomes. For “at least one”, it is often easier to find the chance of none and subtract it from 1.",
+  "formulas": [
+   "P(E) = favourable outcomes / total outcomes",
+   "P(not E) = 1 − P(E)",
+   "P(A or B) = P(A) + P(B) − P(A and B)",
+   "For independent events, P(A and B) = P(A) × P(B)"
+  ],
+  "example": {
+   "question": "Two dice are rolled. What is the chance that the total is 4?",
+   "steps": [
+    "There are 6 × 6 = 36 outcomes.",
+    "A total of 4 comes from (1,3), (2,2) and (3,1).",
+    "Probability = 3/36 = 1/12."
+   ]
+  },
+  "mistakes": [
+   "Counting (1,3) and (3,1) as one outcome.",
+   "Forgetting to subtract the overlap in “A or B” questions.",
+   "Not reducing the total when drawing without replacement."
+  ],
+  "questions": [
+   {
+    "id": "probability-1",
+    "q": "A fair die is rolled. What is the probability of a number greater than 4?",
+    "options": [
+     "1/3",
+     "1/2",
+     "2/3",
+     "1/6"
+    ],
+    "answer": 0,
+    "why": "Only 5 and 6 qualify: 2/6 = 1/3."
+   },
+   {
+    "id": "probability-2",
+    "q": "One card is drawn from a 52-card deck. What is the probability it is a king?",
+    "options": [
+     "1/13",
+     "1/52",
+     "1/4",
+     "4/13"
+    ],
+    "answer": 0,
+    "why": "4 / 52 = 1/13."
+   },
+   {
+    "id": "probability-3",
+    "q": "Two fair coins are tossed. What is the probability of at least one head?",
+    "options": [
+     "3/4",
+     "1/2",
+     "1/4",
+     "2/3"
+    ],
+    "answer": 0,
+    "why": "1 − P(no heads) = 1 − 1/4 = 3/4."
+   },
+   {
+    "id": "probability-4",
+    "q": "Two dice are rolled. What is the probability that the total is 7?",
+    "options": [
+     "1/6",
+     "7/36",
+     "1/12",
+     "5/36"
+    ],
+    "answer": 0,
+    "why": "6 of the 36 outcomes total 7."
+   },
+   {
+    "id": "probability-5",
+    "q": "A bag holds 5 red and 3 blue balls. What is the probability of drawing a blue ball?",
+    "options": [
+     "3/8",
+     "3/5",
+     "5/8",
+     "1/3"
+    ],
+    "answer": 0,
+    "why": "3 blue out of 8."
+   },
+   {
+    "id": "probability-6",
+    "q": "A bag holds 4 white and 6 black balls. Two are drawn without replacement. What is the chance both are white?",
+    "options": [
+     "2/15",
+     "4/25",
+     "1/5",
+     "2/5"
+    ],
+    "answer": 0,
+    "why": "4/10 × 3/9 = 2/15."
+   },
+   {
+    "id": "probability-7",
+    "q": "A card is drawn from a deck. What is the probability it is a heart or a queen?",
+    "options": [
+     "4/13",
+     "17/52",
+     "1/4",
+     "3/13"
+    ],
+    "answer": 0,
+    "why": "13 hearts + 4 queens − 1 queen of hearts = 16; 16/52 = 4/13."
+   },
+   {
+    "id": "probability-8",
+    "q": "Three fair coins are tossed. What is the probability of exactly two heads?",
+    "options": [
+     "3/8",
+     "1/2",
+     "1/4",
+     "2/3"
+    ],
+    "answer": 0,
+    "why": "HHT, HTH and THH out of 8."
+   },
+   {
+    "id": "probability-9",
+    "q": "A solves a problem with probability 1/2 and B with probability 1/3, independently. What is the chance it gets solved?",
+    "options": [
+     "2/3",
+     "5/6",
+     "1/6",
+     "1/2"
+    ],
+    "answer": 0,
+    "why": "1 − (1/2 × 2/3) = 2/3."
+   },
+   {
+    "id": "probability-10",
+    "q": "A number is picked from 1 to 30. What is the probability it is divisible by 3 or 5?",
+    "options": [
+     "7/15",
+     "8/15",
+     "1/2",
+     "2/5"
+    ],
+    "answer": 0,
+    "why": "10 multiples of 3 + 6 of 5 − 2 of 15 = 14; 14/30 = 7/15."
+   }
+  ]
+ }
+]

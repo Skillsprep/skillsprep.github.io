@@ -97,6 +97,12 @@ if (fs.existsSync(guidesDir)) {
     if (r.status !== 0) { process.stderr.write(r.stderr || ""); errors++; }
 }
 
+// Aptitude answer keys, recomputed independently
+{
+    const r = require("child_process").spawnSync(process.execPath, [path.join(__dirname, "test_aptitude.js")], { encoding: "utf8" });
+    process.stdout.write(r.stdout || "");
+    if (r.status !== 0) { process.stderr.write(r.stderr || ""); errors++; }
+}
 // SEO guards over the built pages
 {
     const r = require("child_process").spawnSync(process.execPath, [path.join(__dirname, "test_seo.js")], { encoding: "utf8" });
