@@ -27,6 +27,18 @@ All styles live in `css/style.css`. Tokens are in the `:root` block, with dark v
 | `details.faq` | Questions and answers |
 | `.nav-group` + `.nav-menu` | Header dropdown |
 
+## Interaction
+
+All hover, press, focus and open effects are in the "Interaction layer" at the end of `css/style.css`.
+
+| Tokens | Use |
+|---|---|
+| `--dur-fast`, `--dur`, `--dur-slow`, `--ease` | 150, 220 and 300 ms timing |
+| `--lift`, `--lift-sm`, `--nudge`, `--icon-scale`, `--tilt` | Movement; all neutral under reduced motion |
+| `--hover-border`, `--hover-bg`, `--elevation`, `--focus-ring` | Hover and focus appearance |
+
+Add a new card type to the card selector lists there. Put movement only inside the `(hover: hover) and (pointer: fine)` block.
+
 ## Rules
 
 - Use tokens, not new hex values. `tools/test_a11y.js` checks text contrast in both themes.
