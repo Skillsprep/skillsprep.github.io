@@ -203,7 +203,8 @@ const FEATURED = (cfg.featuredCategories || []).filter((c) => CATS.includes(c));
 if (FEATURED.length !== (cfg.featuredCategories || []).length) throw new Error("featuredCategories names a category with no guides");
 const MORE_CATS = CATS.filter((c) => !FEATURED.includes(c));
 const inlineQs = posts.reduce((n, p) => n + (p.sections.map((s) => s.body).join("").match(/data-quiz/g) || []).length, 0);
-const TOTAL_QS = inlineQs + Object.values(BANKS).reduce((n, b) => n + b.length, 0);
+const APT_QS = APTITUDE.reduce((n, t) => n + t.questions.length, 0);
+const TOTAL_QS = inlineQs + Object.values(BANKS).reduce((n, b) => n + b.length, 0) + APT_QS;
 // Single source of truth for every site-wide number shown on the homepage, About page and Practice Tests hub.
 // "Getting Started" pages are informational explainers, so they are not counted as study guides or assessments.
 const STATS = (() => {
@@ -224,7 +225,9 @@ function layout({ title, desc, path: pagePath, prefix, nav, body, ld = [], type 
   const canonical = SITE + pagePath;
   const home = prefix || "./";
   const link = (p) => (prefix + p) || "./";
-  const navItem = (key, label, href) => `<a href="${href}"${nav === key ? ' aria-current="page" class="active"' : ""}>${label}</a>`;
+  // "section" marks the parent of the current page (for example Guides while reading a guide).
+  const navItem = (key, label, href, cls = "") => `<a href="${href}"${nav === key ? ' aria-current="page"' : nav === key + ":section" ? ' aria-current="true"' : ""}${cls ? ` class="${cls}"` : ""}>${label}</a>`;
+  const inPractice = nav === "tests" || nav === "aptitude";
   const popular = posts.slice(0, 3);
   return `<!DOCTYPE html>
 <html lang="en">
@@ -270,17 +273,26 @@ ${extraHead}${ld.map(jsonLd).join("\n")}
 <header class="site-header">
   <div class="container header-inner">
     <a href="${home}" class="logo"><span class="mark" aria-hidden="true">S</span> ${esc(cfg.siteName)}</a>
-    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
     <nav class="main-nav" id="mainNav" aria-label="Main">
-      ${navItem("home", "Home", home)}
-      ${navItem("guides", "Guides", link("guides/"))}
-      ${navItem("tests", "Practice Tests", link("practice-tests/"))}
-      ${navItem("aptitude", "Aptitude", link("aptitude/"))}
+      ${navItem("home", "Home", home, "nav-home")}
+      ${navItem("guides", "Study Guides", link("guides/"))}
+      <details class="nav-group${inPractice ? " is-current" : ""}">
+        <summary>Practice</summary>
+        <div class="nav-menu">
+          ${navItem("tests", "<b>Practice tests</b><span>Full-length assessments</span>", link("practice-tests/"))}
+          ${navItem("aptitude", "<b>Aptitude</b><span>Placement topics, timed mode</span>", link("aptitude/"))}
+          <a href="${link("practice-tests/#guide-quizzes")}"><b>Guide quizzes</b><span>Short checks with explanations</span></a>
+        </div>
+      </details>
       ${navItem("projects", "Projects", link("projects/"))}
       ${navItem("about", "About", link("about/"))}
       ${navItem("contact", "Contact", link("contact/"))}
     </nav>
+    <div class="header-tools">
+    <a class="icon-btn" href="${link("./#searchInput")}" aria-label="Search guides and topics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <button class="burger icon-btn" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -361,6 +373,7 @@ const ICON_PATHS = {
   "Lean Six Sigma": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   "Getting Started": '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'
 };
+ICON_PATHS["Aptitude"] = '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18h4"/>';
 const subjectIcon = (cat, size = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[cat] || ICON_PATHS["Getting Started"]}</svg>`;
 // Related keywords per subject: searchable, and offered as "Skill" suggestions in the homepage search box.
 const SUBJECT_KEYWORDS = {
@@ -417,6 +430,35 @@ function card(p, prefix) {
       </a>`;
 }
 
+// Aptitude topics as library cards, so homepage search, filters and the dashboard cover them too.
+function aptCard(t) {
+  const desc = t.description.split(": ").slice(1).join(": ").replace(/^./, (c) => c.toUpperCase());
+  const search = ["aptitude quantitative placement", t.name, t.description, t.formulas.join(" ")].join(" ").toLowerCase();
+  return `<a class="post-card rc" href="aptitude/${t.slug}/" data-total="${t.questions.length}" data-cat="Aptitude" data-title="${esc(t.name)}" data-kw="" data-search="${esc(search)}">
+        <div class="rc-top">
+          <span class="rc-icon">${subjectIcon("Aptitude")}</span>
+          <span class="cat">Aptitude</span>
+        </div>
+        <h3 data-hl>${esc(t.name)}</h3>
+        <p class="excerpt" data-hl>${esc(desc)}</p>
+        <ul class="rc-meta">
+          <li>${ICON_SM.qs}${t.questions.length} questions</li>
+          <li>${ICON_SM.time}Practice or timed</li>
+        </ul>
+        <span class="btn rc-action">Practise ${ICON_SM.arrow}</span>
+      </a>`;
+}
+
+function pathCard({ id = "", href, icon, title, text, meta, action }) {
+  return `<li${id ? ` id="${id}"` : ""}><a class="path-card" href="${href}">
+          <span class="rc-icon">${subjectIcon(icon)}</span>
+          <h3>${title}</h3>
+          <p>${text}</p>
+          <span class="path-meta">${meta}</span>
+          <span class="path-action">${action} ${ICON_SM.arrow}</span>
+        </a></li>`;
+}
+
 function homePage() {
   const legacy = JSON.stringify(cfg.legacySlugs);
   const redirect = `<script>(function(){var h=location.hash;if(h.indexOf("#/")!==0)return;var m=${legacy},p=h.slice(2).split("/");var t=null;if(p[0]==="post"&&m[p[1]])t="guides/"+m[p[1]]+"/";else if(p[0]==="about")t="about/";else if(p[0]==="contact")t="contact/";if(t)location.replace(t);})();</script>\n`;
@@ -424,26 +466,26 @@ function homePage() {
   const body = `
 <section class="hero hero-v2">
   <div class="container">
-    <p class="hero-eyebrow">Free study guides · Practice tests · No sign-up</p>
+    <p class="hero-eyebrow">Free career preparation · No sign-up</p>
     <h1>Build Skills. Test Knowledge. <span>Grow Your Career.</span></h1>
-    <p class="hero-lead">Concept-first study guides and explained practice questions for Excel, SQL, Python, Power BI, AI and more — learn the “why” behind every answer.</p>
+    <p class="hero-lead">Study guides, practice tests and placement aptitude questions for Excel, SQL, Python, Power BI, AI and more — learn the “why” behind every answer.</p>
     <div class="hero-actions">
       <a href="#guides" class="btn btn-lg">Explore Learning Resources</a>
-      <a href="practice-tests/" class="btn btn-lg btn-ghost">Practice Tests</a>
+      <a href="aptitude/" class="btn btn-lg btn-ghost">Practise Aptitude</a>
     </div>
     <form class="search-bar sp-search" id="searchForm" role="search" action="./" method="get">
       <label for="searchInput" class="visually-hidden">Search by subject, skill, guide title or keyword</label>
       <svg class="sp-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input type="search" id="searchInput" name="q" placeholder="Search skills or guides…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchSuggest" aria-describedby="searchHint">
+      <input type="search" id="searchInput" name="q" placeholder="Search skills, guides or topics…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchSuggest" aria-describedby="searchHint">
       <button type="button" class="sp-search-clear" id="searchClear" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <button type="submit" class="sp-search-go">Search</button>
       <ul class="sp-suggest" id="searchSuggest" role="listbox" aria-label="Search suggestions" hidden></ul>
     </form>
-    <p class="sp-search-hint" id="searchHint">Try “pivot tables”, “DAX” or “closures”. Use ↑ ↓ to pick a suggestion.</p>
+    <p class="sp-search-hint" id="searchHint">Try “pivot tables”, “percentages” or “closures”. Use ↑ ↓ to pick a suggestion.</p>
     <dl class="hero-stats">
       <div class="hero-stat"><dt>Study Guides</dt><dd>${STATS.guides}</dd></div>
       <div class="hero-stat"><dt>Practice Questions</dt><dd>${STATS.questions}</dd></div>
-      <div class="hero-stat"><dt>Skill Categories</dt><dd>${STATS.categories}</dd></div>
+      <div class="hero-stat"><dt>Aptitude Topics</dt><dd>${APTITUDE.length}</dd></div>
       <div class="hero-stat"><dt>Full-Length Assessments</dt><dd>${STATS.assessments}</dd></div>
     </dl>
   </div>
@@ -495,14 +537,28 @@ function homePage() {
   </div>
 </section>
 
-<section class="section" id="guides">
+<section class="section paths" aria-labelledby="pathsTitle">
+  <div class="container">
+    <h2 class="section-title" id="pathsTitle">Choose how to prepare</h2>
+    <p class="section-sub">Learn a skill, test it, practise for placement rounds or build something with real files.</p>
+    <ul class="path-grid">
+        ${pathCard({ href: "guides/", icon: "Getting Started", title: "Study guides", text: "Concepts explained with worked examples and short quizzes.", meta: `${STATS.guides} guides`, action: "Browse guides" })}
+        ${pathCard({ href: "practice-tests/", icon: "Project Management", title: "Practice tests", text: "Unofficial full-length assessments with a topic breakdown.", meta: `${STATS.assessments} tests · ${STATS.assessmentQuestions} questions`, action: "Take a test" })}
+        ${pathCard({ id: "aptitude", href: "aptitude/", icon: "Aptitude", title: "Placement aptitude", text: "Quantitative topics in practice or timed mode.", meta: `${APTITUDE.length} topics · ${APT_QS} questions`, action: "Start practising" })}
+        ${pathCard({ href: "projects/", icon: "Power BI", title: "Hands-on projects", text: "Download data, finish the tasks and check the answer key.", meta: `${PROJECTS.length} projects`, action: "View projects" })}
+    </ul>
+  </div>
+</section>
+
+<section class="section alt" id="guides">
   <div class="container">
     <h2 class="section-title" id="gridTitle">All learning resources</h2>
-    <p class="section-sub" id="gridSub">Hand-written study notes with interactive practice quizzes.</p>
+    <p class="section-sub" id="gridSub">Study guides, practice tests and aptitude topics in one searchable list.</p>
     <p class="visually-hidden" id="searchStatus" role="status" aria-live="polite" aria-atomic="true"></p>
     <div class="chip-wrap" role="group" aria-label="Filter by category">
       <div class="chip-row" id="chips">
         <button type="button" class="chip active" data-cat="All" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-cat="Aptitude" aria-pressed="false">Aptitude</button>
         ${FEATURED.map((c) => `<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("\n        ")}
         <button type="button" class="chip chip-more" id="chipMore" aria-expanded="false" aria-controls="chipsMore"><span>More categories</span> <span class="chip-count">${MORE_CATS.length}</span></button>
       </div>
@@ -512,6 +568,7 @@ function homePage() {
     </div>
     <div class="post-grid" id="grid">
       ${posts.map((p) => card(p, "")).join("\n      ")}
+      ${APTITUDE.map(aptCard).join("\n      ")}
     </div>
     <div class="empty-state" id="emptyState" hidden>
       <div class="empty-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg></div>
@@ -526,19 +583,7 @@ function homePage() {
   </div>
 </section>
 
-<section class="section" id="aptitude" aria-labelledby="aptTitle">
-  <div class="container">
-    <div class="dash-head">
-      <div>
-        <h2 class="section-title" id="aptTitle">Placement aptitude practice</h2>
-        <p class="section-sub">${APTITUDE.length} quantitative topics with explained answers, in practice or timed mode.</p>
-      </div>
-      <a class="btn btn-sm" href="aptitude/">Start practising</a>
-    </div>
-  </div>
-</section>
-
-<section class="section proj-band" id="projects" aria-labelledby="projTitle">
+<section class="section" id="projects" aria-labelledby="projTitle">
   <div class="container">
     <div class="dash-head">
       <div>
@@ -553,22 +598,14 @@ function homePage() {
   </div>
 </section>
 
-<section class="section alt" style="background: var(--card); border-top: 1px solid var(--line);">
+<section class="section alt" aria-labelledby="faqTitle">
   <div class="container narrow">
-    <h2 class="section-title">Frequently Asked Questions</h2>
-    <div class="faq-list" style="margin-top: 24px;">
-      <details style="margin-bottom: 16px; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; background: var(--bg);">
-        <summary style="font-weight: 600; cursor: pointer; color: var(--navy); display: flex; justify-content: space-between; align-items: center;">How does SkillPrep work? <span>↓</span></summary>
-        <p style="margin-top: 12px; color: var(--muted); font-size: 0.95rem;">SkillPrep provides comprehensive study guides and interactive practice tests for essential professional skills like Excel, SQL, and Python. Read the guides to learn concepts, then test your knowledge.</p>
-      </details>
-      <details style="margin-bottom: 16px; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; background: var(--bg);">
-        <summary style="font-weight: 600; cursor: pointer; color: var(--navy); display: flex; justify-content: space-between; align-items: center;">Is my progress saved? <span>↓</span></summary>
-        <p style="margin-top: 12px; color: var(--muted); font-size: 0.95rem;">Yes! Your progress on practice tests is saved anonymously and securely in your browser's local storage. We don't require an account or track you across devices.</p>
-      </details>
-      <details style="margin-bottom: 16px; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; background: var(--bg);">
-        <summary style="font-weight: 600; cursor: pointer; color: var(--navy); display: flex; justify-content: space-between; align-items: center;">Do you provide official certifications? <span>↓</span></summary>
-        <p style="margin-top: 12px; color: var(--muted); font-size: 0.95rem;">No, we are an independent educational platform. Our materials are designed to help you prepare for real-world assessments and interviews, but we are not affiliated with official vendors.</p>
-      </details>
+    <h2 class="section-title" id="faqTitle">Frequently Asked Questions</h2>
+    <div class="faq-list">
+      ${[["How does SkillPrep work?", "SkillPrep provides comprehensive study guides and interactive practice tests for essential professional skills like Excel, SQL, and Python. Read the guides to learn concepts, then test your knowledge."],
+        ["Is my progress saved?", "Yes! Your progress on practice tests is saved anonymously and securely in your browser's local storage. We don't require an account or track you across devices."],
+        ["Do you provide official certifications?", "No, we are an independent educational platform. Our materials are designed to help you prepare for real-world assessments and interviews, but we are not affiliated with official vendors."]]
+        .map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join("\n      ")}
     </div>
   </div>
 </section>`;
@@ -665,7 +702,7 @@ function guidePage(p) {
   return layout({
     title: `${guideTitle(p)} | ${cfg.siteName}`,
     desc: guideDesc(p),
-    path: p.url, prefix, nav: "", body, type: "article",
+    path: p.url, prefix, nav: "guides:section", body, type: "article",
     ld: [
       { "@context": "https://schema.org", "@type": "Article", headline: p.title, description: trimDesc(p.excerpt, 300), datePublished: p.published, dateModified: p.reviewed,
         author: { "@type": "Organization", name: cfg.siteName + " editorial team" }, publisher: { "@type": "Organization", name: cfg.siteName, logo: { "@type": "ImageObject", url: SITE + "assets/favicon.svg" } },
@@ -918,8 +955,7 @@ function notFoundPage() {
   return html
     .replace('href="assets/favicon.svg"', `href="${BASE}assets/favicon.svg"`)
     .replace('href="css/style.css"', `href="${BASE}css/style.css"`)
-    .replace(/<a href="\.\/" class="logo">/, `<a href="${BASE}" class="logo">`)
-    .replace(/(<nav class="main-nav"[\s\S]*?<\/nav>)/, (m) => m.replace(/href="\.\/"/, `href="${BASE}"`).replace('href="about/"', `href="${BASE}about/"`).replace('href="contact/"', `href="${BASE}contact/"`))
+    .replace(/(<header[\s\S]*?<\/header>)/, (m) => m.replace(/href="(?!https?:)([^"]*)"/g, (_, h) => `href="${BASE}${h.replace(/^\.\//, "")}"`))
     .replace(/(<footer[\s\S]*?<\/footer>)/, (m) => m.replace(/href="(?!https?:)([^"]*)"/g, (_, h) => `href="${BASE}${h === "./" ? "" : h}"`))
     + "";
 }
@@ -1051,7 +1087,7 @@ for (const e of fs.existsSync(path.join(ROOT, "projects")) ? fs.readdirSync(path
 
 /* ---------------- aptitude practice ---------------- */
 const crumbList = (...items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + u })) });
-const aptCount = APTITUDE.reduce((n, t) => n + t.questions.length, 0);
+const aptCount = APT_QS;
 
 function aptitudeHub() {
   const body = `${pageHero("Placement Aptitude Practice", `Free quantitative aptitude practice for campus placements and entry-level tests: ${APTITUDE.length} topics, ${aptCount} explained questions, no sign-up.`)}
@@ -1122,7 +1158,7 @@ write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 write(".nojekyll", "");
 // Stats self-check: the numbers rendered on the key pages must come from STATS.
 if (!new RegExp("n \\* " + TIMING.timedSecPerQ + "\\b").test(fs.readFileSync(path.join(ROOT, "js/site.js"), "utf8"))) throw new Error("Timer constant in js/site.js no longer matches TIMING.timedSecPerQ");
-[["index.html", [STATS.guides, STATS.questions, STATS.categories, STATS.assessments]], ["about/index.html", [STATS.guides, STATS.assessments, STATS.articles, STATS.entries, STATS.questions, STATS.categories]], ["guides/index.html", [STATS.entries]],
+[["index.html", [STATS.guides, STATS.questions, APTITUDE.length, STATS.assessments]], ["about/index.html", [STATS.guides, STATS.assessments, STATS.articles, STATS.entries, STATS.questions, STATS.categories]], ["guides/index.html", [STATS.entries]],
  ["practice-tests/index.html", [STATS.assessments, STATS.assessmentQuestions]]].forEach(([f, nums]) => {
   const h = fs.readFileSync(path.join(ROOT, f), "utf8");
   nums.forEach((n) => { if (!h.includes(`>${n}<`) && !h.includes(`${n} full-length`) && !h.includes(`${n} questions`) && !h.includes(`${n} entries`)) throw new Error(`Stats mismatch: ${f} does not show ${n}`); });

@@ -35,6 +35,13 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); burger.focus(); } });
   }
 
+  var group = $(".nav-group");
+  if (group) {
+    document.addEventListener("click", function (e) { if (!group.contains(e.target)) group.open = false; });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && group.open) { group.open = false; $("summary", group).focus(); e.stopImmediatePropagation(); } });
+    group.addEventListener("focusout", function (e) { if (e.relatedTarget && !group.contains(e.relatedTarget)) group.open = false; });
+  }
+
   /* ---------- share button ---------- */
   var shareBtn = $("#shareBtn");
   if (shareBtn) {
@@ -782,6 +789,9 @@ document.querySelectorAll(".mock-hint").forEach(hint => {
     const q = get("skillprep:quiz:" + link);
     if (q && /^[012]{1,100}$/.test(q)) { it.answered += (q.match(/[12]/g) || []).length; it.correct += (q.match(/1/g) || []).length; }
     if (total) it.answered = Math.min(it.answered, total), it.correct = Math.min(it.correct, it.answered);
+    // aptitude results saved before progress was tracked: only "correct,questions" is known
+    const am = /^aptitude\/([\w-]+)\/$/.exec(link), ap = am && /^(\d{1,3}),(\d{1,3})$/.exec(get("skillprep:apt:" + am[1]) || "");
+    if (!pm && ap && +ap[1] <= +ap[2]) { it.answered = Math.min(+ap[2], total); it.correct = Math.min(+ap[1], it.answered); }
     const ts = get("skillprep:last:" + link);
     if (ts && /^\d{10,13}$/.test(ts)) it.last = +ts;
     const tp = get("skillprep:topics:" + link), names = (card.getAttribute("data-topics") || "").split("|").filter(Boolean);

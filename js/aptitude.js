@@ -112,7 +112,7 @@
     var answered = n - run.items.filter(function (i) { return i.pick < 0; }).length;
     var items = run.items;
     clear();
-    if (answered) { try { localStorage.setItem(key, right + "," + n); } catch (e) {} }
+    if (answered) { try { localStorage.setItem(key, right + "," + n); localStorage.setItem("skillprep:progress:aptitude/" + topic.slug + "/", answered + "," + right + "," + n); localStorage.setItem("skillprep:last:aptitude/" + topic.slug + "/", String(Date.now())); } catch (e) {} }
     var h = el("h2", "", (expired ? "Time is up. " : "") + "You scored " + right + " / " + n); h.tabIndex = -1;
     root.appendChild(h);
     var dl = el("dl", "apt-summary");
