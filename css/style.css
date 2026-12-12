@@ -115,7 +115,7 @@ nav.main-nav > a.nav-home { display: none; }
   color: #fff; padding: 86px 0 90px; position: relative; overflow: hidden;
 }
 .hero::before {
-  content: ""; position: absolute; width: 600px; height: 600px; border-radius: 50%;
+  content: ""; pointer-events: none; position: absolute; width: 600px; height: 600px; border-radius: 50%;
   background: radial-gradient(circle, rgba(0,166,153,0.15) 0%, rgba(10,37,64,0) 70%); top: -200px; right: -200px;
 }
 .hero h1 { font-size: 3rem; line-height: 1.15; max-width: 760px; font-weight: 800; letter-spacing: -0.02em; }
@@ -159,8 +159,8 @@ nav.main-nav > a.nav-home { display: none; }
 
 /* ===== Post Cards ===== */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .post-grid {
@@ -172,8 +172,7 @@ nav.main-nav > a.nav-home { display: none; }
   display: flex; flex-direction: column; transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   animation: fadeIn 0.4s ease-out forwards;
 }
-.post-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(13,27,42,0.12); text-decoration: none; }
-[data-theme="dark"] .post-card:hover { box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+.post-card:hover { text-decoration: none; }
 .post-card .thumb {
   height: 140px; display: grid; place-items: center;
   font-size: 2.6rem; font-weight: 800; color: #fff;
@@ -665,7 +664,6 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1
 
 /* learning resource cards */
 .post-card.rc { padding: 20px; min-width: 0; color: var(--ink); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-.post-card.rc:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--teal-tint-2); }
 .post-card.rc:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .rc-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .rc-icon { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 10px; background: var(--teal-tint); color: var(--teal-text); }
@@ -680,7 +678,6 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1
 .post-card.rc .rc-action { margin-top: 16px; width: 100%; gap: 8px; padding: 10px 16px; background: var(--teal-tint); color: var(--teal-text); }
 .post-card.rc:hover .rc-action, .post-card.rc:focus-visible .rc-action { background: var(--btn-bg); color: var(--btn-fg); }
 .rc-action svg { transition: transform .2s ease; }
-.post-card.rc:hover .rc-action svg { transform: translateX(3px); }
 
 /* empty state */
 .empty-state { border: 1px dashed var(--line); border-radius: var(--radius); background: var(--card); padding: 40px 20px; }
@@ -874,7 +871,6 @@ body { line-height: var(--lh-body); }
 .rel-guides h2 { margin: 0 0 14px; padding: 0; border: 0; font-size: var(--fs-h3); color: var(--navy); }
 .rel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; margin-bottom: 28px; }
 .rel-card { display: flex; gap: 12px; align-items: flex-start; min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--ink); text-decoration: none !important; transition: border-color .15s, transform .15s; }
-.rel-card:hover, .rel-card:focus-visible { border-color: var(--teal-text); transform: translateY(-2px); }
 .rel-card .rc-icon { width: 38px; height: 38px; }
 .rel-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: .85rem; color: var(--muted); }
 .rel-text small { font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-text); }
@@ -982,3 +978,121 @@ html.cookie-open .back-top { bottom: calc(var(--cookie-h) + 32px); }
   .path-card { padding: var(--space-4); }
 }
 .path-grid li a.path-card, .path-grid li a.path-card:hover { text-decoration: none; }
+
+/* ===================================================================
+   Interaction layer: every hover, press, focus and open effect.
+   Change the tokens here, not the components. See tools/DESIGN.md.
+   =================================================================== */
+:root {
+  --dur-fast: 150ms; --dur: 220ms; --dur-slow: 300ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --lift: -4px; --lift-sm: -2px; --nudge: 3px; --icon-scale: 1.08; --tilt: 20deg;
+  --hover-border: var(--teal-text); --hover-bg: var(--teal-tint);
+  --elevation: var(--shadow-hover);
+  --focus-ring: 3px solid var(--accent);
+}
+/* reduced motion: no movement at all, colour and border feedback stays */
+@media (prefers-reduced-motion: reduce) {
+  :root { --lift: 0px; --lift-sm: 0px; --nudge: 0px; --icon-scale: 1; --tilt: 0deg; }
+}
+
+/* ---- transitions (only paint and transform properties, so nothing reflows) ---- */
+a, summary, .btn, .chip, .check-btn, .bm-btn, .code-copy, .apt-dot, .icon-btn, .theme-toggle, .back-top,
+.sp-search-go, .sp-search-clear, .search-bar button, .quiz .opt, .apt-opt, .sp-suggest li,
+.form-group input, .form-group textarea, .form-group select, .mock-tools select {
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease), opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.post-card, .post-card.rc, .path-card, .exam-card, .proj-card, .rel-card, .prevnext a, .apt-topics a, .quiz-list a, .dash-bm-list a {
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.rc-icon, .rc-action svg, .path-action svg, .icon-btn svg, .theme-toggle svg { transition: transform var(--dur) var(--ease); }
+.btn:active, .chip:active, .check-btn:active, .apt-dot:active { transition-duration: var(--dur-fast); }
+
+/* ---- navigation: underline grows from the left, nothing around it moves ---- */
+nav.main-nav > a, .nav-group > summary { position: relative; }
+nav.main-nav > a::before, .nav-group > summary::before {
+  content: ""; position: absolute; left: var(--space-3); right: var(--space-3); bottom: 4px; height: 2px; border-radius: 2px;
+  background: var(--teal-text); transform: scaleX(0); transform-origin: left; transition: transform var(--dur) var(--ease);
+}
+nav.main-nav > a:hover, .nav-group > summary:hover { color: var(--teal-text); }
+nav.main-nav > a:hover::before, nav.main-nav > a:focus-visible::before, nav.main-nav > a[aria-current]::before,
+.nav-group > summary:hover::before, .nav-group > summary:focus-visible::before, .nav-group.is-current > summary::before { transform: scaleX(1); }
+.nav-group > summary::after { transition: transform var(--dur) var(--ease); }
+.nav-group[open] > .nav-menu { animation: drop-in var(--dur) var(--ease); }
+nav.main-nav.open { animation: drop-in var(--dur-slow) var(--ease); }
+@keyframes drop-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 860px) { nav.main-nav > a::before, .nav-group > summary::before { display: none; } }
+.nav-menu a:hover b { color: var(--teal-text); }
+
+/* ---- cards: colour feedback everywhere ---- */
+.post-card:hover, .post-card.rc:hover, .path-card:hover, .exam-card:hover, .proj-card:hover, .rel-card:hover, .prevnext a:hover, .apt-topics a:hover,
+.post-card:focus-visible, .path-card:focus-visible, .rel-card:focus-visible, .prevnext a:focus-visible, .apt-topics a:focus-visible,
+.exam-card:focus-within, .proj-card:focus-within {
+  border-color: var(--hover-border); box-shadow: var(--elevation);
+}
+.proj-card:hover { border-top-color: var(--navy); }
+[data-theme="dark"] .proj-card:hover { border-top-color: var(--teal); }
+.exam-card:hover { border-top-color: var(--btn-bg); }
+.rel-card:hover, .apt-topics a:hover, .prevnext a:hover { background-color: var(--card); background-image: linear-gradient(var(--hover-bg), var(--hover-bg)); }
+.quiz-list a:hover, .quiz-list a:focus-visible, .dash-bm-list a:hover, .dash-bm-list a:focus-visible { border-color: var(--hover-border); background-color: var(--hover-bg); }
+
+/* ---- links ---- */
+.footer-grid a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; }
+.footer-grid a:hover, .footer-grid a:focus-visible { text-decoration-color: currentColor; }
+.cat-link:hover, .exam-guide-link:hover b { color: var(--teal-text); }
+.sidebar .toc a:hover, .toc-mobile .toc a:hover { background: var(--hover-bg); }
+
+/* ---- buttons ---- */
+.btn:not(.btn-outline, .btn-alt, .btn-ghost):hover, .check-btn:hover, .sp-search-go:hover, .search-bar button:hover {
+  background: var(--btn-hover); color: var(--btn-fg);
+}
+.btn:not(.btn-outline, .btn-alt, .btn-ghost, .rc-action):hover, .check-btn:hover { box-shadow: var(--elevation); }
+.btn-outline:hover, .btn-alt:hover, .btn-ghost:hover { box-shadow: none; }
+.chip:not(.active):hover { border-color: var(--hover-border); color: var(--teal-text); background: var(--hover-bg); }
+.chip.active:hover { background: var(--btn-hover); border-color: var(--btn-hover); color: var(--btn-fg); }
+.bm-btn:hover { border-color: var(--hover-border); background: var(--hover-bg); }
+.quiz .q-head .bm-btn:hover { border-color: #4FD1C5; background: rgba(255,255,255,.12); }
+.apt-dot:hover { border-color: var(--hover-border); }
+.btn:active, .chip:active, .check-btn:active, .apt-dot:active, .bm-btn:active { transform: scale(.98); }
+.btn:disabled, .check-btn:disabled, .btn:disabled:hover, .apt-actions .btn:disabled:hover {
+  opacity: .55; cursor: not-allowed; box-shadow: none; transform: none;
+}
+.btn:focus-visible, .chip:focus-visible, .check-btn:focus-visible, .icon-btn:focus-visible, .theme-toggle:focus-visible,
+.back-top:focus-visible, .post-card:focus-visible, .path-card:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+
+/* ---- form controls ---- */
+.form-group input:hover, .form-group textarea:hover, .form-group select:hover, .mock-tools select:hover { border-color: var(--hover-border); }
+.search-bar:not(.sp-search):hover, .sp-search:hover { box-shadow: var(--elevation); }
+.sp-search:focus-within { box-shadow: 0 0 0 4px rgba(0,166,153,.22); }
+
+/* ---- quiz answers: hover and selected never override the marked result ---- */
+.quiz .opt:not(.correct, .wrong):hover { border-color: var(--hover-border); background: var(--hover-bg); }
+.quiz .opt:has(input:disabled):not(.correct, .wrong) { border-color: var(--line); background: var(--card); cursor: default; }
+.quiz .opt:not(.correct, .wrong):has(input:checked) { border-color: var(--hover-border); background: var(--hover-bg); }
+.quiz .opt.correct:has(input) { border-color: var(--green); cursor: default; }
+.quiz .opt.wrong:has(input) { border-color: var(--red); cursor: default; }
+.apt-opt:not(.right, .wrong):hover { border-color: var(--hover-border); background: var(--hover-bg); }
+.apt-opt:not(.right, .wrong):has(input:checked) { border-color: var(--hover-border); background: var(--hover-bg); box-shadow: inset 0 0 0 1px var(--hover-border); }
+.apt-opt:has(input:disabled) { cursor: default; }
+.apt-opt:has(input:disabled):not(.right, .wrong):hover { border-color: var(--line); background: transparent; }
+
+/* ---- accordions and suggestions open with a short fade ---- */
+details[open] > *:not(summary) { animation: drop-in var(--dur-slow) var(--ease); }
+details.nav-group[open] > .nav-menu { animation-duration: var(--dur); }
+summary:hover { color: var(--teal-text); }
+.sp-suggest:not([hidden]) { animation: drop-in var(--dur) var(--ease); }
+
+/* ---- movement: mouse and trackpad only, so taps never leave things shifted ---- */
+@media (hover: hover) and (pointer: fine) {
+  .post-card:hover, .post-card.rc:hover, .path-card:hover, .exam-card:hover, .proj-card:hover, .apt-topics a:hover { transform: translateY(var(--lift)); }
+  .rel-card:hover, .prevnext a:hover, .quiz-list a:hover { transform: translateY(var(--lift-sm)); }
+  .btn:not(.btn-outline, .btn-alt, .btn-ghost, .rc-action):hover:not(:active, :disabled), .check-btn:hover:not(:active, :disabled), .back-top:hover { transform: translateY(var(--lift-sm)); }
+  .post-card:hover .rc-icon, .path-card:hover .rc-icon, .exam-card:hover .rc-icon, .proj-card:hover .rc-icon, .rel-card:hover .rc-icon { transform: scale(var(--icon-scale)); }
+  .post-card:hover .rc-action svg, .path-card:hover .path-action svg { transform: translateX(var(--nudge)); }
+  .icon-btn:hover svg { transform: scale(var(--icon-scale)); }
+  .theme-toggle:hover svg { transform: rotate(var(--tilt)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  nav.main-nav > a::before, .nav-group > summary::before { transition: none; }
+}
