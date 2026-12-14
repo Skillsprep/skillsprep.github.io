@@ -1,4 +1,4 @@
-// Aptitude practice engine. Builds every node with textContent; nothing is sent anywhere.
+// Aptitude engine: single-topic practice and timed modes, and the mixed-topic mock test. Builds every node with textContent; nothing is sent anywhere.
 (function () {
   "use strict";
   var root = document.getElementById("apt"), data = document.getElementById("aptData");
@@ -15,7 +15,46 @@
   }
   function clear() { if (tick) { clearInterval(tick); tick = null; } root.textContent = ""; }
 
+  // share the questions as evenly as the chosen topics allow
+  function draw(topics, count) {
+    var piles = shuffle(topics).map(function (t) { return shuffle(t.questions).map(function (q) { return { src: q, topic: t.name }; }); });
+    var out = [];
+    while (out.length < count && piles.some(function (p) { return p.length; })) piles.forEach(function (p) { if (p.length && out.length < count) out.push(p.pop()); });
+    return shuffle(out);
+  }
+
+  function setup(focus) {
+    clear(); run = null;
+    var h = el("h2", "", "Set up your test"); h.tabIndex = -1; root.appendChild(h);
+    var last = lastScore(); if (last) root.appendChild(el("p", "apt-last", "Your last mock test on this device: " + last + " correct"));
+    var size = el("select"); size.id = "mockSize";
+    topic.sizes.forEach(function (n) { var o = el("option", "", n + " questions, " + n + " minutes"); o.value = n; size.appendChild(o); });
+    size.value = topic.sizes[1];
+    var sizeRow = el("p", "apt-field"), sl = el("label", "", "Length "); sl.appendChild(size); sizeRow.appendChild(sl); root.appendChild(sizeRow);
+    var set = el("fieldset", "apt-topicset"); set.appendChild(el("legend", "", "Topics"));
+    var boxes = topic.topics.map(function (t) {
+      var l = el("label", "apt-check"), c = el("input"); c.type = "checkbox"; c.checked = true;
+      l.appendChild(c); l.appendChild(el("span", "", t.name)); set.appendChild(l); return c;
+    });
+    root.appendChild(set);
+    var negRow = el("label", "apt-check"), neg = el("input"); neg.type = "checkbox";
+    negRow.appendChild(neg); negRow.appendChild(el("span", "", "Negative marking (−¼ for a wrong answer)")); root.appendChild(negRow);
+    var warn = el("p", "apt-warn"); warn.setAttribute("role", "alert"); root.appendChild(warn);
+    var row = el("div", "apt-actions");
+    row.appendChild(btn("Select all", "btn btn-outline", function () { boxes.forEach(function (c) { c.checked = true; }); warn.textContent = ""; }));
+    row.appendChild(btn("Clear", "btn btn-outline", function () { boxes.forEach(function (c) { c.checked = false; }); }));
+    row.appendChild(btn("Start test", "btn apt-finish", function () {
+      var chosen = topic.topics.filter(function (t, i) { return boxes[i].checked; });
+      if (!chosen.length) { warn.textContent = "Choose at least one topic."; return; }
+      var picked = draw(chosen, +size.value);
+      start(true, picked, neg.checked);
+    }));
+    root.appendChild(row);
+    if (focus) h.focus();
+  }
+
   function intro(focus) {
+    if (topic.mock) return setup(focus);
     clear(); run = null;
     var n = topic.questions.length, last = lastScore();
     var h = el("h2", "", "Start practising"); h.tabIndex = -1;
@@ -29,12 +68,14 @@
     if (focus) h.focus();
   }
 
-  function start(timed) {
+  function start(timed, picked, negative) {
+    picked = picked || shuffle(topic.questions).map(function (q) { return { src: q, topic: topic.name }; });
     run = {
-      timed: timed, at: 0, began: Date.now(), ends: Date.now() + topic.questions.length * SECS * 1000,
-      items: shuffle(topic.questions).map(function (q) {
+      timed: timed, negative: !!negative, at: 0, began: Date.now(), ends: Date.now() + picked.length * SECS * 1000,
+      items: picked.map(function (p) {
+        var q = p.src;
         var opts = shuffle(q.options.map(function (text, i) { return { text: text, ok: i === q.answer }; }));
-        return { q: q.q, why: q.why, opts: opts, pick: -1, checked: false, mark: false };
+        return { q: q.q, why: q.why, topic: p.topic, opts: opts, pick: -1, checked: false, mark: false };
       })
     };
     show(true);
@@ -110,18 +151,21 @@
     var took = (Date.now() - run.began) / 1000; if (run.timed) took = Math.min(took, n * SECS);
     var right = run.items.filter(function (i) { return i.pick >= 0 && i.opts[i.pick].ok; }).length;
     var answered = n - run.items.filter(function (i) { return i.pick < 0; }).length;
-    var items = run.items;
+    var items = run.items, negative = run.negative;
     clear();
-    if (answered) { try { localStorage.setItem(key, right + "," + n); localStorage.setItem("skillprep:progress:aptitude/" + topic.slug + "/", answered + "," + right + "," + n); localStorage.setItem("skillprep:last:aptitude/" + topic.slug + "/", String(Date.now())); } catch (e) {} }
-    var h = el("h2", "", (expired ? "Time is up. " : "") + "You scored " + right + " / " + n); h.tabIndex = -1;
+    if (topic.mock) { if (answered) { try { localStorage.setItem(key, right + "," + n); } catch (e) {} } }
+    else if (answered) { try { localStorage.setItem(key, right + "," + n); localStorage.setItem("skillprep:progress:aptitude/" + topic.slug + "/", answered + "," + right + "," + n); localStorage.setItem("skillprep:last:aptitude/" + topic.slug + "/", String(Date.now())); } catch (e) {} }
+    var score = negative ? right - (answered - right) / 4 : right;
+    var h = el("h2", "", (expired ? "Time is up. " : "") + "You scored " + score + " / " + n); h.tabIndex = -1;
     root.appendChild(h);
     var dl = el("dl", "apt-summary");
     [["Accuracy", answered ? Math.round(right / answered * 100) + "%" : "—"], ["Time taken", clock(took)], ["Correct", right], ["Incorrect", answered - right], ["Unanswered", n - answered]].forEach(function (r) {
       var d = el("div"); d.appendChild(el("dt", "", r[0])); d.appendChild(el("dd", "", String(r[1]))); dl.appendChild(d);
     });
     root.appendChild(dl);
+    if (topic.mock) root.appendChild(byTopic(items));
     var row = el("div", "apt-actions");
-    row.appendChild(btn("Retake", "btn", function () { intro(true); }));
+    row.appendChild(btn(topic.mock ? "New test" : "Retake", "btn", function () { intro(true); }));
     var all = el("a", "btn btn-outline", "All aptitude topics"); all.href = "../"; row.appendChild(all);
     root.appendChild(row);
     root.appendChild(el("h3", "", "Review answers"));
@@ -136,6 +180,22 @@
     });
     root.appendChild(list);
     h.focus();
+  }
+
+  // weakest topics first
+  function byTopic(items) {
+    var sum = {}, names = [];
+    items.forEach(function (i) {
+      if (!sum[i.topic]) { sum[i.topic] = { ok: 0, n: 0 }; names.push(i.topic); }
+      sum[i.topic].n++; if (i.pick >= 0 && i.opts[i.pick].ok) sum[i.topic].ok++;
+    });
+    names.sort(function (a, b) { return sum[a].ok / sum[a].n - sum[b].ok / sum[b].n; });
+    var table = el("table", "apt-table"), head = el("tr");
+    table.appendChild(el("caption", "", "Score by topic, weakest first"));
+    ["Topic", "Correct"].forEach(function (t) { var th = el("th", "", t); th.scope = "col"; head.appendChild(th); });
+    table.appendChild(head);
+    names.forEach(function (name) { var tr = el("tr"); tr.appendChild(el("td", "", name)); tr.appendChild(el("td", "", sum[name].ok + " / " + sum[name].n)); table.appendChild(tr); });
+    return table;
   }
 
   window.addEventListener("beforeunload", function (e) { if (run && root.querySelector(".apt-q") && run.items.some(function (i) { return i.pick >= 0; })) { e.preventDefault(); e.returnValue = ""; } });

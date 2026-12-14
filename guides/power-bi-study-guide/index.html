@@ -261,10 +261,10 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-head"><span>Question 1 of 20</span><span>Basics</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq1-t">
             <p class="q-text" id="power-bi-study-guide-iq1-t">In the Power BI service, what is the current Microsoft name for what used to be called a dataset?</p>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q1"> Data mart</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q1"> Dataflow</label>
             <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q1"> Semantic model</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q1"> Workbook</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q1"> Dataflow</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q1"> Data mart</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Microsoft renamed the dataset content type to semantic model in 2023. It is a rename only; nothing about how models behave changed.</div>
@@ -273,9 +273,9 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-head"><span>Question 2 of 20</span><span>Storage modes</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq2-t">
             <p class="q-text" id="power-bi-study-guide-iq2-t">Which storage mode keeps a copy of the data in memory, so visuals only show new source data after a refresh?</p>
-            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q2"> Import</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q2"> DirectQuery</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q2"> Both of them equally</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q2"> DirectQuery</label>
+            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q2"> Import</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q2"> Neither</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -285,10 +285,10 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-head"><span>Question 3 of 20</span><span>Power Query</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq3-t">
             <p class="q-text" id="power-bi-study-guide-iq3-t">You have twelve monthly sales tables with identical columns and want a single long table. Which operation do you use?</p>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q3"> Pivot columns</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q3"> Group by</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q3"> Merge queries</label>
             <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q3"> Append queries</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q3"> Group by</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q3"> Pivot columns</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Append stacks rows from tables with matching columns. Merge joins tables side by side on a key, like a SQL join.</div>
@@ -297,10 +297,10 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-head"><span>Question 4 of 20</span><span>Power Query</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq4-t">
             <p class="q-text" id="power-bi-study-guide-iq4-t">You create a Reference of query A, then change a step in query A. What happens to the referenced query?</p>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q4"> Nothing; it is an independent copy</label>
-            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q4"> It picks up the change, because it starts from A's output</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q4"> It is deleted</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q4"> It switches to DirectQuery</label>
+            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q4"> It picks up the change, because it starts from A's output</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q4"> Nothing; it is an independent copy</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> A referenced query starts from the output of the original, so upstream changes flow through. A Duplicate copies the steps and is independent.</div>
@@ -309,10 +309,10 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-head"><span>Question 5 of 20</span><span>Power Query</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq5-t">
             <p class="q-text" id="power-bi-study-guide-iq5-t">A table has columns Jan, Feb and Mar, each holding sales. You want columns Month and Sales instead. Which transformation fits?</p>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q5"> Pivot columns</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q5"> Transpose, then rename</label>
             <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q5"> Unpivot columns</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q5"> Transpose, then rename</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q5"> Append queries</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q5"> Pivot columns</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Unpivot turns column headers into attribute values, giving one row per month. This long layout is what relationships, slicers and measures work best with.</div>
@@ -321,10 +321,10 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-head"><span>Question 6 of 20</span><span>Power Query</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq6-t">
             <p class="q-text" id="power-bi-study-guide-iq6-t">Why do you want transformation steps to support query folding when the source is a database?</p>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q6"> It removes the need for relationships</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q6"> It lets you skip data types</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q6"> Folding makes columns smaller</label>
             <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q6"> The work is pushed to the source as a native query, so less data is moved and processed in Power Query</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q6"> It lets you skip data types</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q6"> It removes the need for relationships</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q6"> Folding makes columns smaller</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> When steps fold, the source does the filtering and shaping. In DirectQuery, steps that cannot fold cause errors or force you to simplify.</div>
@@ -333,10 +333,10 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-head"><span>Question 7 of 20</span><span>Modelling</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq7-t">
             <p class="q-text" id="power-bi-study-guide-iq7-t">A refresh loads duplicate values into the 'one' side column of a one-to-many relationship. What happens?</p>
-            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q7"> The refresh fails</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q7"> The relationship becomes many-to-many automatically</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q7"> Power BI keeps the first value</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q7"> Duplicates are merged silently</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q7"> Power BI keeps the first value</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q7"> The relationship becomes many-to-many automatically</label>
+            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q7"> The refresh fails</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> The 'one' side must contain unique values. Duplicates there make the whole refresh fail, so clean or de-duplicate the key first.</div>
@@ -345,10 +345,10 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-head"><span>Question 8 of 20</span><span>Modelling</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq8-t">
             <p class="q-text" id="power-bi-study-guide-iq8-t">In a one-to-many relationship, which side is the dimension table?</p>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q8"> The 'many' side</label>
-            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q8"> The 'one' side</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q8"> The side with more columns</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q8"> Neither; Power BI has no table types</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q8"> The 'many' side</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q8"> The side with more columns</label>
+            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q8"> The 'one' side</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Power BI infers table roles from relationships: the 'one' side is a dimension (filters and groups) and the 'many' side is a fact table (events to summarise).</div>
@@ -357,10 +357,10 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-head"><span>Question 9 of 20</span><span>Modelling</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq9-t">
             <p class="q-text" id="power-bi-study-guide-iq9-t">Sales has both OrderDate and ShipDate related to one Date table. How many of those relationships can be active?</p>
+            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q9"> Only one; the other must be inactive and used with USERELATIONSHIP</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q9"> None</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q9"> As many as you like if cross-filter is Both</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q9"> Both</label>
-            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q9"> Only one; the other must be inactive and used with USERELATIONSHIP</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Only one active filter path can exist between two tables. For simultaneous filtering by both dates, Microsoft recommends a separate date table per role.</div>
@@ -369,10 +369,10 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-head"><span>Question 10 of 20</span><span>Modelling</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq10-t">
             <p class="q-text" id="power-bi-study-guide-iq10-t">Which is a requirement for a date table used for time intelligence?</p>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q10"> It must be the fact table</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q10"> One row per transaction</label>
-            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q10"> Unique, contiguous dates with no blanks</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q10"> Dates stored as text</label>
+            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q10"> Unique, contiguous dates with no blanks</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q10"> It must be the fact table</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> A date table has one row per date, no gaps, no blanks, and unique values. Mark it as a date table for classic time intelligence.</div>
@@ -381,9 +381,9 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-head"><span>Question 11 of 20</span><span>DAX</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq11-t">
             <p class="q-text" id="power-bi-study-guide-iq11-t">Which of these is calculated at query time in the current filter context and is not stored row by row in the model?</p>
-            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q11"> A measure</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q11"> A calculated table</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q11"> A Power Query step</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q11"> A calculated table</label>
+            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q11"> A measure</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q11"> A calculated column</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -394,8 +394,8 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq12-t">
             <p class="q-text" id="power-bi-study-guide-iq12-t">A slicer selects Color = Red. A measure is CALCULATE([Total Sales], 'Product'[Color] = "Blue"). What does the measure return?</p>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q12"> Zero</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q12"> Red and blue sales together</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q12"> Red sales</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q12"> Red and blue sales together</label>
             <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q12"> Blue sales</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -406,9 +406,9 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq13-t">
             <p class="q-text" id="power-bi-study-guide-iq13-t">Which function do you wrap around a CALCULATE filter so that it adds to, rather than overwrites, existing filters on the same column?</p>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q13"> VALUES</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q13"> ALL</label>
             <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q13"> KEEPFILTERS</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q13"> USERELATIONSHIP</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q13"> ALL</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> KEEPFILTERS keeps the existing filters and intersects them with the new one.</div>
@@ -417,10 +417,10 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-head"><span>Question 14 of 20</span><span>DAX</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq14-t">
             <p class="q-text" id="power-bi-study-guide-iq14-t">Why prefer DIVIDE([Profit], [Sales]) over [Profit] / [Sales]?</p>
-            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q14"> DIVIDE handles a zero denominator, returning BLANK or an alternate result you choose</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q14"> The / operator is not allowed in measures</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q14"> DIVIDE ignores filters</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q14"> DIVIDE is always faster to type</label>
+            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q14"> DIVIDE handles a zero denominator, returning BLANK or an alternate result you choose</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q14"> DIVIDE ignores filters</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q14"> The / operator is not allowed in measures</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> DIVIDE takes an optional alternate result for division by zero and returns BLANK by default, so visuals do not show errors or infinity.</div>
@@ -430,9 +430,9 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq15-t">
             <p class="q-text" id="power-bi-study-guide-iq15-t">Which function returns the same period in the previous year, for a prior-year comparison?</p>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q15"> DATESYTD</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q15"> EOMONTH</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q15"> FIRSTDATE</label>
             <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q15"> SAMEPERIODLASTYEAR</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q15"> EOMONTH</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> SAMEPERIODLASTYEAR shifts the current dates back one year. DATESYTD returns the year-to-date dates of the current year.</div>
@@ -441,9 +441,9 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-head"><span>Question 16 of 20</span><span>DAX</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq16-t">
             <p class="q-text" id="power-bi-study-guide-iq16-t">Revenue is Quantity times Unit Price on each row. Which measure adds this up correctly?</p>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q16"> SUM(Sales[Quantity] * Sales[Price])</label>
-            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q16"> SUMX(Sales, Sales[Quantity] * Sales[Price])</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q16"> SUM(Sales[Quantity]) + SUM(Sales[Price])</label>
+            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q16"> SUMX(Sales, Sales[Quantity] * Sales[Price])</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q16"> SUM(Sales[Quantity] * Sales[Price])</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q16"> COUNTROWS(Sales)</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -453,10 +453,10 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-head"><span>Question 17 of 20</span><span>Reports</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq17-t">
             <p class="q-text" id="power-bi-study-guide-iq17-t">Which visual is the usual choice for showing a trend over time?</p>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q17"> Treemap</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q17"> Card</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q17"> Pie chart</label>
             <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q17"> Line chart</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q17"> Card</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q17"> Treemap</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q17"> Pie chart</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> A line chart shows change across an ordered axis such as dates. Pie charts and treemaps show part-to-whole, and a card shows one number.</div>
@@ -465,10 +465,10 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-head"><span>Question 18 of 20</span><span>Reports</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq18-t">
             <p class="q-text" id="power-bi-study-guide-iq18-t">Which feature lets a user right-click a data point and jump to a detail page already filtered to that item?</p>
-            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q18"> Drillthrough</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q18"> Sync slicers</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q18"> Conditional formatting</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q18"> A theme</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q18"> Sync slicers</label>
+            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q18"> Drillthrough</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Drillthrough passes the selected item's filter context to a target page. Sync slicers keep slicer selections consistent across pages.</div>
@@ -477,10 +477,10 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-head"><span>Question 19 of 20</span><span>Security</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq19-t">
             <p class="q-text" id="power-bi-study-guide-iq19-t">A user with the Contributor role in the workspace opens a report on a semantic model that has RLS roles. What do they see?</p>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q19"> Only the rows allowed by their role</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q19"> No rows at all</label>
-            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q19"> All the data, because RLS does not apply to Admin, Member and Contributor</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q19"> An error</label>
+            <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q19"> All the data, because RLS does not apply to Admin, Member and Contributor</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q19"> No rows at all</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q19"> Only the rows allowed by their role</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> RLS applies to workspace Viewers. Admin, Member and Contributor can edit the model, so they bypass row-level security.</div>
@@ -489,10 +489,10 @@ YoY % = DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )</code></pre></li>
           <div class="q-head"><span>Question 20 of 20</span><span>Refresh</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="power-bi-study-guide-iq20-t">
             <p class="q-text" id="power-bi-study-guide-iq20-t">A scheduled refresh fails four times in a row. What does Power BI do?</p>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q20"> Retries forever</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q20"> Switches the model to DirectQuery</label>
             <label class="opt" data-correct><input type="radio" name="power-bi-study-guide-q20"> Deactivates the refresh schedule until you fix it and turn it back on</label>
             <label class="opt"><input type="radio" name="power-bi-study-guide-q20"> Deletes the semantic model</label>
-            <label class="opt"><input type="radio" name="power-bi-study-guide-q20"> Switches the model to DirectQuery</label>
+            <label class="opt"><input type="radio" name="power-bi-study-guide-q20"> Retries forever</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Power BI disables the schedule after four consecutive failures (or an unrecoverable error such as expired credentials). Fix the cause, then re-enable it.</div>

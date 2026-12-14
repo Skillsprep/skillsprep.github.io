@@ -366,10 +366,10 @@ unittest.main()</code></pre></li>
           <div class="q-head"><span>Question 1 of 20</span><span>HTTP</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="developer-skills-study-guide-iq1-t">
             <p class="q-text" id="developer-skills-study-guide-iq1-t">Which statement about the GET method matches MDN?</p>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q1"> GET is not cacheable</label>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q1"> GET always contains a request body</label>
-            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q1"> GET should only retrieve data and is safe and idempotent</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q1"> GET is used to create resources</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q1"> GET always contains a request body</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q1"> GET is not cacheable</label>
+            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q1"> GET should only retrieve data and is safe and idempotent</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> MDN says GET requests a representation of a resource and should only retrieve data. GET, HEAD are safe, idempotent and cacheable.</div>
@@ -378,10 +378,10 @@ unittest.main()</code></pre></li>
           <div class="q-head"><span>Question 2 of 20</span><span>HTTP</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="developer-skills-study-guide-iq2-t">
             <p class="q-text" id="developer-skills-study-guide-iq2-t">Which of these methods is NOT idempotent according to MDN?</p>
-            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q2"> POST</label>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q2"> GET</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q2"> PUT</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q2"> DELETE</label>
+            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q2"> POST</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q2"> GET</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Repeating a PUT or DELETE leaves the server in the same state. POST often causes a change in state or side effects, so repeating it can create duplicates.</div>
@@ -391,9 +391,9 @@ unittest.main()</code></pre></li>
           <div class="q-body" role="radiogroup" aria-labelledby="developer-skills-study-guide-iq3-t">
             <p class="q-text" id="developer-skills-study-guide-iq3-t">What is the difference between PUT and PATCH?</p>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q3"> They are identical</label>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q3"> PUT is read-only</label>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q3"> PATCH deletes the resource</label>
             <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q3"> PUT replaces the target resource's representation; PATCH applies a partial modification</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q3"> PATCH deletes the resource</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q3"> PUT is read-only</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> MDN: PUT replaces all current representations of the target resource with the request content, while PATCH applies partial modifications.</div>
@@ -402,10 +402,10 @@ unittest.main()</code></pre></li>
           <div class="q-head"><span>Question 4 of 20</span><span>Status codes</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="developer-skills-study-guide-iq4-t">
             <p class="q-text" id="developer-skills-study-guide-iq4-t">A POST successfully creates a new resource. Which status code is typically returned?</p>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q4"> 200 OK only</label>
             <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q4"> 201 Created</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q4"> 204 No Content</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q4"> 301 Moved Permanently</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q4"> 200 OK only</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> 201 means the request succeeded and a new resource was created, typically after POST requests or some PUT requests.</div>
@@ -414,10 +414,10 @@ unittest.main()</code></pre></li>
           <div class="q-head"><span>Question 5 of 20</span><span>Status codes</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="developer-skills-study-guide-iq5-t">
             <p class="q-text" id="developer-skills-study-guide-iq5-t">A request has no credentials. Semantically, which response fits best?</p>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q5"> 500 Internal Server Error</label>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q5"> 403 Forbidden</label>
-            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q5"> 401 Unauthorized, which really means unauthenticated</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q5"> 404 Not Found</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q5"> 403 Forbidden</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q5"> 500 Internal Server Error</label>
+            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q5"> 401 Unauthorized, which really means unauthenticated</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> MDN: 401 semantically means unauthenticated, so the client must authenticate. 403 means the server knows who the client is and still refuses.</div>
@@ -426,10 +426,10 @@ unittest.main()</code></pre></li>
           <div class="q-head"><span>Question 6 of 20</span><span>Status codes</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="developer-skills-study-guide-iq6-t">
             <p class="q-text" id="developer-skills-study-guide-iq6-t">A logged-in user requests an admin page they are not allowed to see. Which response is the usual fit?</p>
+            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q6"> 403 Forbidden</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q6"> 401 Unauthorized</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q6"> 200 OK</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q6"> 304 Not Modified</label>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q6"> 401 Unauthorized</label>
-            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q6"> 403 Forbidden</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> 403: the client does not have access rights and, unlike 401, the client's identity is known to the server.</div>
@@ -439,9 +439,9 @@ unittest.main()</code></pre></li>
           <div class="q-body" role="radiogroup" aria-labelledby="developer-skills-study-guide-iq7-t">
             <p class="q-text" id="developer-skills-study-guide-iq7-t">Which status code signals rate limiting, meaning too many requests in a given time?</p>
             <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q7"> 429</label>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q7"> 502</label>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q7"> 301</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q7"> 408</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q7"> 301</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q7"> 502</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> 429 Too Many Requests indicates the user has sent too many requests in a given amount of time.</div>
@@ -450,10 +450,10 @@ unittest.main()</code></pre></li>
           <div class="q-head"><span>Question 8 of 20</span><span>Status codes</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="developer-skills-study-guide-iq8-t">
             <p class="q-text" id="developer-skills-study-guide-iq8-t">A server is down for maintenance and should tell clients to try again later. Which response fits?</p>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q8"> 400 Bad Request</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q8"> 404 Not Found</label>
             <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q8"> 503 Service Unavailable, ideally with a Retry-After header</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q8"> 201 Created</label>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q8"> 400 Bad Request</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> 503 is for temporary conditions such as maintenance or overload, and the Retry-After header should, if possible, give the estimated time to recovery.</div>
@@ -462,10 +462,10 @@ unittest.main()</code></pre></li>
           <div class="q-head"><span>Question 9 of 20</span><span>JSON</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="developer-skills-study-guide-iq9-t">
             <p class="q-text" id="developer-skills-study-guide-iq9-t">Which of these is valid JSON?</p>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q9"> {"name": "pen",}</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q9"> {name: "pen"}</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q9"> {'name': 'pen'}</label>
             <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q9"> {"name": "pen"}</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q9"> {"name": "pen",}</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> JSON requires double-quoted property names and strings, and trailing commas are forbidden. Comments and undefined are not supported.</div>
@@ -475,9 +475,9 @@ unittest.main()</code></pre></li>
           <div class="q-body" role="radiogroup" aria-labelledby="developer-skills-study-guide-iq10-t">
             <p class="q-text" id="developer-skills-study-guide-iq10-t">What does JSON.parse throw when given malformed JSON?</p>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q10"> Nothing; it returns null</label>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q10"> TypeError</label>
-            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q10"> SyntaxError</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q10"> RangeError</label>
+            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q10"> SyntaxError</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q10"> TypeError</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Running JSON.parse on invalid text such as {'a': 1} throws a SyntaxError, so wrap parsing of untrusted input in try/catch.</div>
@@ -486,10 +486,10 @@ unittest.main()</code></pre></li>
           <div class="q-head"><span>Question 11 of 20</span><span>JSON</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="developer-skills-study-guide-iq11-t">
             <p class="q-text" id="developer-skills-study-guide-iq11-t">What does JSON.stringify({ a: undefined, b: 1 }) return?</p>
-            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q11"> {"b":1}</label>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q11"> {"a":undefined,"b":1}</label>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q11"> An error</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q11"> {"a":null,"b":1}</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q11"> An error</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q11"> {"a":undefined,"b":1}</label>
+            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q11"> {"b":1}</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> JSON has no undefined, and stringify leaves undefined-valued properties out of objects. Check the MDN JSON.stringify page for arrays and other cases.</div>
@@ -499,9 +499,9 @@ unittest.main()</code></pre></li>
           <div class="q-body" role="radiogroup" aria-labelledby="developer-skills-study-guide-iq12-t">
             <p class="q-text" id="developer-skills-study-guide-iq12-t">In a POSIX shell, what does an exit code of 0 conventionally mean?</p>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q12"> The command is still running</label>
+            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q12"> The command succeeded</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q12"> The command was not found</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q12"> The command failed</label>
-            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q12"> The command succeeded</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Zero means success and a non-zero code means some kind of failure. Read the last exit code with $?, for example after grep -q.</div>
@@ -510,10 +510,10 @@ unittest.main()</code></pre></li>
           <div class="q-head"><span>Question 13 of 20</span><span>Debugging</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="developer-skills-study-guide-iq13-t">
             <p class="q-text" id="developer-skills-study-guide-iq13-t">You are told a bug exists. What should you do first?</p>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q13"> Rewrite the module</label>
             <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q13"> Reproduce it reliably and find the smallest input that triggers it</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q13"> Add more features</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q13"> Ask for a code review</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q13"> Rewrite the module</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> A bug you can trigger on demand can be investigated, and a minimal case narrows the cause. Without reproduction you cannot tell whether a fix worked.</div>
@@ -524,8 +524,8 @@ unittest.main()</code></pre></li>
             <p class="q-text" id="developer-skills-study-guide-iq14-t">Roughly how many checks does a binary search need to find the first bad version among 100 ordered versions?</p>
             <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q14"> About 7</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q14"> About 50</label>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q14"> 100</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q14"> About 25</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q14"> 100</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Each check halves the range, so 100 candidates need at most 7 checks. Tools such as git bisect use the same idea.</div>
@@ -535,8 +535,8 @@ unittest.main()</code></pre></li>
           <div class="q-body" role="radiogroup" aria-labelledby="developer-skills-study-guide-iq15-t">
             <p class="q-text" id="developer-skills-study-guide-iq15-t">In Python's unittest, when does assertRaises(SomeError, ...) pass?</p>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q15"> Never</label>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q15"> When any exception occurs</label>
             <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q15"> When SomeError is raised; another exception is an error, and no exception fails the test</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q15"> When any exception occurs</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q15"> Only when nothing is raised</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -547,9 +547,9 @@ unittest.main()</code></pre></li>
           <div class="q-body" role="radiogroup" aria-labelledby="developer-skills-study-guide-iq16-t">
             <p class="q-text" id="developer-skills-study-guide-iq16-t">When does unittest's setUp method run?</p>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q16"> Once before all tests</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q16"> Only on failure</label>
             <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q16"> Immediately before each test method</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q16"> After each test method</label>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q16"> Only on failure</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> setUp prepares the test fixture and is called immediately before calling each test method.</div>
@@ -558,10 +558,10 @@ unittest.main()</code></pre></li>
           <div class="q-head"><span>Question 17 of 20</span><span>Security</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="developer-skills-study-guide-iq17-t">
             <p class="q-text" id="developer-skills-study-guide-iq17-t">What is the preferred defence against SQL injection according to OWASP?</p>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q17"> Concatenate values carefully</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q17"> Hide the database</label>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q17"> Remove suspicious characters from input</label>
             <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q17"> Parameterized queries, with SQL structure defined separately from data values</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q17"> Concatenate values carefully</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q17"> Remove suspicious characters from input</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> OWASP prefers parameterized queries. Concatenating untrusted values into a query before preparing it defeats this protection.</div>
@@ -570,10 +570,10 @@ unittest.main()</code></pre></li>
           <div class="q-head"><span>Question 18 of 20</span><span>Security</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="developer-skills-study-guide-iq18-t">
             <p class="q-text" id="developer-skills-study-guide-iq18-t">A form checks every field in the browser. Do you still validate on the server?</p>
-            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q18"> Yes; client-side validation is bypassable and is for immediate feedback</label>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q18"> Only for passwords</label>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q18"> Only on mobile</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q18"> No; the browser check is enough</label>
+            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q18"> Yes; client-side validation is bypassable and is for immediate feedback</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q18"> Only on mobile</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q18"> Only for passwords</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> OWASP: validate on the server even when the browser checks the same fields. Client-side checks can be bypassed.</div>
@@ -582,10 +582,10 @@ unittest.main()</code></pre></li>
           <div class="q-head"><span>Question 19 of 20</span><span>Security</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="developer-skills-study-guide-iq19-t">
             <p class="q-text" id="developer-skills-study-guide-iq19-t">An API key was committed to a repository. What should you do?</p>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q19"> Make the repository private only</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q19"> Delete the file in a later commit and carry on</label>
-            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q19"> Treat it as exposed: revoke or rotate it, then remove it from the code and use a safer way to supply it</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q19"> Rename the variable</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q19"> Make the repository private only</label>
+            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q19"> Treat it as exposed: revoke or rotate it, then remove it from the code and use a safer way to supply it</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> OWASP advises rotating secrets regularly so stolen credentials only work for a short time. Once committed, history may still contain the key, so rotate it.</div>
@@ -594,10 +594,10 @@ unittest.main()</code></pre></li>
           <div class="q-head"><span>Question 20 of 20</span><span>Security</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="developer-skills-study-guide-iq20-t">
             <p class="q-text" id="developer-skills-study-guide-iq20-t">What does least privilege mean for a secret or service account?</p>
-            <label class="opt"><input type="radio" name="developer-skills-study-guide-q20"> It is shared among all developers</label>
-            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q20"> It has the minimum privileges needed for its role</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q20"> It has admin rights, for convenience</label>
             <label class="opt"><input type="radio" name="developer-skills-study-guide-q20"> It never expires</label>
+            <label class="opt"><input type="radio" name="developer-skills-study-guide-q20"> It is shared among all developers</label>
+            <label class="opt" data-correct><input type="radio" name="developer-skills-study-guide-q20"> It has the minimum privileges needed for its role</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> OWASP: secrets must have the minimum privileges assigned to them to enable their required use or role.</div>

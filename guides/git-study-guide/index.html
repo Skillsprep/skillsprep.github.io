@@ -229,10 +229,10 @@ git push origin v1.2.0               # tags are not pushed automatically</code><
           <div class="q-head"><span>Question 2 of 20</span><span>Undoing</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="git-study-guide-iq2-t">
             <p class="q-text" id="git-study-guide-iq2-t">A commit has already been pushed to a shared branch, and you need to undo it without rewriting history. What do you use?</p>
-            <label class="opt"><input type="radio" name="git-study-guide-q2"> git reset --hard HEAD~1</label>
             <label class="opt"><input type="radio" name="git-study-guide-q2"> git rebase -i</label>
-            <label class="opt" data-correct><input type="radio" name="git-study-guide-q2"> git revert &lt;sha&gt;</label>
             <label class="opt"><input type="radio" name="git-study-guide-q2"> git stash</label>
+            <label class="opt" data-correct><input type="radio" name="git-study-guide-q2"> git revert &lt;sha&gt;</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q2"> git reset --hard HEAD~1</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> <code>revert</code> adds a new commit that undoes the target commit — safe for shared history. <code>reset</code> rewrites history and would break teammates' repos on their next pull.</div>
@@ -241,10 +241,10 @@ git push origin v1.2.0               # tags are not pushed automatically</code><
           <div class="q-head"><span>Question 3 of 20</span><span>Branching</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="git-study-guide-iq3-t">
             <p class="q-text" id="git-study-guide-iq3-t">What does <code>git checkout -b feature</code> do?</p>
+            <label class="opt"><input type="radio" name="git-study-guide-q3"> Merges "feature" into the current branch</label>
             <label class="opt"><input type="radio" name="git-study-guide-q3"> Creates a branch named "feature" only</label>
             <label class="opt" data-correct><input type="radio" name="git-study-guide-q3"> Creates and switches to a new branch named "feature"</label>
             <label class="opt"><input type="radio" name="git-study-guide-q3"> Switches to an existing branch named "feature"</label>
-            <label class="opt"><input type="radio" name="git-study-guide-q3"> Merges "feature" into the current branch</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> The <code>-b</code> flag creates the branch and immediately checks it out — equivalent to <code>git branch feature</code> followed by <code>git checkout feature</code>. Modern Git also offers <code>git switch -c feature</code> for the same job.</div>
@@ -253,10 +253,10 @@ git push origin v1.2.0               # tags are not pushed automatically</code><
           <div class="q-head"><span>Question 4 of 20</span><span>Branching</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="git-study-guide-iq4-t">
             <p class="q-text" id="git-study-guide-iq4-t">Which command creates a new branch and switches to it immediately?</p>
-            <label class="opt"><input type="radio" name="git-study-guide-q4"> git branch new-branch</label>
-            <label class="opt"><input type="radio" name="git-study-guide-q4"> git switch new-branch</label>
-            <label class="opt" data-correct><input type="radio" name="git-study-guide-q4"> git checkout -b new-branch</label>
             <label class="opt"><input type="radio" name="git-study-guide-q4"> git create branch new-branch</label>
+            <label class="opt" data-correct><input type="radio" name="git-study-guide-q4"> git checkout -b new-branch</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q4"> git switch new-branch</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q4"> git branch new-branch</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> <code>git checkout -b &lt;branch&gt;</code> is a shortcut that creates the branch and immediately checks it out. <code>git switch -c &lt;branch&gt;</code> also does this.</div>
@@ -266,8 +266,8 @@ git push origin v1.2.0               # tags are not pushed automatically</code><
           <div class="q-body" role="radiogroup" aria-labelledby="git-study-guide-iq5-t">
             <p class="q-text" id="git-study-guide-iq5-t">How do you discard all uncommitted changes in your working directory?</p>
             <label class="opt"><input type="radio" name="git-study-guide-q5"> git clean</label>
-            <label class="opt" data-correct><input type="radio" name="git-study-guide-q5"> git reset --hard</label>
             <label class="opt"><input type="radio" name="git-study-guide-q5"> git revert</label>
+            <label class="opt" data-correct><input type="radio" name="git-study-guide-q5"> git reset --hard</label>
             <label class="opt"><input type="radio" name="git-study-guide-q5"> git stash pop</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -278,8 +278,8 @@ git push origin v1.2.0               # tags are not pushed automatically</code><
           <div class="q-head"><span>Question 6 of 20</span><span>Basics</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="git-study-guide-iq6-t">
             <p class="q-text" id="git-study-guide-iq6-t">What command initializes a new Git repository?</p>
-            <label class="opt"><input type="radio" name="git-study-guide-q6"> &#96;git start&#96;</label>
             <label class="opt" data-correct><input type="radio" name="git-study-guide-q6"> &#96;git init&#96;</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q6"> &#96;git start&#96;</label>
             <label class="opt"><input type="radio" name="git-study-guide-q6"> &#96;git create&#96;</label>
             <label class="opt"><input type="radio" name="git-study-guide-q6"> &#96;git new&#96;</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
@@ -290,8 +290,8 @@ git push origin v1.2.0               # tags are not pushed automatically</code><
           <div class="q-head"><span>Question 7 of 20</span><span>Staging</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="git-study-guide-iq7-t">
             <p class="q-text" id="git-study-guide-iq7-t">What is the purpose of the staging area (index) in Git?</p>
-            <label class="opt"><input type="radio" name="git-study-guide-q7"> To backup files to the cloud</label>
             <label class="opt" data-correct><input type="radio" name="git-study-guide-q7"> To prepare and group specific changes before committing them</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q7"> To backup files to the cloud</label>
             <label class="opt"><input type="radio" name="git-study-guide-q7"> To compile code</label>
             <label class="opt"><input type="radio" name="git-study-guide-q7"> To resolve merge conflicts automatically</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
@@ -302,10 +302,10 @@ git push origin v1.2.0               # tags are not pushed automatically</code><
           <div class="q-head"><span>Question 8 of 20</span><span>Committing</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="git-study-guide-iq8-t">
             <p class="q-text" id="git-study-guide-iq8-t">Which command records staged changes to the repository history?</p>
-            <label class="opt"><input type="radio" name="git-study-guide-q8"> &#96;git save&#96;</label>
-            <label class="opt"><input type="radio" name="git-study-guide-q8"> &#96;git push&#96;</label>
             <label class="opt" data-correct><input type="radio" name="git-study-guide-q8"> &#96;git commit&#96;</label>
             <label class="opt"><input type="radio" name="git-study-guide-q8"> &#96;git add&#96;</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q8"> &#96;git save&#96;</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q8"> &#96;git push&#96;</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> &#96;git commit&#96; captures a snapshot of the staged changes.</div>
@@ -314,10 +314,10 @@ git push origin v1.2.0               # tags are not pushed automatically</code><
           <div class="q-head"><span>Question 9 of 20</span><span>Remote</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="git-study-guide-iq9-t">
             <p class="q-text" id="git-study-guide-iq9-t">What does &#96;git clone&#96; do?</p>
-            <label class="opt"><input type="radio" name="git-study-guide-q9"> Duplicates a file</label>
-            <label class="opt" data-correct><input type="radio" name="git-study-guide-q9"> Copies a remote repository to your local machine</label>
             <label class="opt"><input type="radio" name="git-study-guide-q9"> Creates a backup branch</label>
+            <label class="opt" data-correct><input type="radio" name="git-study-guide-q9"> Copies a remote repository to your local machine</label>
             <label class="opt"><input type="radio" name="git-study-guide-q9"> Uploads your code to GitHub</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q9"> Duplicates a file</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> &#96;git clone&#96; downloads the entire repository, including its history, to your local environment.</div>
@@ -326,10 +326,10 @@ git push origin v1.2.0               # tags are not pushed automatically</code><
           <div class="q-head"><span>Question 10 of 20</span><span>Branching</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="git-study-guide-iq10-t">
             <p class="q-text" id="git-study-guide-iq10-t">How do you create and switch to a new branch in one command?</p>
-            <label class="opt"><input type="radio" name="git-study-guide-q10"> &#96;git branch -c &lt;name&gt;&#96;</label>
-            <label class="opt" data-correct><input type="radio" name="git-study-guide-q10"> &#96;git switch -c &lt;name&gt;&#96; (or &#96;git checkout -b &lt;name&gt;&#96;)</label>
             <label class="opt"><input type="radio" name="git-study-guide-q10"> &#96;git new &lt;name&gt;&#96;</label>
+            <label class="opt" data-correct><input type="radio" name="git-study-guide-q10"> &#96;git switch -c &lt;name&gt;&#96; (or &#96;git checkout -b &lt;name&gt;&#96;)</label>
             <label class="opt"><input type="radio" name="git-study-guide-q10"> &#96;git branch --switch &lt;name&gt;&#96;</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q10"> &#96;git branch -c &lt;name&gt;&#96;</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> &#96;git switch -c&#96; (newer) or &#96;git checkout -b&#96; (older) perform both actions simultaneously.</div>
@@ -338,10 +338,10 @@ git push origin v1.2.0               # tags are not pushed automatically</code><
           <div class="q-head"><span>Question 11 of 20</span><span>History</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="git-study-guide-iq11-t">
             <p class="q-text" id="git-study-guide-iq11-t">Which command shows the status of files (modified, staged, untracked)?</p>
-            <label class="opt"><input type="radio" name="git-study-guide-q11"> &#96;git log&#96;</label>
-            <label class="opt"><input type="radio" name="git-study-guide-q11"> &#96;git diff&#96;</label>
-            <label class="opt" data-correct><input type="radio" name="git-study-guide-q11"> &#96;git status&#96;</label>
             <label class="opt"><input type="radio" name="git-study-guide-q11"> &#96;git show&#96;</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q11"> &#96;git log&#96;</label>
+            <label class="opt" data-correct><input type="radio" name="git-study-guide-q11"> &#96;git status&#96;</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q11"> &#96;git diff&#96;</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> &#96;git status&#96; provides an overview of the working tree and staging area.</div>
@@ -350,10 +350,10 @@ git push origin v1.2.0               # tags are not pushed automatically</code><
           <div class="q-head"><span>Question 12 of 20</span><span>Remote</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="git-study-guide-iq12-t">
             <p class="q-text" id="git-study-guide-iq12-t">What is the difference between &#96;git fetch&#96; and &#96;git pull&#96;?</p>
-            <label class="opt"><input type="radio" name="git-study-guide-q12"> Fetch uploads data, pull downloads data</label>
-            <label class="opt" data-correct><input type="radio" name="git-study-guide-q12"> Fetch downloads data without merging, pull downloads and automatically merges</label>
             <label class="opt"><input type="radio" name="git-study-guide-q12"> They are identical</label>
             <label class="opt"><input type="radio" name="git-study-guide-q12"> Fetch works on branches, pull works on files</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q12"> Fetch uploads data, pull downloads data</label>
+            <label class="opt" data-correct><input type="radio" name="git-study-guide-q12"> Fetch downloads data without merging, pull downloads and automatically merges</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> &#96;git pull&#96; is essentially &#96;git fetch&#96; followed immediately by &#96;git merge&#96;.</div>
@@ -362,10 +362,10 @@ git push origin v1.2.0               # tags are not pushed automatically</code><
           <div class="q-head"><span>Question 13 of 20</span><span>Undoing</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="git-study-guide-iq13-t">
             <p class="q-text" id="git-study-guide-iq13-t">You made a typo in your last commit message. How can you fix it without creating a new commit?</p>
-            <label class="opt" data-correct><input type="radio" name="git-study-guide-q13"> &#96;git commit --amend&#96;</label>
-            <label class="opt"><input type="radio" name="git-study-guide-q13"> &#96;git revert&#96;</label>
-            <label class="opt"><input type="radio" name="git-study-guide-q13"> &#96;git reset&#96;</label>
             <label class="opt"><input type="radio" name="git-study-guide-q13"> &#96;git change&#96;</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q13"> &#96;git reset&#96;</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q13"> &#96;git revert&#96;</label>
+            <label class="opt" data-correct><input type="radio" name="git-study-guide-q13"> &#96;git commit --amend&#96;</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> &#96;git commit --amend&#96; replaces the most recent commit with a new one containing updated changes/messages.</div>
@@ -374,10 +374,10 @@ git push origin v1.2.0               # tags are not pushed automatically</code><
           <div class="q-head"><span>Question 14 of 20</span><span>Merging</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="git-study-guide-iq14-t">
             <p class="q-text" id="git-study-guide-iq14-t">What happens during a merge conflict?</p>
+            <label class="opt"><input type="radio" name="git-study-guide-q14"> The repository is corrupted</label>
             <label class="opt"><input type="radio" name="git-study-guide-q14"> Git deletes the conflicting branch</label>
             <label class="opt"><input type="radio" name="git-study-guide-q14"> Git chooses the most recent change automatically</label>
             <label class="opt" data-correct><input type="radio" name="git-study-guide-q14"> Git pauses the merge and asks the user to manually resolve the conflicting lines</label>
-            <label class="opt"><input type="radio" name="git-study-guide-q14"> The repository is corrupted</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Conflicts occur when identical lines are changed differently. Git inserts markers for you to resolve manually.</div>
@@ -386,10 +386,10 @@ git push origin v1.2.0               # tags are not pushed automatically</code><
           <div class="q-head"><span>Question 15 of 20</span><span>Rebasing</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="git-study-guide-iq15-t">
             <p class="q-text" id="git-study-guide-iq15-t">How does &#96;git rebase&#96; differ from &#96;git merge&#96;?</p>
-            <label class="opt"><input type="radio" name="git-study-guide-q15"> Rebase deletes history, merge keeps it</label>
             <label class="opt" data-correct><input type="radio" name="git-study-guide-q15"> Rebase rewrites history to create a linear progression, merge creates a merge commit joining histories</label>
-            <label class="opt"><input type="radio" name="git-study-guide-q15"> Rebase is for local files, merge is for remotes</label>
             <label class="opt"><input type="radio" name="git-study-guide-q15"> There is no difference</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q15"> Rebase is for local files, merge is for remotes</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q15"> Rebase deletes history, merge keeps it</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Rebasing moves the base of a branch to a new commit, keeping history clean but rewriting commit IDs.</div>
@@ -398,10 +398,10 @@ git push origin v1.2.0               # tags are not pushed automatically</code><
           <div class="q-head"><span>Question 16 of 20</span><span>Stashing</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="git-study-guide-iq16-t">
             <p class="q-text" id="git-study-guide-iq16-t">You need to switch branches but have half-finished work you don't want to commit yet. What command should you use?</p>
-            <label class="opt"><input type="radio" name="git-study-guide-q16"> &#96;git save&#96;</label>
-            <label class="opt" data-correct><input type="radio" name="git-study-guide-q16"> &#96;git stash&#96;</label>
             <label class="opt"><input type="radio" name="git-study-guide-q16"> &#96;git pause&#96;</label>
             <label class="opt"><input type="radio" name="git-study-guide-q16"> &#96;git hide&#96;</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q16"> &#96;git save&#96;</label>
+            <label class="opt" data-correct><input type="radio" name="git-study-guide-q16"> &#96;git stash&#96;</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> &#96;git stash&#96; temporarily shelves changes so you can work on something else.</div>
@@ -410,10 +410,10 @@ git push origin v1.2.0               # tags are not pushed automatically</code><
           <div class="q-head"><span>Question 17 of 20</span><span>Configuration</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="git-study-guide-iq17-t">
             <p class="q-text" id="git-study-guide-iq17-t">How do you set your global Git username?</p>
-            <label class="opt" data-correct><input type="radio" name="git-study-guide-q17"> &#96;git config --global user.name "Name"&#96;</label>
-            <label class="opt"><input type="radio" name="git-study-guide-q17"> &#96;git set name "Name"&#96;</label>
-            <label class="opt"><input type="radio" name="git-study-guide-q17"> &#96;git name = "Name"&#96;</label>
             <label class="opt"><input type="radio" name="git-study-guide-q17"> &#96;git config user "Name"&#96;</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q17"> &#96;git name = "Name"&#96;</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q17"> &#96;git set name "Name"&#96;</label>
+            <label class="opt" data-correct><input type="radio" name="git-study-guide-q17"> &#96;git config --global user.name "Name"&#96;</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> The &#96;git config&#96; command manages settings. &#96;--global&#96; applies it to all repos for the user.</div>
@@ -422,10 +422,10 @@ git push origin v1.2.0               # tags are not pushed automatically</code><
           <div class="q-head"><span>Question 18 of 20</span><span>Files</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="git-study-guide-iq18-t">
             <p class="q-text" id="git-study-guide-iq18-t">What is the purpose of a &#96;.gitignore&#96; file?</p>
-            <label class="opt"><input type="radio" name="git-study-guide-q18"> To delete files permanently</label>
             <label class="opt" data-correct><input type="radio" name="git-study-guide-q18"> To specify intentionally untracked files that Git should ignore</label>
-            <label class="opt"><input type="radio" name="git-study-guide-q18"> To ignore merge conflicts</label>
             <label class="opt"><input type="radio" name="git-study-guide-q18"> To hide code from other collaborators</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q18"> To ignore merge conflicts</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q18"> To delete files permanently</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> It prevents temporary files, build artifacts, or uncommitted secrets from being accidentally committed. Note: adding an already-tracked file to <code>.gitignore</code> does not remove it from tracking or history. <a href="https://git-scm.com/docs/gitignore" target="_blank" rel="noopener">Official Reference</a></div>
@@ -435,8 +435,8 @@ git push origin v1.2.0               # tags are not pushed automatically</code><
           <div class="q-body" role="radiogroup" aria-labelledby="git-study-guide-iq19-t">
             <p class="q-text" id="git-study-guide-iq19-t">Which command shows the exact line-by-line differences of uncommitted changes?</p>
             <label class="opt"><input type="radio" name="git-study-guide-q19"> &#96;git status&#96;</label>
-            <label class="opt" data-correct><input type="radio" name="git-study-guide-q19"> &#96;git diff&#96;</label>
             <label class="opt"><input type="radio" name="git-study-guide-q19"> &#96;git log&#96;</label>
+            <label class="opt" data-correct><input type="radio" name="git-study-guide-q19"> &#96;git diff&#96;</label>
             <label class="opt"><input type="radio" name="git-study-guide-q19"> &#96;git changes&#96;</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -446,9 +446,9 @@ git push origin v1.2.0               # tags are not pushed automatically</code><
           <div class="q-head"><span>Question 20 of 20</span><span>Undoing</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="git-study-guide-iq20-t">
             <p class="q-text" id="git-study-guide-iq20-t">Which command safely undoes a published commit by creating a new commit with the opposite changes?</p>
-            <label class="opt"><input type="radio" name="git-study-guide-q20"> &#96;git reset --hard&#96;</label>
             <label class="opt"><input type="radio" name="git-study-guide-q20"> &#96;git clean&#96;</label>
             <label class="opt" data-correct><input type="radio" name="git-study-guide-q20"> &#96;git revert&#96;</label>
+            <label class="opt"><input type="radio" name="git-study-guide-q20"> &#96;git reset --hard&#96;</label>
             <label class="opt"><input type="radio" name="git-study-guide-q20"> &#96;git rm&#96;</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>

@@ -124,58 +124,58 @@
   
   <div class="mock-result" role="status" tabindex="-1" aria-live="polite"></div>
   <h3 class="mock-part">Prepare the data <span>10 questions</span></h3>
-  <div class="quiz" data-q data-qid="d7afc363" data-part="Prepare the data" data-answer="2" id="mocktest-powerbi-q1">
+  <div class="quiz" data-q data-qid="d7afc363" data-part="Prepare the data" data-answer="1" id="mocktest-powerbi-q1">
     <div class="q-head"><span>Question 1 of 40</span><span>Prepare the data</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q1-t">
       <p class="q-text" id="mocktest-powerbi-q1-t">A Customers table and an Orders table share CustomerID. You want each order row to also show the customer's Region. Which Power Query operation do you use?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q1" value="0"> Group by CustomerID</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q1" value="1"> Unpivot columns</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q1" value="2"> Merge queries on CustomerID</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q1" value="3"> Append queries</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q1" value="0"> Append queries</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q1" value="1"> Merge queries on CustomerID</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q1" value="2"> Group by CustomerID</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q1" value="3"> Unpivot columns</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Merge queries on CustomerID<br><span class="why">Merge joins tables side by side on key columns, like a SQL join. Append stacks rows, Group by summarises, and Unpivot turns columns into rows.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="4b322c82" data-part="Prepare the data" data-answer="0" id="mocktest-powerbi-q2">
+  <div class="quiz" data-q data-qid="4b322c82" data-part="Prepare the data" data-answer="2" id="mocktest-powerbi-q2">
     <div class="q-head"><span>Question 2 of 40</span><span>Prepare the data</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q2-t">
       <p class="q-text" id="mocktest-powerbi-q2-t">A numeric column contains the text &quot;N/A&quot; in some rows, and changing its type to Whole Number produces errors. What is the best fix?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q2" value="0"> Replace &quot;N/A&quot; with null (or remove those rows), then set the data type</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q2" value="0"> Delete the whole column</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q2" value="1"> Keep the column as text and sum it anyway</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q2" value="2"> Delete the whole column</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q2" value="2"> Replace &quot;N/A&quot; with null (or remove those rows), then set the data type</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q2" value="3"> Switch the table to DirectQuery</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Replace &quot;N/A&quot; with null (or remove those rows), then set the data type<br><span class="why">Placeholders that are not valid numbers cause conversion errors. Replace them with null or filter them out first, then change the type.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="0bb157a0" data-part="Prepare the data" data-answer="3" id="mocktest-powerbi-q3">
+  <div class="quiz" data-q data-qid="0bb157a0" data-part="Prepare the data" data-answer="1" id="mocktest-powerbi-q3">
     <div class="q-head"><span>Question 3 of 40</span><span>Prepare the data</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q3-t">
       <p class="q-text" id="mocktest-powerbi-q3-t">The source table has 50 columns, but your report uses 8. What is the best practice?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q3" value="0"> Load all 50 and hide the unused ones in the model</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q3" value="1"> Load all 50 as a calculated table</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q3" value="2"> Split the table into six tables</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q3" value="3"> Remove the unused columns in Power Query before loading</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q3" value="0"> Split the table into six tables</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q3" value="1"> Remove the unused columns in Power Query before loading</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q3" value="2"> Load all 50 and hide the unused ones in the model</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q3" value="3"> Load all 50 as a calculated table</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Remove the unused columns in Power Query before loading<br><span class="why">Unneeded columns still use memory and refresh time, and hiding them does not remove them. Removing them before the load keeps the model smaller and faster.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="86a2ffcb" data-part="Prepare the data" data-answer="1" id="mocktest-powerbi-q4">
+  <div class="quiz" data-q data-qid="86a2ffcb" data-part="Prepare the data" data-answer="3" id="mocktest-powerbi-q4">
     <div class="q-head"><span>Question 4 of 40</span><span>Prepare the data</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q4-t">
       <p class="q-text" id="mocktest-powerbi-q4-t">A table is too large to import, and users need current values every time they interact with the report. Which storage mode fits?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q4" value="0"> Copying the data into an Excel file</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q4" value="1"> DirectQuery</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q4" value="2"> Import</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q4" value="3"> Import with scheduled refresh</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q4" value="0"> Import</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q4" value="1"> Copying the data into an Excel file</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q4" value="2"> Import with scheduled refresh</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q4" value="3"> DirectQuery</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> DirectQuery<br><span class="why">DirectQuery leaves the data at the source and queries it as users interact, so it depends on the source's speed. Import must fit in memory and is only as fresh as the last refresh.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="bb77c44e" data-part="Prepare the data" data-answer="1" id="mocktest-powerbi-q5">
+  <div class="quiz" data-q data-qid="bb77c44e" data-part="Prepare the data" data-answer="0" id="mocktest-powerbi-q5">
     <div class="q-head"><span>Question 5 of 40</span><span>Prepare the data</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q5-t">
       <p class="q-text" id="mocktest-powerbi-q5-t">You use DirectQuery and add a Power Query step that cannot be translated into a single native query. What is the likely outcome?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q5" value="0"> The relationship becomes inactive</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q5" value="1"> An error, or you have to simplify the step so it folds</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q5" value="2"> Power BI quietly imports the table instead</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q5" value="3"> The step runs faster in the Power BI service</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q5" value="0"> An error, or you have to simplify the step so it folds</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q5" value="1"> Power BI quietly imports the table instead</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q5" value="2"> The step runs faster in the Power BI service</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q5" value="3"> The relationship becomes inactive</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> An error, or you have to simplify the step so it folds<br><span class="why">In DirectQuery, Power Query steps must fold into a single native query. Steps that cannot fold cause errors or have to be simplified.</span></div>
   </div>
@@ -183,9 +183,9 @@
     <div class="q-head"><span>Question 6 of 40</span><span>Prepare the data</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q6-t">
       <p class="q-text" id="mocktest-powerbi-q6-t">Query Raw Sales feeds two other queries that shape it differently. You do not want Raw Sales itself in the report model. What do you do?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q6" value="0"> Duplicate Raw Sales twice and delete the original</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q6" value="1"> Merge all three queries into one</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q6" value="2"> Append Raw Sales to itself</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q6" value="0"> Append Raw Sales to itself</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q6" value="1"> Duplicate Raw Sales twice and delete the original</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q6" value="2"> Merge all three queries into one</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q6" value="3"> Build the other two with Reference and turn off Enable load for Raw Sales</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Build the other two with Reference and turn off Enable load for Raw Sales<br><span class="why">A referenced query starts from the original's output, so there is one source of truth. Turning off Enable load stops the staging query from becoming a model table.</span></div>
@@ -201,36 +201,36 @@
     </div>
     <div class="q-explain"><b>Correct answer:</b> Pivot column<br><span class="why">Pivot turns the values of one column into new column headers. Unpivot does the opposite.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="f94e7ab3" data-part="Prepare the data" data-answer="2" id="mocktest-powerbi-q8">
+  <div class="quiz" data-q data-qid="f94e7ab3" data-part="Prepare the data" data-answer="1" id="mocktest-powerbi-q8">
     <div class="q-head"><span>Question 8 of 40</span><span>Prepare the data</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q8-t">
       <p class="q-text" id="mocktest-powerbi-q8-t">You want to change a file path or server name for every query without editing each one. What should you create?</p>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q8" value="0"> A bookmark</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q8" value="1"> A measure</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q8" value="2"> A Power Query parameter</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q8" value="1"> A Power Query parameter</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q8" value="2"> A measure</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q8" value="3"> A calculated column</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> A Power Query parameter<br><span class="why">Parameters hold values such as paths and server names that queries refer to, so you change them in one place.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="fb48ceb1" data-part="Prepare the data" data-answer="3" id="mocktest-powerbi-q9">
+  <div class="quiz" data-q data-qid="fb48ceb1" data-part="Prepare the data" data-answer="0" id="mocktest-powerbi-q9">
     <div class="q-head"><span>Question 9 of 40</span><span>Prepare the data</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q9-t">
       <p class="q-text" id="mocktest-powerbi-q9-t">Which Power Query view shows the percentage of valid, error and empty values in each column?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q9" value="0"> Column distribution</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q9" value="0"> Column quality</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q9" value="1"> Query dependencies</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q9" value="2"> Advanced Editor</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q9" value="3"> Column quality</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q9" value="3"> Column distribution</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Column quality<br><span class="why">Column quality shows valid, error and empty values as percentages. Column distribution shows how often values occur, with distinct and unique counts. By default, profiling uses only the first 1,000 rows.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="027aeff5" data-part="Prepare the data" data-answer="1" id="mocktest-powerbi-q10">
+  <div class="quiz" data-q data-qid="027aeff5" data-part="Prepare the data" data-answer="3" id="mocktest-powerbi-q10">
     <div class="q-head"><span>Question 10 of 40</span><span>Prepare the data</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q10-t">
       <p class="q-text" id="mocktest-powerbi-q10-t">Power Query blocks a merge of a workbook marked Private with an SQL Server source marked Organizational. Which setting is responsible?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q10" value="0"> Data type detection</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q10" value="1"> Data source privacy levels</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q10" value="2"> Cross-filter direction</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q10" value="3"> Row-level security</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q10" value="0"> Row-level security</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q10" value="1"> Cross-filter direction</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q10" value="2"> Data type detection</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q10" value="3"> Data source privacy levels</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Data source privacy levels<br><span class="why">Privacy levels (Private, Organizational, Public) control whether data can flow between sources when queries are combined, to stop sensitive data leaking.</span></div>
   </div>
@@ -239,109 +239,109 @@
     <div class="q-head"><span>Question 11 of 40</span><span>Model and DAX</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q11-t">
       <p class="q-text" id="mocktest-powerbi-q11-t">Which relationship is the usual choice between a dimension table and a fact table?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q11" value="0"> One-to-one</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q11" value="1"> An inactive relationship</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q11" value="0"> Many-to-many</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q11" value="1"> One-to-one</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q11" value="2"> One-to-many, with the dimension on the 'one' side</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q11" value="3"> Many-to-many</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q11" value="3"> An inactive relationship</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> One-to-many, with the dimension on the 'one' side<br><span class="why">Dimension tables hold unique keys (the 'one' side) and fact tables hold many matching rows (the 'many' side).</span></div>
   </div>
-  <div class="quiz" data-q data-qid="0a4fe984" data-part="Model and DAX" data-answer="0" id="mocktest-powerbi-q12">
+  <div class="quiz" data-q data-qid="0a4fe984" data-part="Model and DAX" data-answer="2" id="mocktest-powerbi-q12">
     <div class="q-head"><span>Question 12 of 40</span><span>Model and DAX</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q12-t">
       <p class="q-text" id="mocktest-powerbi-q12-t">Which DAX function returns a value from the 'one' side table into a calculated column on the 'many' side?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q12" value="0"> RELATED</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q12" value="0"> USERELATIONSHIP</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q12" value="1"> VALUES</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q12" value="2"> FILTER</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q12" value="3"> USERELATIONSHIP</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q12" value="2"> RELATED</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q12" value="3"> FILTER</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> RELATED<br><span class="why">RELATED follows an existing relationship to fetch a column value from the related table.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="3c7828c3" data-part="Model and DAX" data-answer="0" id="mocktest-powerbi-q13">
+  <div class="quiz" data-q data-qid="3c7828c3" data-part="Model and DAX" data-answer="3" id="mocktest-powerbi-q13">
     <div class="q-head"><span>Question 13 of 40</span><span>Model and DAX</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q13-t">
       <p class="q-text" id="mocktest-powerbi-q13-t">In a star schema, where should a customer's Region column live?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q13" value="0"> In the Customer dimension table</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q13" value="0"> In its own measure</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q13" value="1"> Repeated on every row of the fact table</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q13" value="2"> In its own measure</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q13" value="3"> In the Date table</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q13" value="2"> In the Date table</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q13" value="3"> In the Customer dimension table</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> In the Customer dimension table<br><span class="why">Descriptive attributes belong in dimension tables, which filter and group the facts. Repeating them on every fact row only bloats the model.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="d66fb9bd" data-part="Model and DAX" data-answer="2" id="mocktest-powerbi-q14">
+  <div class="quiz" data-q data-qid="d66fb9bd" data-part="Model and DAX" data-answer="0" id="mocktest-powerbi-q14">
     <div class="q-head"><span>Question 14 of 40</span><span>Model and DAX</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q14-t">
       <p class="q-text" id="mocktest-powerbi-q14-t">You must analyse sales by order date and by ship date in the same visual at the same time. What does Microsoft recommend?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q14" value="0"> A bi-directional relationship</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q14" value="1"> A calculated column on the fact table</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q14" value="2"> A separate date table for each role, each with its own active relationship</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q14" value="3"> One date table with two active relationships</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q14" value="0"> A separate date table for each role, each with its own active relationship</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q14" value="1"> One date table with two active relationships</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q14" value="2"> A calculated column on the fact table</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q14" value="3"> A bi-directional relationship</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> A separate date table for each role, each with its own active relationship<br><span class="why">Only one relationship between two tables can be active. A separate table per role allows simultaneous filtering; the cost is a little duplicated storage.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="b39111f7" data-part="Model and DAX" data-answer="1" id="mocktest-powerbi-q15">
+  <div class="quiz" data-q data-qid="b39111f7" data-part="Model and DAX" data-answer="3" id="mocktest-powerbi-q15">
     <div class="q-head"><span>Question 15 of 40</span><span>Model and DAX</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q15-t">
       <p class="q-text" id="mocktest-powerbi-q15-t">What does the calculated table Date = CALENDARAUTO() create?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q15" value="0"> A year-to-date measure</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q15" value="1"> A date table covering the dates found in the model</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q15" value="2"> A table containing only today's date</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q15" value="3"> A relationship between all date columns</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q15" value="0"> A table containing only today's date</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q15" value="1"> A relationship between all date columns</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q15" value="2"> A year-to-date measure</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q15" value="3"> A date table covering the dates found in the model</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> A date table covering the dates found in the model<br><span class="why">CALENDARAUTO generates a table of dates that covers the dates in the model and extends as new data loads. Relate it to your facts and mark it as a date table.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="773a0d5a" data-part="Model and DAX" data-answer="3" id="mocktest-powerbi-q16">
+  <div class="quiz" data-q data-qid="773a0d5a" data-part="Model and DAX" data-answer="1" id="mocktest-powerbi-q16">
     <div class="q-head"><span>Question 16 of 40</span><span>Model and DAX</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q16-t">
       <p class="q-text" id="mocktest-powerbi-q16-t">You need a Total Amount that responds to slicers and is not stored row by row. What do you create?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q16" value="0"> A calculated column</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q16" value="1"> A calculated table</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q16" value="0"> A calculated table</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q16" value="1"> A measure</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q16" value="2"> A Power Query parameter</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q16" value="3"> A measure</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q16" value="3"> A calculated column</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> A measure<br><span class="why">A measure is evaluated at query time in the current filter context and stores only its formula.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="24f67323" data-part="Model and DAX" data-answer="2" id="mocktest-powerbi-q17">
+  <div class="quiz" data-q data-qid="24f67323" data-part="Model and DAX" data-answer="0" id="mocktest-powerbi-q17">
     <div class="q-head"><span>Question 17 of 40</span><span>Model and DAX</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q17-t">
       <p class="q-text" id="mocktest-powerbi-q17-t">Inside a calculated column, CALCULATE([Total Sales]) is used with no filter arguments. What does it do?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q17" value="0"> Returns BLANK</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q17" value="1"> Creates a relationship</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q17" value="2"> Converts the current row context into a filter context</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q17" value="3"> Removes all filters</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q17" value="0"> Converts the current row context into a filter context</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q17" value="1"> Removes all filters</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q17" value="2"> Creates a relationship</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q17" value="3"> Returns BLANK</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Converts the current row context into a filter context<br><span class="why">With no filter arguments, CALCULATE performs context transition: the current row becomes filters on the model.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="ab094d88" data-part="Model and DAX" data-answer="3" id="mocktest-powerbi-q18">
+  <div class="quiz" data-q data-qid="ab094d88" data-part="Model and DAX" data-answer="2" id="mocktest-powerbi-q18">
     <div class="q-head"><span>Question 18 of 40</span><span>Model and DAX</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q18-t">
       <p class="q-text" id="mocktest-powerbi-q18-t">Which measure gives each product's share of total sales?</p>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q18" value="0"> DIVIDE ( [Total Sales], [Total Sales] )</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q18" value="1"> CALCULATE ( [Total Sales], 'Product'[Category] = &quot;Bikes&quot; )</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q18" value="2"> SUM ( Sales[Amount] ) / COUNTROWS ( Product )</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q18" value="3"> DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALL ( 'Product' ) ) )</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q18" value="2"> DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALL ( 'Product' ) ) )</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q18" value="3"> SUM ( Sales[Amount] ) / COUNTROWS ( Product )</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALL ( 'Product' ) ) )<br><span class="why">ALL removes the product filters inside CALCULATE, so the denominator is the grand total while the numerator keeps the row's context. The second option always returns 1, the third hard-codes one category, and the fourth divides by a row count.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="c8ded6aa" data-part="Model and DAX" data-answer="0" id="mocktest-powerbi-q19">
+  <div class="quiz" data-q data-qid="c8ded6aa" data-part="Model and DAX" data-answer="2" id="mocktest-powerbi-q19">
     <div class="q-head"><span>Question 19 of 40</span><span>Model and DAX</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q19-t">
       <p class="q-text" id="mocktest-powerbi-q19-t">Which expression returns the previous month's sales?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q19" value="0"> CALCULATE ( [Total Sales], DATEADD ( 'Date'[Date], -1, MONTH ) )</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q19" value="1"> CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q19" value="2"> TOTALMTD ( [Total Sales], 'Date'[Date] )</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q19" value="3"> DATESYTD ( 'Date'[Date] )</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q19" value="0"> CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q19" value="1"> DATESYTD ( 'Date'[Date] )</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q19" value="2"> CALCULATE ( [Total Sales], DATEADD ( 'Date'[Date], -1, MONTH ) )</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q19" value="3"> TOTALMTD ( [Total Sales], 'Date'[Date] )</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> CALCULATE ( [Total Sales], DATEADD ( 'Date'[Date], -1, MONTH ) )<br><span class="why">DATEADD with a negative number shifts dates back by that many intervals. SAMEPERIODLASTYEAR moves back a year, TOTALMTD is month-to-date, and DATESYTD returns dates rather than a value.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="29de06a8" data-part="Model and DAX" data-answer="1" id="mocktest-powerbi-q20">
+  <div class="quiz" data-q data-qid="29de06a8" data-part="Model and DAX" data-answer="2" id="mocktest-powerbi-q20">
     <div class="q-head"><span>Question 20 of 40</span><span>Model and DAX</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q20-t">
       <p class="q-text" id="mocktest-powerbi-q20-t">Inventory on hand can be added across warehouses but should not be added across days. What kind of measure is this?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q20" value="0"> Implicit</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q20" value="1"> Semi-additive</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q20" value="2"> Fully additive</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q20" value="3"> Non-additive</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q20" value="0"> Non-additive</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q20" value="1"> Fully additive</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q20" value="2"> Semi-additive</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q20" value="3"> Implicit</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Semi-additive<br><span class="why">A semi-additive measure can be summed across some dimensions but not across time, for example by showing the closing balance of a period.</span></div>
   </div>
@@ -349,66 +349,66 @@
     <div class="q-head"><span>Question 21 of 40</span><span>Model and DAX</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q21-t">
       <p class="q-text" id="mocktest-powerbi-q21-t">You need YTD, prior-year and YOY% variations for many measures without writing a separate measure for every combination. Which feature helps?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q21" value="0"> Bookmarks</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q21" value="0"> Calculated tables</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q21" value="1"> Calculation groups</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q21" value="2"> Calculated tables</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q21" value="2"> Bookmarks</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q21" value="3"> Row-level security</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Calculation groups<br><span class="why">A calculation group defines each variation once as a calculation item that uses SELECTEDMEASURE() as a placeholder. You create them in Model view, and they apply to explicit measures only.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="d92ba4f1" data-part="Model and DAX" data-answer="0" id="mocktest-powerbi-q22">
+  <div class="quiz" data-q data-qid="d92ba4f1" data-part="Model and DAX" data-answer="3" id="mocktest-powerbi-q22">
     <div class="q-head"><span>Question 22 of 40</span><span>Model and DAX</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q22-t">
       <p class="q-text" id="mocktest-powerbi-q22-t">Which Power BI Desktop tool records how long each visual takes and lets you copy its DAX query?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q22" value="0"> Performance Analyzer</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q22" value="1"> Column profile</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q22" value="2"> Manage roles</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q22" value="3"> The Selection pane</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q22" value="0"> Column profile</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q22" value="1"> Manage roles</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q22" value="2"> The Selection pane</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q22" value="3"> Performance Analyzer</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Performance Analyzer<br><span class="why">Performance Analyzer logs a duration for each visual, split into DAX query, visual display and other (plus DirectQuery time), and can copy the query so you can run it in DAX query view.</span></div>
   </div>
   <h3 class="mock-part">Visualize and analyze <span>10 questions</span></h3>
-  <div class="quiz" data-q data-qid="866aa173" data-part="Visualize and analyze" data-answer="3" id="mocktest-powerbi-q23">
+  <div class="quiz" data-q data-qid="866aa173" data-part="Visualize and analyze" data-answer="1" id="mocktest-powerbi-q23">
     <div class="q-head"><span>Question 23 of 40</span><span>Visualize and analyze</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q23-t">
       <p class="q-text" id="mocktest-powerbi-q23-t">Which visual best shows the relationship between two numeric measures across many items?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q23" value="0"> Card</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q23" value="1"> Donut chart</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q23" value="2"> Slicer</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q23" value="3"> Scatter chart</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q23" value="0"> Donut chart</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q23" value="1"> Scatter chart</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q23" value="2"> Card</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q23" value="3"> Slicer</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Scatter chart<br><span class="why">A scatter chart plots one measure against another for each item, which makes correlations and outliers easy to see.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="0fb5fbfd" data-part="Visualize and analyze" data-answer="2" id="mocktest-powerbi-q24">
+  <div class="quiz" data-q data-qid="0fb5fbfd" data-part="Visualize and analyze" data-answer="3" id="mocktest-powerbi-q24">
     <div class="q-head"><span>Question 24 of 40</span><span>Visualize and analyze</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q24-t">
       <p class="q-text" id="mocktest-powerbi-q24-t">Which feature saves a report's current view, such as filters and which visuals are visible, so a button can return to it?</p>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q24" value="0"> Themes</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q24" value="1"> Quick measures</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q24" value="2"> Bookmarks</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q24" value="3"> Sync slicers</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q24" value="1"> Sync slicers</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q24" value="2"> Quick measures</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q24" value="3"> Bookmarks</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Bookmarks<br><span class="why">A bookmark captures a report state that users can return to, often through buttons, which is the basis of simple report navigation.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="dbef5065" data-part="Visualize and analyze" data-answer="3" id="mocktest-powerbi-q25">
+  <div class="quiz" data-q data-qid="dbef5065" data-part="Visualize and analyze" data-answer="0" id="mocktest-powerbi-q25">
     <div class="q-head"><span>Question 25 of 40</span><span>Visualize and analyze</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q25-t">
       <p class="q-text" id="mocktest-powerbi-q25-t">A Year slicer on page 1 should keep the same selection on pages 2 and 3. What do you configure?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q25" value="0"> Drillthrough</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q25" value="1"> Row-level security</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q25" value="2"> A calculated table</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q25" value="3"> Sync slicers</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q25" value="0"> Sync slicers</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q25" value="1"> A calculated table</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q25" value="2"> Row-level security</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q25" value="3"> Drillthrough</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Sync slicers<br><span class="why">Sync slicers keep a slicer's selection consistent across the pages you choose.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="527ef4ca" data-part="Visualize and analyze" data-answer="0" id="mocktest-powerbi-q26">
+  <div class="quiz" data-q data-qid="527ef4ca" data-part="Visualize and analyze" data-answer="3" id="mocktest-powerbi-q26">
     <div class="q-head"><span>Question 26 of 40</span><span>Visualize and analyze</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q26-t">
       <p class="q-text" id="mocktest-powerbi-q26-t">Clicking a bar chart should not filter one particular table on the same page. Which feature do you use?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q26" value="0"> Edit interactions</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q26" value="1"> Bookmarks</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q26" value="2"> Conditional formatting</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q26" value="3"> Query folding</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q26" value="0"> Conditional formatting</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q26" value="1"> Query folding</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q26" value="2"> Bookmarks</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q26" value="3"> Edit interactions</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Edit interactions<br><span class="why">Edit interactions lets you choose, for each visual, whether selecting another visual filters it, highlights it or does nothing.</span></div>
   </div>
@@ -418,73 +418,73 @@
       <p class="q-text" id="mocktest-powerbi-q27-t">You want margin cells to turn red automatically when they fall below a target. Which formatting feature do you use?</p>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q27" value="0"> Report page size</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q27" value="1"> Conditional formatting</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q27" value="2"> A theme</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q27" value="3"> A custom tooltip</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q27" value="2"> A custom tooltip</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q27" value="3"> A theme</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Conditional formatting<br><span class="why">Conditional formatting applies colours or icons based on rules or values, so the formatting updates as the data changes.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="d74c9c45" data-part="Visualize and analyze" data-answer="2" id="mocktest-powerbi-q28">
+  <div class="quiz" data-q data-qid="d74c9c45" data-part="Visualize and analyze" data-answer="0" id="mocktest-powerbi-q28">
     <div class="q-head"><span>Question 28 of 40</span><span>Visualize and analyze</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q28-t">
       <p class="q-text" id="mocktest-powerbi-q28-t">Hovering over a bar should show a small chart for that item. What do you create?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q28" value="0"> A calculated table</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q28" value="0"> A report page used as a custom tooltip</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q28" value="1"> A paginated report</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q28" value="2"> A report page used as a custom tooltip</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q28" value="3"> A new semantic model</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q28" value="2"> A new semantic model</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q28" value="3"> A calculated table</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> A report page used as a custom tooltip<br><span class="why">A custom tooltip is a report page configured as a tooltip, which appears when users hover over a visual.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="82061b5d" data-part="Visualize and analyze" data-answer="0" id="mocktest-powerbi-q29">
+  <div class="quiz" data-q data-qid="82061b5d" data-part="Visualize and analyze" data-answer="2" id="mocktest-powerbi-q29">
     <div class="q-head"><span>Question 29 of 40</span><span>Visualize and analyze</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q29-t">
       <p class="q-text" id="mocktest-powerbi-q29-t">Which practice improves the accessibility of a report?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q29" value="0"> Add alt text to visuals and set a logical tab order</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q29" value="1"> Use red and green alone to show good and bad</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q29" value="2"> Hide all titles to reduce clutter</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q29" value="3"> Turn off keyboard navigation</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q29" value="0"> Use red and green alone to show good and bad</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q29" value="1"> Turn off keyboard navigation</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q29" value="2"> Add alt text to visuals and set a logical tab order</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q29" value="3"> Hide all titles to reduce clutter</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Add alt text to visuals and set a logical tab order<br><span class="why">Screen-reader users rely on alt text and a sensible tab order. Never use colour alone to carry meaning, and keep contrast high.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="1418fa61" data-part="Visualize and analyze" data-answer="3" id="mocktest-powerbi-q30">
+  <div class="quiz" data-q data-qid="1418fa61" data-part="Visualize and analyze" data-answer="0" id="mocktest-powerbi-q30">
     <div class="q-head"><span>Question 30 of 40</span><span>Visualize and analyze</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q30-t">
       <p class="q-text" id="mocktest-powerbi-q30-t">A matrix has a Year &gt; Quarter &gt; Month hierarchy. A user turns on drill down and clicks the 2026 column. What happens?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q30" value="0"> A different page opens, filtered to 2026</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q30" value="0"> The visual moves to the quarters of 2026 and stays on the same page</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q30" value="1"> The model switches to DirectQuery</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q30" value="2"> The data is exported to Excel</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q30" value="3"> The visual moves to the quarters of 2026 and stays on the same page</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q30" value="3"> A different page opens, filtered to 2026</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> The visual moves to the quarters of 2026 and stays on the same page<br><span class="why">Drill down moves down a hierarchy within the same visual. Drillthrough is the feature that opens another page with filters applied.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="27e09c8c" data-part="Visualize and analyze" data-answer="2" id="mocktest-powerbi-q31">
+  <div class="quiz" data-q data-qid="27e09c8c" data-part="Visualize and analyze" data-answer="1" id="mocktest-powerbi-q31">
     <div class="q-head"><span>Question 31 of 40</span><span>Visualize and analyze</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q31-t">
       <p class="q-text" id="mocktest-powerbi-q31-t">You want to draw an average or target line on a chart. Where do you add it?</p>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q31" value="0"> A Power Query parameter</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q31" value="1"> The Selection pane</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q31" value="2"> The Analytics pane, as a reference line</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q31" value="3"> Manage roles</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q31" value="1"> The Analytics pane, as a reference line</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q31" value="2"> Manage roles</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q31" value="3"> The Selection pane</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> The Analytics pane, as a reference line<br><span class="why">The Analytics pane adds elements such as constant and average lines, forecasts and error bars to supported visuals.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="9ccc61e0" data-part="Visualize and analyze" data-answer="1" id="mocktest-powerbi-q32">
+  <div class="quiz" data-q data-qid="9ccc61e0" data-part="Visualize and analyze" data-answer="3" id="mocktest-powerbi-q32">
     <div class="q-head"><span>Question 32 of 40</span><span>Visualize and analyze</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q32-t">
       <p class="q-text" id="mocktest-powerbi-q32-t">Which task is best suited to a paginated report?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q32" value="0"> Highlighting outliers visually</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q32" value="1"> Printing one invoice per page with repeating headers and footers</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q32" value="2"> Exploring data with slicers</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q32" value="3"> Showing a KPI on a card</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q32" value="0"> Showing a KPI on a card</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q32" value="1"> Exploring data with slicers</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q32" value="2"> Highlighting outliers visually</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q32" value="3"> Printing one invoice per page with repeating headers and footers</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Printing one invoice per page with repeating headers and footers<br><span class="why">Paginated reports are designed for printing and sharing, give exact control of the layout, and print every row of a table across as many pages as needed.</span></div>
   </div>
   <h3 class="mock-part">Manage and secure Power BI <span>8 questions</span></h3>
-  <div class="quiz" data-q data-qid="a794b393" data-part="Manage and secure Power BI" data-answer="1" id="mocktest-powerbi-q33">
+  <div class="quiz" data-q data-qid="a794b393" data-part="Manage and secure Power BI" data-answer="0" id="mocktest-powerbi-q33">
     <div class="q-head"><span>Question 33 of 40</span><span>Manage and secure Power BI</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q33-t">
       <p class="q-text" id="mocktest-powerbi-q33-t">Which workspace role can only view and interact with items, and is useful for enforcing row-level security?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q33" value="0"> Admin</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q33" value="1"> Viewer</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q33" value="0"> Viewer</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q33" value="1"> Admin</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q33" value="2"> Contributor</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q33" value="3"> Member</label>
     </div>
@@ -494,32 +494,32 @@
     <div class="q-head"><span>Question 34 of 40</span><span>Manage and secure Power BI</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q34-t">
       <p class="q-text" id="mocktest-powerbi-q34-t">Where are row-level security roles defined, and where are users added to them?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q34" value="0"> Both in Power Query</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q34" value="1"> Both in Power BI Desktop</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q34" value="0"> Both in Power BI Desktop</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q34" value="1"> Roles in the service; members in Desktop</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q34" value="2"> Roles in Power BI Desktop; members in the Power BI service</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q34" value="3"> Roles in the service; members in Desktop</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q34" value="3"> Both in Power Query</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Roles in Power BI Desktop; members in the Power BI service<br><span class="why">You define roles and DAX filters in Desktop (Modeling, Manage roles) and publish. You cannot assign users in Desktop; you add them to the roles in the service.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="e7ca4ac1" data-part="Manage and secure Power BI" data-answer="3" id="mocktest-powerbi-q35">
+  <div class="quiz" data-q data-qid="e7ca4ac1" data-part="Manage and secure Power BI" data-answer="1" id="mocktest-powerbi-q35">
     <div class="q-head"><span>Question 35 of 40</span><span>Manage and secure Power BI</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q35-t">
       <p class="q-text" id="mocktest-powerbi-q35-t">Which function is commonly used in a dynamic row-level security filter to return the signed-in user's sign-in name in the service?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q35" value="0"> RELATED()</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q35" value="1"> LOOKUPVALUE()</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q35" value="2"> SELECTEDVALUE()</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q35" value="3"> USERPRINCIPALNAME()</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q35" value="0"> LOOKUPVALUE()</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q35" value="1"> USERPRINCIPALNAME()</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q35" value="2"> RELATED()</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q35" value="3"> SELECTEDVALUE()</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> USERPRINCIPALNAME()<br><span class="why">In the service, USERPRINCIPALNAME() returns the user's UPN, which you compare with a column such as ManagerEmail in a mapping table.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="63e4281b" data-part="Manage and secure Power BI" data-answer="0" id="mocktest-powerbi-q36">
+  <div class="quiz" data-q data-qid="63e4281b" data-part="Manage and secure Power BI" data-answer="3" id="mocktest-powerbi-q36">
     <div class="q-head"><span>Question 36 of 40</span><span>Manage and secure Power BI</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q36-t">
       <p class="q-text" id="mocktest-powerbi-q36-t">A user belongs to two RLS roles: one allows the West region and the other the East region. Which rows do they see?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q36" value="0"> Both West and East</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q36" value="0"> Only rows allowed by both roles</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q36" value="1"> Only West</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q36" value="2"> No rows</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q36" value="3"> Only rows allowed by both roles</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q36" value="3"> Both West and East</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Both West and East<br><span class="why">Roles are additive, so a user in several roles sees the union of the rows each role allows.</span></div>
   </div>
@@ -527,8 +527,8 @@
     <div class="q-head"><span>Question 37 of 40</span><span>Manage and secure Power BI</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q37-t">
       <p class="q-text" id="mocktest-powerbi-q37-t">Which data source needs an on-premises data gateway for scheduled refresh in the Power BI service?</p>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q37" value="0"> A public web page the service can reach directly</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q37" value="1"> A report already published in the service</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q37" value="0"> A report already published in the service</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q37" value="1"> A public web page the service can reach directly</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q37" value="2"> A SQL Server database on the company's private network</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q37" value="3"> An Excel workbook in SharePoint Online</label>
     </div>
@@ -540,8 +540,8 @@
       <p class="q-text" id="mocktest-powerbi-q38-t">On shared capacity with Power BI Pro, what is the maximum number of scheduled refreshes per day for a semantic model?</p>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q38" value="0"> 48</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q38" value="1"> 8</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q38" value="2"> 4</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q38" value="3"> 24</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q38" value="2"> 24</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q38" value="3"> 4</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> 8<br><span class="why">Pro on shared capacity allows 8 scheduled refreshes a day. Premium per user and Premium or Fabric capacity allow 48.</span></div>
   </div>
@@ -550,20 +550,20 @@
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q39-t">
       <p class="q-text" id="mocktest-powerbi-q39-t">You edited a report in the workspace after publishing an app. When do the app's users see the change?</p>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q39" value="0"> After you select Update app</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q39" value="1"> Immediately</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q39" value="1"> Never; apps cannot be changed</label>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q39" value="2"> At midnight</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q39" value="3"> Never; apps cannot be changed</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q39" value="3"> Immediately</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> After you select Update app<br><span class="why">The workspace is the staging area. Changes are not live in the app until you update it.</span></div>
   </div>
-  <div class="quiz" data-q data-qid="4b844cd0" data-part="Manage and secure Power BI" data-answer="3" id="mocktest-powerbi-q40">
+  <div class="quiz" data-q data-qid="4b844cd0" data-part="Manage and secure Power BI" data-answer="2" id="mocktest-powerbi-q40">
     <div class="q-head"><span>Question 40 of 40</span><span>Manage and secure Power BI</span><button type="button" class="bm-btn" aria-pressed="false" hidden>☆ Bookmark</button></div>
     <div class="q-body" role="radiogroup" aria-labelledby="mocktest-powerbi-q40-t">
       <p class="q-text" id="mocktest-powerbi-q40-t">Which endorsement can be applied only by reviewers that the Power BI administrator has authorised?</p>
       <label class="opt"><input type="radio" name="mocktest-powerbi-q40" value="0"> Promoted</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q40" value="1"> Featured</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q40" value="2"> Pinned</label>
-      <label class="opt"><input type="radio" name="mocktest-powerbi-q40" value="3"> Certified</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q40" value="1"> Pinned</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q40" value="2"> Certified</label>
+      <label class="opt"><input type="radio" name="mocktest-powerbi-q40" value="3"> Featured</label>
     </div>
     <div class="q-explain"><b>Correct answer:</b> Certified<br><span class="why">Anyone with write permission on the workspace can promote content. Certification needs the admin to enable it and to designate reviewers.</span></div>
   </div>

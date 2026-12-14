@@ -408,10 +408,10 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
           <div class="q-head"><span>Question 1 of 20</span><span>Generators</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="advanced-python-study-guide-iq1-t">
             <p class="q-text" id="advanced-python-study-guide-iq1-t">You call a generator function. When does its body start running?</p>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q1"> Only when close() is called</label>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q1"> Immediately, up to the first yield</label>
             <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q1"> When the first value is requested, for example with next()</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q1"> When the function is defined</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q1"> Immediately, up to the first yield</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q1"> Only when close() is called</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Calling a generator function only creates a generator object. Execution starts when one of its methods, such as next(), is called, and it runs to the first yield.</div>
@@ -420,10 +420,10 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
           <div class="q-head"><span>Question 2 of 20</span><span>Generators</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="advanced-python-study-guide-iq2-t">
             <p class="q-text" id="advanced-python-study-guide-iq2-t">After a generator has been fully consumed with list(g), what does a second list(g) return?</p>
-            <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q2"> An empty list</label>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q2"> An error</label>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q2"> The last value only</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q2"> The same values again</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q2"> The last value only</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q2"> An error</label>
+            <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q2"> An empty list</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> A generator is its own iterator and can only be consumed once. After it is exhausted, further iteration yields nothing.</div>
@@ -434,8 +434,8 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
             <p class="q-text" id="advanced-python-study-guide-iq3-t">Why use a generator expression instead of a list comprehension when summing a very large range?</p>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q3"> It sorts the values</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q3"> It avoids the need for a loop variable</label>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q3"> It is always faster</label>
             <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q3"> It produces values lazily, so the whole list is never held in memory</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q3"> It is always faster</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> A list comprehension builds the whole list first. A generator expression yields one value at a time, which keeps memory use small.</div>
@@ -444,9 +444,9 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
           <div class="q-head"><span>Question 4 of 20</span><span>Closures</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="advanced-python-study-guide-iq4-t">
             <p class="q-text" id="advanced-python-study-guide-iq4-t">What does [f() for f in [lambda: i for i in range(3)]] return?</p>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q4"> [0, 1, 2]</label>
-            <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q4"> [2, 2, 2]</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q4"> [0, 0, 0]</label>
+            <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q4"> [2, 2, 2]</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q4"> [0, 1, 2]</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q4"> An error</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -456,10 +456,10 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
           <div class="q-head"><span>Question 5 of 20</span><span>Decorators</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="advanced-python-study-guide-iq5-t">
             <p class="q-text" id="advanced-python-study-guide-iq5-t">What does functools.wraps do inside a decorator?</p>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q5"> Prevents the function from being called twice</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q5"> Makes the wrapper run faster</label>
             <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q5"> Copies the wrapped function's metadata, such as __name__ and __doc__, onto the wrapper</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q5"> Caches the result</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q5"> Prevents the function from being called twice</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Without wraps, the decorated function reports the wrapper's name and loses its docstring. wraps also adds a __wrapped__ attribute pointing to the original.</div>
@@ -468,10 +468,10 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
           <div class="q-head"><span>Question 6 of 20</span><span>Defaults</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="advanced-python-study-guide-iq6-t">
             <p class="q-text" id="advanced-python-study-guide-iq6-t">What is wrong with def add(x, items=[]): items.append(x); return items?</p>
+            <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q6"> The default list is created once and shared between calls</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q6"> Lists cannot be default values</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q6"> It raises SyntaxError</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q6"> Nothing; each call gets a new list</label>
-            <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q6"> The default list is created once and shared between calls</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Default values are evaluated once when the function is defined. Use items=None and create the list inside the function.</div>
@@ -480,10 +480,10 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
           <div class="q-head"><span>Question 7 of 20</span><span>functools</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="advanced-python-study-guide-iq7-t">
             <p class="q-text" id="advanced-python-study-guide-iq7-t">What is the default maxsize of functools.lru_cache?</p>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q7"> 32</label>
             <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q7"> 128</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q7"> 1024</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q7"> None (unbounded)</label>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q7"> 32</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> lru_cache keeps up to 128 recent calls by default. maxsize=None disables eviction, which is what functools.cache does.</div>
@@ -492,10 +492,10 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
           <div class="q-head"><span>Question 8 of 20</span><span>functools</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="advanced-python-study-guide-iq8-t">
             <p class="q-text" id="advanced-python-study-guide-iq8-t">What happens if you call an lru_cache-decorated function with a list argument?</p>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q8"> The list is converted to a tuple</label>
             <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q8"> TypeError, because arguments must be hashable</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q8"> The result is cached by list contents</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q8"> Nothing special</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q8"> The list is converted to a tuple</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> The cache is a dictionary keyed by the arguments, so positional and keyword arguments must be hashable. Lists are not.</div>
@@ -504,10 +504,10 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
           <div class="q-head"><span>Question 9 of 20</span><span>Dataclasses</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="advanced-python-study-guide-iq9-t">
             <p class="q-text" id="advanced-python-study-guide-iq9-t">Which methods does @dataclass generate by default?</p>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q9"> __init__ and __lt__ only</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q9"> __str__ and __hash__</label>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q9"> All comparison methods</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q9"> __init__ and __lt__ only</label>
             <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q9"> __init__, __repr__ and __eq__</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q9"> All comparison methods</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> The defaults are init=True, repr=True and eq=True. Ordering methods are generated only with order=True.</div>
@@ -516,9 +516,9 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
           <div class="q-head"><span>Question 10 of 20</span><span>Dataclasses</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="advanced-python-study-guide-iq10-t">
             <p class="q-text" id="advanced-python-study-guide-iq10-t">What happens with a dataclass field written as x: list = [] ?</p>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q10"> The field is ignored</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q10"> Each instance gets its own list</label>
             <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q10"> ValueError, because mutable defaults are not allowed; use field(default_factory=list)</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q10"> The field is ignored</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q10"> The list is shared silently</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -529,8 +529,8 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
           <div class="q-body" role="radiogroup" aria-labelledby="advanced-python-study-guide-iq11-t">
             <p class="q-text" id="advanced-python-study-guide-iq11-t">You assign to a field of a frozen dataclass instance. What is raised?</p>
             <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q11"> FrozenInstanceError, a subclass of AttributeError</label>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q11"> ValueError</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q11"> Nothing; the assignment works</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q11"> ValueError</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q11"> TypeError</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -540,9 +540,9 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
           <div class="q-head"><span>Question 12 of 20</span><span>Dataclasses</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="advanced-python-study-guide-iq12-t">
             <p class="q-text" id="advanced-python-study-guide-iq12-t">What does @dataclass(order=True, eq=False) do?</p>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q12"> Generates ordering but not equality</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q12"> Generates everything</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q12"> Is ignored</label>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q12"> Generates ordering but not equality</label>
             <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q12"> Raises ValueError, because order=True requires eq=True</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -553,9 +553,9 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
           <div class="q-body" role="radiogroup" aria-labelledby="advanced-python-study-guide-iq13-t">
             <p class="q-text" id="advanced-python-study-guide-iq13-t">A class defines __eq__ but not __hash__. What happens to hashing of its instances?</p>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q13"> Instances stay hashable by identity</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q13"> Hash is computed from __eq__ automatically</label>
             <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q13"> __hash__ is set to None, so instances are unhashable</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q13"> Python raises an error at class creation</label>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q13"> Hash is computed from __eq__ automatically</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Defining __eq__ without __hash__ sets __hash__ to None. Define both if instances must be used in sets or as dict keys.</div>
@@ -564,10 +564,10 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
           <div class="q-head"><span>Question 14 of 20</span><span>Inheritance</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="advanced-python-study-guide-iq14-t">
             <p class="q-text" id="advanced-python-study-guide-iq14-t">Given class D(B, C), where B and C both inherit from A, what is D's method resolution order?</p>
-            <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q14"> D, B, C, A, object</label>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q14"> D, B, A, C, object</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q14"> D, C, B, A, object</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q14"> D, B, A, C, object</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q14"> D, A, B, C, object</label>
+            <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q14"> D, B, C, A, object</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> C3 linearisation keeps D first, then its bases in the order listed, and puts the shared base A after both B and C. That is why super() chains B, then C, then A.</div>
@@ -576,9 +576,9 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
           <div class="q-head"><span>Question 15 of 20</span><span>Classes</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="advanced-python-study-guide-iq15-t">
             <p class="q-text" id="advanced-python-study-guide-iq15-t">What does the @property decorator let you do?</p>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q15"> Create class-level constants</label>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q15"> Make an attribute private and unreachable</label>
             <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q15"> Run code when an attribute is read, using normal attribute syntax</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q15"> Make an attribute private and unreachable</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q15"> Create class-level constants</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q15"> Speed up attribute access</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -588,10 +588,10 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
           <div class="q-head"><span>Question 16 of 20</span><span>Context managers</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="advanced-python-study-guide-iq16-t">
             <p class="q-text" id="advanced-python-study-guide-iq16-t">A function decorated with @contextlib.contextmanager yields inside try/finally, and the with-body raises an exception. What happens to the finally block?</p>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q16"> It is skipped</label>
-            <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q16"> It runs, and the exception then propagates</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q16"> It runs only if the exception is caught</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q16"> It runs twice</label>
+            <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q16"> It runs, and the exception then propagates</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q16"> It is skipped</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> The exception is re-raised inside the generator at the yield, so the finally block runs for cleanup. The exception then propagates to the caller.</div>
@@ -600,9 +600,9 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
           <div class="q-head"><span>Question 17 of 20</span><span>Concurrency</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="advanced-python-study-guide-iq17-t">
             <p class="q-text" id="advanced-python-study-guide-iq17-t">What does the CPython GIL guarantee?</p>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q17"> Code is automatically asynchronous</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q17"> All threads run in parallel on every core</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q17"> Processes cannot run in parallel</label>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q17"> Code is automatically asynchronous</label>
             <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q17"> Only one thread executes Python bytecode at a time</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -612,10 +612,10 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
           <div class="q-head"><span>Question 18 of 20</span><span>Concurrency</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="advanced-python-study-guide-iq18-t">
             <p class="q-text" id="advanced-python-study-guide-iq18-t">Why can threads still speed up I/O-bound work despite the GIL?</p>
-            <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q18"> The GIL is always released while doing I/O</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q18"> The GIL does not exist for threads</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q18"> I/O runs on the GPU</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q18"> Threads share one core for free</label>
+            <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q18"> The GIL is always released while doing I/O</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> The glossary says the GIL is always released when doing I/O. Threads waiting on the network or disk can overlap. For CPU-bound pure Python, the docs point to multiple processes.</div>
@@ -624,10 +624,10 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
           <div class="q-head"><span>Question 19 of 20</span><span>asyncio</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="advanced-python-study-guide-iq19-t">
             <p class="q-text" id="advanced-python-study-guide-iq19-t">You call an async def function without await. What do you get?</p>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q19"> A SyntaxError</label>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q19"> The function runs and returns its value</label>
-            <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q19"> A coroutine object, and the code does not run</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q19"> A thread</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q19"> A SyntaxError</label>
+            <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q19"> A coroutine object, and the code does not run</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q19"> The function runs and returns its value</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Calling a coroutine function only creates a coroutine object. Run it with asyncio.run(), await it, or schedule it as a task. An unawaited coroutine triggers a RuntimeWarning.</div>
@@ -638,8 +638,8 @@ print(list(evens(9)))   # [0, 2, 4, 6, 8]</code></pre></li>
             <p class="q-text" id="advanced-python-study-guide-iq20-t">With asyncio.gather(a, b) and the default return_exceptions=False, task a raises. What happens?</p>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q20"> Both are cancelled immediately</label>
             <label class="opt" data-correct><input type="radio" name="advanced-python-study-guide-q20"> The first exception propagates to the awaiting task, and the other awaitables are not cancelled</label>
-            <label class="opt"><input type="radio" name="advanced-python-study-guide-q20"> The exception is ignored</label>
             <label class="opt"><input type="radio" name="advanced-python-study-guide-q20"> gather returns None</label>
+            <label class="opt"><input type="radio" name="advanced-python-study-guide-q20"> The exception is ignored</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> By default the first raised exception propagates, and the other awaitables keep running. With return_exceptions=True, exceptions are collected in the result list. TaskGroup cancels the remaining tasks.</div>

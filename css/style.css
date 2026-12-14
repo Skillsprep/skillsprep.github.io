@@ -1096,3 +1096,15 @@ summary:hover { color: var(--teal-text); }
 @media (prefers-reduced-motion: reduce) {
   nav.main-nav > a::before, .nav-group > summary::before { transition: none; }
 }
+
+/* ===== Aptitude mock test ===== */
+.apt-mock-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-6); }
+.apt-mock-cta h2 { color: var(--navy); font-size: var(--text-lg); }
+.apt-field select { margin-left: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); font: inherit; }
+.apt-topicset { border: 0; padding: 0; margin: var(--space-4) 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 0 var(--space-4); }
+.apt-topicset legend { font-weight: 600; margin-bottom: var(--space-2); color: var(--ink); }
+.apt-check { display: flex; align-items: center; gap: 10px; min-height: var(--tap); cursor: pointer; }
+.apt-warn { color: var(--warn); font-weight: 600; }
+.apt-table { width: 100%; border-collapse: collapse; margin: var(--space-4) 0; }
+.apt-table caption { text-align: left; font-weight: 600; margin-bottom: var(--space-2); }
+.apt-table th, .apt-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
