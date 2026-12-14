@@ -232,10 +232,10 @@
           <div class="q-head"><span>Question 1 of 20</span><span>QUERY</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="google-sheets-study-guide-iq1-t">
             <p class="q-text" id="google-sheets-study-guide-iq1-t">Which language does the QUERY function use for its query string?</p>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q1"> Regular expressions</label>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q1"> SQL as used by MySQL</label>
             <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q1"> Google Visualization API Query Language</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q1"> SQL as used by MySQL</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q1"> Apps Script</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q1"> Regular expressions</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> QUERY runs a Google Visualization API Query Language string against a range. It looks like SQL, but it is its own language with its own clauses.</div>
@@ -244,9 +244,9 @@
           <div class="q-head"><span>Question 2 of 20</span><span>QUERY</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="google-sheets-study-guide-iq2-t">
             <p class="q-text" id="google-sheets-study-guide-iq2-t">In QUERY(data, query, headers), what does the headers argument specify?</p>
-            <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q2"> The number of header rows at the top of the data</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q2"> The names of the output columns</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q2"> Whether to sort the result</label>
+            <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q2"> The number of header rows at the top of the data</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q2"> The sheet to read from</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -257,9 +257,9 @@
           <div class="q-body" role="radiogroup" aria-labelledby="google-sheets-study-guide-iq3-t">
             <p class="q-text" id="google-sheets-study-guide-iq3-t">A column passed to QUERY contains mostly numbers and a few text values. What happens to the text values?</p>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q3"> The whole query fails</label>
+            <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q3"> They are treated as null, because the majority data type is used</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q3"> They are moved to a new column</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q3"> They are converted to 0</label>
-            <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q3"> They are treated as null, because the majority data type is used</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Each column should hold one data type. A mixed column is read using its majority type, and values of the minority type are treated as null.</div>
@@ -268,10 +268,10 @@
           <div class="q-head"><span>Question 4 of 20</span><span>FILTER</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="google-sheets-study-guide-iq4-t">
             <p class="q-text" id="google-sheets-study-guide-iq4-t">FILTER finds no rows that meet your conditions. What does it return?</p>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q4"> 0</label>
             <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q4"> #N/A</label>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q4"> The original range</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q4"> An empty cell</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q4"> The original range</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q4"> 0</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> When nothing matches, FILTER returns #N/A. Wrap it in IFERROR if you want a friendlier result.</div>
@@ -280,10 +280,10 @@
           <div class="q-head"><span>Question 5 of 20</span><span>FILTER</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="google-sheets-study-guide-iq5-t">
             <p class="q-text" id="google-sheets-study-guide-iq5-t">You need to keep only certain rows and certain columns with FILTER. What is the rule?</p>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q5"> Use two ranges separated by a comma</label>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q5"> Put row and column conditions in the same FILTER</label>
-            <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q5"> You cannot mix row and column conditions in one FILTER, so nest one FILTER inside another</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q5"> FILTER only works on rows</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q5"> Put row and column conditions in the same FILTER</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q5"> Use two ranges separated by a comma</label>
+            <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q5"> You cannot mix row and column conditions in one FILTER, so nest one FILTER inside another</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Conditions must all be the same length as the range in one direction. To filter both rows and columns, nest FILTER.</div>
@@ -292,9 +292,9 @@
           <div class="q-head"><span>Question 6 of 20</span><span>XLOOKUP</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="google-sheets-study-guide-iq6-t">
             <p class="q-text" id="google-sheets-study-guide-iq6-t">XLOOKUP finds no match and you did not supply the missing_value argument. What is returned?</p>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q6"> An empty string</label>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q6"> The closest value</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q6"> #REF!</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q6"> The closest value</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q6"> An empty string</label>
             <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q6"> #N/A</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -304,10 +304,10 @@
           <div class="q-head"><span>Question 7 of 20</span><span>XLOOKUP</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="google-sheets-study-guide-iq7-t">
             <p class="q-text" id="google-sheets-study-guide-iq7-t">Which match_mode value makes XLOOKUP treat * and ? in the search key as wildcards?</p>
-            <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q7"> 2</label>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q7"> 0</label>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q7"> 1</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q7"> -1</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q7"> 0</label>
+            <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q7"> 2</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q7"> 1</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> 0 is exact match (the default), 1 is exact or next greater, -1 is exact or next lesser, and 2 is wildcard match.</div>
@@ -316,10 +316,10 @@
           <div class="q-head"><span>Question 8 of 20</span><span>XLOOKUP</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="google-sheets-study-guide-iq8-t">
             <p class="q-text" id="google-sheets-study-guide-iq8-t">Which VLOOKUP is equivalent to XLOOKUP("Apple", A2:A, E2:E)?</p>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q8"> VLOOKUP("Apple", A2:A, 5, FALSE)</label>
-            <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q8"> VLOOKUP("Apple", A2:E, 5, FALSE)</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q8"> VLOOKUP("Apple", A2:E, 5, TRUE)</label>
+            <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q8"> VLOOKUP("Apple", A2:E, 5, FALSE)</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q8"> VLOOKUP("Apple", E2:E, 1, FALSE)</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q8"> VLOOKUP("Apple", A2:A, 5, FALSE)</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> E is the fifth column of A2:E, and FALSE asks for an exact match. Google's own help page uses this pairing as its example.</div>
@@ -328,8 +328,8 @@
           <div class="q-head"><span>Question 9 of 20</span><span>ARRAYFORMULA</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="google-sheets-study-guide-iq9-t">
             <p class="q-text" id="google-sheets-study-guide-iq9-t">What does ARRAYFORMULA let you do?</p>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q9"> Import data from another file</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q9"> Create a named function</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q9"> Import data from another file</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q9"> Lock a formula so nobody can edit it</label>
             <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q9"> Display the results of an array formula across several cells, and use non-array functions on whole ranges</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
@@ -340,10 +340,10 @@
           <div class="q-head"><span>Question 10 of 20</span><span>ARRAYFORMULA</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="google-sheets-study-guide-iq10-t">
             <p class="q-text" id="google-sheets-study-guide-iq10-t">What does pressing Ctrl+Shift+Enter do when you finish typing a formula in Sheets?</p>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q10"> It converts the formula to a value</label>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q10"> It protects the cell</label>
             <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q10"> It adds ARRAYFORMULA( around the formula</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q10"> It copies the formula down the column</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q10"> It protects the cell</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q10"> It converts the formula to a value</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Google's help page says Ctrl+Shift+Enter (Cmd+Shift+Enter on Mac) adds ARRAYFORMULA( to the start of the formula.</div>
@@ -352,10 +352,10 @@
           <div class="q-head"><span>Question 11 of 20</span><span>LET</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="google-sheets-study-guide-iq11-t">
             <p class="q-text" id="google-sheets-study-guide-iq11-t">What is the main benefit of LET?</p>
-            <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q11"> It evaluates each named value once, so you can reuse it in the formula without repeating the expression</label>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q11"> It makes formulas recalculate more often</label>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q11"> It converts text to numbers</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q11"> It lets formulas refer to other files</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q11"> It makes formulas recalculate more often</label>
+            <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q11"> It evaluates each named value once, so you can reuse it in the formula without repeating the expression</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q11"> It converts text to numbers</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> LET assigns names to values or calculations, evaluates each once, and lets the final expression reuse them, which also makes long formulas easier to read.</div>
@@ -364,9 +364,9 @@
           <div class="q-head"><span>Question 12 of 20</span><span>LET</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="google-sheets-study-guide-iq12-t">
             <p class="q-text" id="google-sheets-study-guide-iq12-t">Which of these is NOT allowed as a LET name?</p>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q12"> Salary</label>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q12"> avg</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q12"> total_sales</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q12"> avg</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q12"> Salary</label>
             <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q12"> A1 (a cell reference)</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -377,9 +377,9 @@
           <div class="q-body" role="radiogroup" aria-labelledby="google-sheets-study-guide-iq13-t">
             <p class="q-text" id="google-sheets-study-guide-iq13-t">What does =LAMBDA(Salary, Salary*0.3)(1000) return?</p>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q13"> 0.3</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q13"> 1000</label>
             <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q13"> 300</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q13"> An error, because LAMBDA cannot be called directly</label>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q13"> 1000</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Adding (1000) after the LAMBDA calls it with Salary = 1000, so the result is 1000 * 0.3 = 300.</div>
@@ -388,10 +388,10 @@
           <div class="q-head"><span>Question 14 of 20</span><span>Named functions</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="google-sheets-study-guide-iq14-t">
             <p class="q-text" id="google-sheets-study-guide-iq14-t">How does a named function differ from an Apps Script custom function?</p>
-            <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q14"> Named functions are built from Sheets formulas and need no code</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q14"> Named functions only work in one cell</label>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q14"> There is no difference</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q14"> Named functions need a trigger</label>
+            <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q14"> Named functions are built from Sheets formulas and need no code</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q14"> There is no difference</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> You define a named function from Data &gt; Named functions using ordinary Sheets formulas. Custom functions are written in Apps Script.</div>
@@ -400,10 +400,10 @@
           <div class="q-head"><span>Question 15 of 20</span><span>IMPORTRANGE</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="google-sheets-study-guide-iq15-t">
             <p class="q-text" id="google-sheets-study-guide-iq15-t">You use IMPORTRANGE to pull data from another spreadsheet for the first time and see #REF!. What do you do?</p>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q15"> Wait an hour</label>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q15"> Re-type the URL</label>
-            <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q15"> Click Allow access to connect the two spreadsheets</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q15"> Convert the file to Excel</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q15"> Re-type the URL</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q15"> Wait an hour</label>
+            <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q15"> Click Allow access to connect the two spreadsheets</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> The first connection between two spreadsheets needs permission. The #REF! prompt offers Allow access. If you do not own the source, you may need to request access to it.</div>
@@ -412,10 +412,10 @@
           <div class="q-head"><span>Question 16 of 20</span><span>Pivot tables</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="google-sheets-study-guide-iq16-t">
             <p class="q-text" id="google-sheets-study-guide-iq16-t">You change a value in the source data of a pivot table. What happens to the pivot table?</p>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q16"> Nothing until you rebuild it</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q16"> It turns into a static table</label>
             <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q16"> It refreshes whenever the source data changes</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q16"> It is deleted</label>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q16"> It turns into a static table</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q16"> Nothing until you rebuild it</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Google's help page says a Sheets pivot table refreshes when its source data changes. Double-clicking a value shows the source rows behind it.</div>
@@ -424,10 +424,10 @@
           <div class="q-head"><span>Question 17 of 20</span><span>Protection</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="google-sheets-study-guide-iq17-t">
             <p class="q-text" id="google-sheets-study-guide-iq17-t">A protected range is set to Show a warning. Who can edit it?</p>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q17"> Nobody</label>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q17"> Only people in the same domain</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q17"> Only the owner</label>
             <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q17"> Anyone who can edit the file, after confirming a warning</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q17"> Only people in the same domain</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q17"> Nobody</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Show a warning does not block edits; it asks the editor to confirm. Use Restrict who can edit to limit it to you, your domain, or a custom list.</div>
@@ -438,8 +438,8 @@
             <p class="q-text" id="google-sheets-study-guide-iq18-t">Does Google recommend protected ranges as a security measure?</p>
             <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q18"> No; people with access can still copy, print or export the data</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q18"> Yes, for Restricted files only</label>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q18"> Only for Viewer links</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q18"> Yes, they stop copying and exporting</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q18"> Only for Viewer links</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Google says protection should not be used as a security measure. To keep data private, control who the file is shared with.</div>
@@ -448,9 +448,9 @@
           <div class="q-head"><span>Question 19 of 20</span><span>Apps Script</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="google-sheets-study-guide-iq19-t">
             <p class="q-text" id="google-sheets-study-guide-iq19-t">A script sets a cell with Range.setValue(). Does that fire an onEdit simple trigger?</p>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q19"> Only in view mode</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q19"> Yes, always</label>
             <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q19"> No; changes made by scripts or the API do not fire simple triggers</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q19"> Only in view mode</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q19"> Only on the first run</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -460,8 +460,8 @@
           <div class="q-head"><span>Question 20 of 20</span><span>Apps Script</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="google-sheets-study-guide-iq20-t">
             <p class="q-text" id="google-sheets-study-guide-iq20-t">You want a script to send an email when a cell is edited. Why will a simple onEdit trigger not do this?</p>
-            <label class="opt"><input type="radio" name="google-sheets-study-guide-q20"> Simple triggers cannot read cells</label>
             <label class="opt" data-correct><input type="radio" name="google-sheets-study-guide-q20"> Simple triggers cannot use services that need authorization, so you use an installable trigger</label>
+            <label class="opt"><input type="radio" name="google-sheets-study-guide-q20"> Simple triggers cannot read cells</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q20"> Simple triggers only run on weekends</label>
             <label class="opt"><input type="radio" name="google-sheets-study-guide-q20"> Email is not available in Apps Script</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>

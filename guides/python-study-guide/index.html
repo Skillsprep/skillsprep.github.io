@@ -239,10 +239,10 @@ python -m pip freeze &gt; requirements.txt</code></pre>
           <div class="q-head"><span>Question 2 of 20</span><span>Exceptions</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="python-study-guide-iq2-t">
             <p class="q-text" id="python-study-guide-iq2-t">In a try/except/else/finally block, which part runs only when no exception is raised?</p>
-            <label class="opt"><input type="radio" name="python-study-guide-q2"> finally</label>
             <label class="opt" data-correct><input type="radio" name="python-study-guide-q2"> else</label>
-            <label class="opt"><input type="radio" name="python-study-guide-q2"> except</label>
             <label class="opt"><input type="radio" name="python-study-guide-q2"> try</label>
+            <label class="opt"><input type="radio" name="python-study-guide-q2"> finally</label>
+            <label class="opt"><input type="radio" name="python-study-guide-q2"> except</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> <code>else</code> executes only if the try block completes without raising. <code>finally</code> always runs (exception or not), and <code>except</code> runs only when an exception occurs.</div>
@@ -251,10 +251,10 @@ python -m pip freeze &gt; requirements.txt</code></pre>
           <div class="q-head"><span>Question 3 of 20</span><span>Functions</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="python-study-guide-iq3-t">
             <p class="q-text" id="python-study-guide-iq3-t">What does <code>*args</code> allow in a function definition?</p>
+            <label class="opt"><input type="radio" name="python-study-guide-q3"> Make the argument optional</label>
             <label class="opt" data-correct><input type="radio" name="python-study-guide-q3"> Accept any number of positional arguments as a tuple</label>
             <label class="opt"><input type="radio" name="python-study-guide-q3"> Accept any number of keyword arguments as a dict</label>
             <label class="opt"><input type="radio" name="python-study-guide-q3"> Unpack a list into separate arguments</label>
-            <label class="opt"><input type="radio" name="python-study-guide-q3"> Make the argument optional</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> <code>*args</code> collects extra positional arguments into a tuple. Collecting keyword arguments into a dict is <code>**kwargs</code> — the two are frequently confused in questions.</div>
@@ -263,10 +263,10 @@ python -m pip freeze &gt; requirements.txt</code></pre>
           <div class="q-head"><span>Question 4 of 20</span><span>Data Structures</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="python-study-guide-iq4-t">
             <p class="q-text" id="python-study-guide-iq4-t">Which of the following is true about sets in Python?</p>
+            <label class="opt"><input type="radio" name="python-study-guide-q4"> They allow duplicate items</label>
+            <label class="opt"><input type="radio" name="python-study-guide-q4"> They can be accessed using indexing</label>
             <label class="opt"><input type="radio" name="python-study-guide-q4"> They maintain insertion order</label>
             <label class="opt" data-correct><input type="radio" name="python-study-guide-q4"> They contain only unique elements</label>
-            <label class="opt"><input type="radio" name="python-study-guide-q4"> They can be accessed using indexing</label>
-            <label class="opt"><input type="radio" name="python-study-guide-q4"> They allow duplicate items</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Sets in Python are unordered collections of unique elements. They do not allow duplicates and do not support indexing.</div>
@@ -275,10 +275,10 @@ python -m pip freeze &gt; requirements.txt</code></pre>
           <div class="q-head"><span>Question 5 of 20</span><span>Functions</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="python-study-guide-iq5-t">
             <p class="q-text" id="python-study-guide-iq5-t">What is the purpose of *args in a function definition?</p>
-            <label class="opt" data-correct><input type="radio" name="python-study-guide-q5"> To accept an arbitrary number of positional arguments</label>
-            <label class="opt"><input type="radio" name="python-study-guide-q5"> To accept keyword arguments</label>
             <label class="opt"><input type="radio" name="python-study-guide-q5"> To pass a dictionary to the function</label>
             <label class="opt"><input type="radio" name="python-study-guide-q5"> To unpack a list</label>
+            <label class="opt" data-correct><input type="radio" name="python-study-guide-q5"> To accept an arbitrary number of positional arguments</label>
+            <label class="opt"><input type="radio" name="python-study-guide-q5"> To accept keyword arguments</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> <code>*args</code> allows a function to accept a variable number of positional arguments, which are packed into a tuple.</div>
@@ -288,10 +288,10 @@ python -m pip freeze &gt; requirements.txt</code></pre>
           <div class="q-head"><span>Question 6 of 20</span><span>Lists</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="python-study-guide-iq6-t">
             <p class="q-text" id="python-study-guide-iq6-t">What is the output of &#96;[1, 2, 3] * 2&#96;?</p>
-            <label class="opt"><input type="radio" name="python-study-guide-q6"> &#96;[2, 4, 6]&#96;</label>
             <label class="opt" data-correct><input type="radio" name="python-study-guide-q6"> &#96;[1, 2, 3, 1, 2, 3]&#96;</label>
-            <label class="opt"><input type="radio" name="python-study-guide-q6"> TypeError</label>
+            <label class="opt"><input type="radio" name="python-study-guide-q6"> &#96;[2, 4, 6]&#96;</label>
             <label class="opt"><input type="radio" name="python-study-guide-q6"> &#96;[1, 1, 2, 2, 3, 3]&#96;</label>
+            <label class="opt"><input type="radio" name="python-study-guide-q6"> TypeError</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Multiplying a list by an integer repeats the elements.</div>
@@ -300,9 +300,9 @@ python -m pip freeze &gt; requirements.txt</code></pre>
           <div class="q-head"><span>Question 7 of 20</span><span>Dictionaries</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="python-study-guide-iq7-t">
             <p class="q-text" id="python-study-guide-iq7-t">How do you safely get a value from a dictionary without risking a KeyError?</p>
-            <label class="opt"><input type="radio" name="python-study-guide-q7"> &#96;my_dict['key']&#96;</label>
-            <label class="opt" data-correct><input type="radio" name="python-study-guide-q7"> &#96;my_dict.get('key')&#96;</label>
             <label class="opt"><input type="radio" name="python-study-guide-q7"> &#96;my_dict.fetch('key')&#96;</label>
+            <label class="opt" data-correct><input type="radio" name="python-study-guide-q7"> &#96;my_dict.get('key')&#96;</label>
+            <label class="opt"><input type="radio" name="python-study-guide-q7"> &#96;my_dict['key']&#96;</label>
             <label class="opt"><input type="radio" name="python-study-guide-q7"> &#96;my_dict.has_key('key')&#96;</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -313,9 +313,9 @@ python -m pip freeze &gt; requirements.txt</code></pre>
           <div class="q-body" role="radiogroup" aria-labelledby="python-study-guide-iq8-t">
             <p class="q-text" id="python-study-guide-iq8-t">Which method is used to remove whitespace from both ends of a string?</p>
             <label class="opt"><input type="radio" name="python-study-guide-q8"> &#96;trim()&#96;</label>
-            <label class="opt" data-correct><input type="radio" name="python-study-guide-q8"> &#96;strip()&#96;</label>
             <label class="opt"><input type="radio" name="python-study-guide-q8"> &#96;clean()&#96;</label>
             <label class="opt"><input type="radio" name="python-study-guide-q8"> &#96;remove_space()&#96;</label>
+            <label class="opt" data-correct><input type="radio" name="python-study-guide-q8"> &#96;strip()&#96;</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> &#96;strip()&#96; removes leading and trailing characters (spaces by default).</div>
@@ -324,10 +324,10 @@ python -m pip freeze &gt; requirements.txt</code></pre>
           <div class="q-head"><span>Question 9 of 20</span><span>Control Flow</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="python-study-guide-iq9-t">
             <p class="q-text" id="python-study-guide-iq9-t">What does the &#96;pass&#96; statement do?</p>
-            <label class="opt"><input type="radio" name="python-study-guide-q9"> Exits the current loop</label>
             <label class="opt"><input type="radio" name="python-study-guide-q9"> Skips to the next iteration</label>
             <label class="opt" data-correct><input type="radio" name="python-study-guide-q9"> Does nothing; it's a null operation</label>
             <label class="opt"><input type="radio" name="python-study-guide-q9"> Returns None from a function</label>
+            <label class="opt"><input type="radio" name="python-study-guide-q9"> Exits the current loop</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> &#96;pass&#96; is a placeholder when a statement is syntactically required but no code needs to execute.</div>
@@ -336,10 +336,10 @@ python -m pip freeze &gt; requirements.txt</code></pre>
           <div class="q-head"><span>Question 10 of 20</span><span>List Comprehensions</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="python-study-guide-iq10-t">
             <p class="q-text" id="python-study-guide-iq10-t">Which comprehension creates a list of even numbers from 0 to 9?</p>
-            <label class="opt" data-correct><input type="radio" name="python-study-guide-q10"> &#96;[x for x in range(10) if x % 2 == 0]&#96;</label>
-            <label class="opt"><input type="radio" name="python-study-guide-q10"> &#96;[x if x % 2 == 0 for x in range(10)]&#96;</label>
-            <label class="opt"><input type="radio" name="python-study-guide-q10"> &#96;[even x in range(10)]&#96;</label>
             <label class="opt"><input type="radio" name="python-study-guide-q10"> &#96;list(even for range(10))&#96;</label>
+            <label class="opt"><input type="radio" name="python-study-guide-q10"> &#96;[even x in range(10)]&#96;</label>
+            <label class="opt"><input type="radio" name="python-study-guide-q10"> &#96;[x if x % 2 == 0 for x in range(10)]&#96;</label>
+            <label class="opt" data-correct><input type="radio" name="python-study-guide-q10"> &#96;[x for x in range(10) if x % 2 == 0]&#96;</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> The &#96;if&#96; condition filters the elements produced by the &#96;for&#96; loop.</div>
@@ -348,10 +348,10 @@ python -m pip freeze &gt; requirements.txt</code></pre>
           <div class="q-head"><span>Question 11 of 20</span><span>Functions</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="python-study-guide-iq11-t">
             <p class="q-text" id="python-study-guide-iq11-t">What does &#96;**kwargs&#96; do in a function definition?</p>
-            <label class="opt"><input type="radio" name="python-study-guide-q11"> Accepts arbitrary positional arguments</label>
-            <label class="opt" data-correct><input type="radio" name="python-study-guide-q11"> Accepts arbitrary keyword arguments as a dictionary</label>
-            <label class="opt"><input type="radio" name="python-study-guide-q11"> Unpacks a tuple</label>
             <label class="opt"><input type="radio" name="python-study-guide-q11"> Defines default arguments</label>
+            <label class="opt" data-correct><input type="radio" name="python-study-guide-q11"> Accepts arbitrary keyword arguments as a dictionary</label>
+            <label class="opt"><input type="radio" name="python-study-guide-q11"> Accepts arbitrary positional arguments</label>
+            <label class="opt"><input type="radio" name="python-study-guide-q11"> Unpacks a tuple</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> &#96;**kwargs&#96; collects extra keyword arguments into a dictionary.</div>
@@ -360,10 +360,10 @@ python -m pip freeze &gt; requirements.txt</code></pre>
           <div class="q-head"><span>Question 12 of 20</span><span>Modules</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="python-study-guide-iq12-t">
             <p class="q-text" id="python-study-guide-iq12-t">How do you import only the &#96;pi&#96; constant from the &#96;math&#96; module?</p>
-            <label class="opt"><input type="radio" name="python-study-guide-q12"> &#96;import math.pi&#96;</label>
-            <label class="opt" data-correct><input type="radio" name="python-study-guide-q12"> &#96;from math import pi&#96;</label>
             <label class="opt"><input type="radio" name="python-study-guide-q12"> &#96;include pi from math&#96;</label>
+            <label class="opt"><input type="radio" name="python-study-guide-q12"> &#96;import math.pi&#96;</label>
             <label class="opt"><input type="radio" name="python-study-guide-q12"> &#96;import pi&#96;</label>
+            <label class="opt" data-correct><input type="radio" name="python-study-guide-q12"> &#96;from math import pi&#96;</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> The &#96;from module import name&#96; syntax imports a specific attribute.</div>
@@ -373,8 +373,8 @@ python -m pip freeze &gt; requirements.txt</code></pre>
           <div class="q-body" role="radiogroup" aria-labelledby="python-study-guide-iq13-t">
             <p class="q-text" id="python-study-guide-iq13-t">What is the best practice for opening a file to ensure it gets closed automatically?</p>
             <label class="opt"><input type="radio" name="python-study-guide-q13"> &#96;file = open('data.txt')&#96;</label>
-            <label class="opt" data-correct><input type="radio" name="python-study-guide-q13"> &#96;with open('data.txt') as f:&#96;</label>
             <label class="opt"><input type="radio" name="python-study-guide-q13"> &#96;open_and_close('data.txt')&#96;</label>
+            <label class="opt" data-correct><input type="radio" name="python-study-guide-q13"> &#96;with open('data.txt') as f:&#96;</label>
             <label class="opt"><input type="radio" name="python-study-guide-q13"> &#96;file.read('data.txt')&#96;</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -384,10 +384,10 @@ python -m pip freeze &gt; requirements.txt</code></pre>
           <div class="q-head"><span>Question 14 of 20</span><span>OOP</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="python-study-guide-iq14-t">
             <p class="q-text" id="python-study-guide-iq14-t">What is the purpose of the &#96;__init__&#96; method in a class?</p>
+            <label class="opt"><input type="radio" name="python-study-guide-q14"> To return a string representation of the object</label>
             <label class="opt"><input type="radio" name="python-study-guide-q14"> To destroy an object</label>
             <label class="opt" data-correct><input type="radio" name="python-study-guide-q14"> To initialize the object's state upon creation</label>
             <label class="opt"><input type="radio" name="python-study-guide-q14"> To define static methods</label>
-            <label class="opt"><input type="radio" name="python-study-guide-q14"> To return a string representation of the object</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> &#96;__init__&#96; is the constructor method called when a new instance is created.</div>
@@ -396,9 +396,9 @@ python -m pip freeze &gt; requirements.txt</code></pre>
           <div class="q-head"><span>Question 15 of 20</span><span>Exceptions</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="python-study-guide-iq15-t">
             <p class="q-text" id="python-study-guide-iq15-t">Which block is executed regardless of whether an exception occurred?</p>
-            <label class="opt"><input type="radio" name="python-study-guide-q15"> &#96;except&#96;</label>
-            <label class="opt"><input type="radio" name="python-study-guide-q15"> &#96;else&#96;</label>
             <label class="opt" data-correct><input type="radio" name="python-study-guide-q15"> &#96;finally&#96;</label>
+            <label class="opt"><input type="radio" name="python-study-guide-q15"> &#96;else&#96;</label>
+            <label class="opt"><input type="radio" name="python-study-guide-q15"> &#96;except&#96;</label>
             <label class="opt"><input type="radio" name="python-study-guide-q15"> &#96;catch&#96;</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -408,10 +408,10 @@ python -m pip freeze &gt; requirements.txt</code></pre>
           <div class="q-head"><span>Question 16 of 20</span><span>Data Types</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="python-study-guide-iq16-t">
             <p class="q-text" id="python-study-guide-iq16-t">Which of the following is mutable?</p>
+            <label class="opt"><input type="radio" name="python-study-guide-q16"> Integer</label>
             <label class="opt"><input type="radio" name="python-study-guide-q16"> Tuple</label>
             <label class="opt"><input type="radio" name="python-study-guide-q16"> String</label>
             <label class="opt" data-correct><input type="radio" name="python-study-guide-q16"> Set</label>
-            <label class="opt"><input type="radio" name="python-study-guide-q16"> Integer</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Sets are mutable collections, while tuples, strings, and integers are immutable.</div>
@@ -420,9 +420,9 @@ python -m pip freeze &gt; requirements.txt</code></pre>
           <div class="q-head"><span>Question 17 of 20</span><span>Iteration</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="python-study-guide-iq17-t">
             <p class="q-text" id="python-study-guide-iq17-t">What function is used to iterate over a sequence alongside an index?</p>
-            <label class="opt"><input type="radio" name="python-study-guide-q17"> &#96;zip()&#96;</label>
             <label class="opt" data-correct><input type="radio" name="python-study-guide-q17"> &#96;enumerate()&#96;</label>
             <label class="opt"><input type="radio" name="python-study-guide-q17"> &#96;index_iter()&#96;</label>
+            <label class="opt"><input type="radio" name="python-study-guide-q17"> &#96;zip()&#96;</label>
             <label class="opt"><input type="radio" name="python-study-guide-q17"> &#96;range()&#96;</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -432,10 +432,10 @@ python -m pip freeze &gt; requirements.txt</code></pre>
           <div class="q-head"><span>Question 18 of 20</span><span>Scope</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="python-study-guide-iq18-t">
             <p class="q-text" id="python-study-guide-iq18-t">If a variable is defined inside a function, its scope is:</p>
-            <label class="opt"><input type="radio" name="python-study-guide-q18"> Global</label>
             <label class="opt" data-correct><input type="radio" name="python-study-guide-q18"> Local</label>
             <label class="opt"><input type="radio" name="python-study-guide-q18"> Nonlocal</label>
             <label class="opt"><input type="radio" name="python-study-guide-q18"> Built-in</label>
+            <label class="opt"><input type="radio" name="python-study-guide-q18"> Global</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> Variables assigned within a function are local to that function unless declared otherwise.</div>
@@ -444,9 +444,9 @@ python -m pip freeze &gt; requirements.txt</code></pre>
           <div class="q-head"><span>Question 19 of 20</span><span>Virtual Environments</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="python-study-guide-iq19-t">
             <p class="q-text" id="python-study-guide-iq19-t">Why use a virtual environment?</p>
+            <label class="opt"><input type="radio" name="python-study-guide-q19"> To compile Python to machine code</label>
             <label class="opt"><input type="radio" name="python-study-guide-q19"> To make Python run faster</label>
             <label class="opt" data-correct><input type="radio" name="python-study-guide-q19"> To isolate project dependencies and avoid version conflicts</label>
-            <label class="opt"><input type="radio" name="python-study-guide-q19"> To compile Python to machine code</label>
             <label class="opt"><input type="radio" name="python-study-guide-q19"> To run Python in a web browser</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
@@ -456,10 +456,10 @@ python -m pip freeze &gt; requirements.txt</code></pre>
           <div class="q-head"><span>Question 20 of 20</span><span>Formatting</span></div>
           <div class="q-body" role="radiogroup" aria-labelledby="python-study-guide-iq20-t">
             <p class="q-text" id="python-study-guide-iq20-t">What does the 'f' signify in &#96;f'Hello {name}'&#96;?</p>
-            <label class="opt"><input type="radio" name="python-study-guide-q20"> Float</label>
-            <label class="opt" data-correct><input type="radio" name="python-study-guide-q20"> Format (f-string)</label>
-            <label class="opt"><input type="radio" name="python-study-guide-q20"> Function</label>
             <label class="opt"><input type="radio" name="python-study-guide-q20"> File</label>
+            <label class="opt" data-correct><input type="radio" name="python-study-guide-q20"> Format (f-string)</label>
+            <label class="opt"><input type="radio" name="python-study-guide-q20"> Float</label>
+            <label class="opt"><input type="radio" name="python-study-guide-q20"> Function</label>
             <button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>
           </div>
           <div class="q-explain"><b>Why:</b> F-strings provide a concise, readable way to embed expressions inside string literals.</div>

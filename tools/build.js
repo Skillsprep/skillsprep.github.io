@@ -36,11 +36,43 @@ function groupByTopic(list) {
   return order.flatMap((t) => list.filter((q) => q.p === t));
 }
 const qid = (text) => require("crypto").createHash("sha1").update(text).digest("hex").slice(0, 8);
+// Answer order is shuffled at build time. Positions are dealt evenly across each set of questions, and the
+// order depends only on the text, so rebuilding produces identical pages.
+const hash = (s) => require("crypto").createHash("sha1").update(s).digest("hex");
+function answerSlots(keys, size) {
+  const slot = [];
+  keys.map((k, i) => [hash("slot:" + k), i]).sort().forEach(([, i], rank) => { slot[i] = rank % size(i); });
+  return slot;
+}
+function reorder(items, correct, to, key) {
+  const rest = items.map((x, i) => [hash(key + ":" + i + ":" + x), x, i]).filter((r) => r[2] !== correct).sort().map((r) => r[1]);
+  rest.splice(to, 0, items[correct]);
+  return rest;
+}
+function shuffleBank(bank) {
+  const slot = answerSlots(bank.map((q) => q.q), (i) => bank[i].o.length);
+  return bank.map((q, i) => ({ ...q, o: reorder(q.o, q.a, slot[i], q.q), a: slot[i] }));
+}
+function shuffleInline(html) {
+  const LABEL = /<label class="opt"[^>]*>[\s\S]*?<\/label>/g;
+  const blocks = html.split('<div class="quiz" data-quiz>');
+  const text = (b) => (/<p class="q-text"[^>]*>([\s\S]*?)<\/p>/.exec(b) || ["", b])[1];
+  const slot = answerSlots(blocks.slice(1).map(text), (i) => blocks[i + 1].match(LABEL).length);
+  return blocks.map((b, i) => {
+    if (!i) return b;
+    const labels = b.match(LABEL), correct = labels.findIndex((l) => /^<label class="opt"[^>]*data-correct/.test(l));
+    if (correct < 0) throw new Error("Quiz without a correct option: " + text(b));
+    const next = reorder(labels, correct, slot[i - 1], text(b));
+    let n = 0;
+    return b.replace(LABEL, () => next[n++]);
+  }).join('<div class="quiz" data-quiz>');
+}
 const BANKS = {
   GENAI_QUESTIONS: require("./content/genai"),
   LEAN_QUESTIONS: groupByTopic(require("./content/lean").concat(require("./content/lean_more"))),
   POWERBI_QUESTIONS: groupByTopic(require("./content/powerbi_test")),
 };
+Object.keys(BANKS).forEach((k) => { BANKS[k] = shuffleBank(BANKS[k]); });
 
 const ROOT = path.resolve(__dirname, "..");
 const SITE = cfg.siteUrl.replace(/\/+$/, "") + "/";
@@ -165,7 +197,7 @@ function prepareBody(post, body) {
       .replace('<button class="check-btn">Check answer</button>', '<button type="button" class="check-btn">Check answer</button><span class="q-result" role="status" aria-live="polite"></span>');
     return chunk;
   }).join('<div class="quiz" data-quiz>');
-  return body;
+  return shuffleInline(body);
 }
 
 // Extra in-depth teaching sections live in tools/content/extra/<slug>.js and are merged in
@@ -1092,6 +1124,7 @@ const aptCount = APT_QS;
 function aptitudeHub() {
   const body = `${pageHero("Placement Aptitude Practice", `Free quantitative aptitude practice for campus placements and entry-level tests: ${APTITUDE.length} topics, ${aptCount} explained questions, no sign-up.`)}
 <div class="container">
+  <div class="card apt-mock-cta"><div><h2>Mock test</h2><p class="muted">Mixed topics, one timer and a topic-wise score.</p></div><a class="btn" href="mock/">Start a mock test</a></div>
   <div class="apt-topics">
     ${APTITUDE.map((t) => `<a class="card" href="${t.slug}/"><h2>${esc(t.name)}</h2><p>${esc(t.description.split(": ")[1].replace(/^./, (c) => c.toUpperCase()))}</p><p class="muted">${t.questions.length} questions · practice or timed</p></a>`).join("\n    ")}
   </div>
@@ -1103,6 +1136,28 @@ function aptitudeHub() {
 </div>`;
   return layout({ title: "Placement Aptitude Practice Questions | SkillPrep", desc: `Free aptitude practice for placements: ${APTITUDE.length} quantitative topics, ${aptCount} explained questions, practice and timed modes. No sign-up.`, path: "aptitude/", prefix: "../", nav: "aptitude", body,
     ld: [crumbList(["Home", ""], ["Aptitude", "aptitude/"])] });
+}
+
+const MOCK_SIZES = [10, 20, 30];
+function aptitudeMockPage() {
+  const payload = JSON.stringify({ slug: "mock", mock: true, sizes: MOCK_SIZES, topics: APTITUDE.map((t) => ({ name: t.name, questions: t.questions })) }).replace(/</g, "\\u003c");
+  const body = `<section class="page-hero"><div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true" class="sep">›</span> <a href="../">Aptitude</a> <span aria-hidden="true" class="sep">›</span> <span aria-current="page">Mock test</span></nav>
+  <h1>Aptitude Mock Test</h1><p>A timed test that mixes questions from the topics you choose, with a topic-by-topic score at the end.</p></div></section>
+<div class="container apt-wrap">
+  <div class="card" id="apt"><p>The mock test needs JavaScript. The <a href="../">topic pages</a> have formulas and worked examples that work without it.</p></div>
+  <div class="card"><h2>How the test works</h2><ul>
+    <li>Choose ${MOCK_SIZES.join(", ")} questions and any of the ${APTITUDE.length} quantitative topics. Questions are shared as evenly as possible between them.</li>
+    <li>You get one minute per question. The test submits itself when time runs out.</li>
+    <li>Move between questions freely, change answers, and mark questions to revisit.</li>
+    <li>Negative marking is optional: a wrong answer then costs a quarter of a mark. Unanswered questions cost nothing.</li>
+    <li>Your last score is saved only in this browser. Reloading the page ends a test in progress.</li></ul></div>
+  <div class="card"><h2>Using your result</h2><p>Look at the topic table first. Revise the formulas for your weakest topic on its own page, practise it with explanations, then take another mock. These are original practice questions, and a score here does not predict a placement result.</p></div>
+</div>
+<script type="application/json" id="aptData">${payload}</script>
+<script src="../../js/aptitude.js" defer></script>`;
+  return layout({ title: "Aptitude Mock Test with Timer | SkillPrep", desc: "Free timed aptitude mock test for placements: mix quantitative topics, optional negative marking and a topic-wise score. No sign-up.", path: "aptitude/mock/", prefix: "../../", nav: "aptitude", body,
+    ld: [crumbList(["Home", ""], ["Aptitude", "aptitude/"], ["Mock test", "aptitude/mock/"])] });
 }
 
 function aptitudePage(t, i) {
@@ -1132,6 +1187,7 @@ write("practice-tests/index.html", testsHub());
 posts.forEach((p) => write(p.url + "index.html", guidePage(p)));
 write("aptitude/index.html", aptitudeHub());
 APTITUDE.forEach((t, i) => write(`aptitude/${t.slug}/index.html`, aptitudePage(t, i)));
+write("aptitude/mock/index.html", aptitudeMockPage());
 write("projects/index.html", projectsHub());
 PROJECTS.forEach((pr) => write(`projects/${pr.slug}/index.html`, projectPage(pr)));
 write("about/index.html", aboutPage());
@@ -1147,7 +1203,7 @@ const urls = [["", latestGuide], ["guides/", latestGuide], ["practice-tests/", p
   ["privacy/", cfg.privacyUpdated || cfg.lastReviewed], ["terms/", cfg.lastReviewed],
   ["projects/", pageDate("projects/", cfg.lastReviewed)], ...PROJECTS.map((pr) => [`projects/${pr.slug}/`, pageDate("projects/", cfg.lastReviewed)]),
   ...posts.map((p) => [p.url, p.reviewed]),
-  ["aptitude/", pageDate("aptitude/", cfg.lastReviewed)], ...APTITUDE.map((t) => [`aptitude/${t.slug}/`, pageDate("aptitude/", cfg.lastReviewed)])];
+  ["aptitude/", pageDate("aptitude/", cfg.lastReviewed)], ["aptitude/mock/", pageDate("aptitude/", cfg.lastReviewed)], ...APTITUDE.map((t) => [`aptitude/${t.slug}/`, pageDate("aptitude/", cfg.lastReviewed)])];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, d]) => `  <url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod></url>`).join("\n")}
@@ -1164,4 +1220,4 @@ if (!new RegExp("n \\* " + TIMING.timedSecPerQ + "\\b").test(fs.readFileSync(pat
   nums.forEach((n) => { if (!h.includes(`>${n}<`) && !h.includes(`${n} full-length`) && !h.includes(`${n} questions`) && !h.includes(`${n} entries`)) throw new Error(`Stats mismatch: ${f} does not show ${n}`); });
 });
 
-console.log(`Built ${posts.length} guides + 6 pages + ${APTITUDE.length + 1} aptitude pages + 404 + sitemap (${urls.length} URLs). Practice questions: ${TOTAL_QS}.`);
+console.log(`Built ${posts.length} guides + 6 pages + ${APTITUDE.length + 2} aptitude pages + 404 + sitemap (${urls.length} URLs). Practice questions: ${TOTAL_QS}.`);
