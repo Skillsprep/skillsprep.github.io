@@ -253,7 +253,16 @@ Object.entries(cfg.related || {}).forEach(([k, arr]) => [k, ...arr].forEach((v) 
 Object.values(cfg.legacySlugs).forEach((v) => { if (!slugSet.has(v)) throw new Error("legacy -> missing " + v); });
 
 /* ---------------- layout ---------------- */
-function layout({ title, desc, path: pagePath, prefix, nav, body, ld = [], type = "website", robots = "index,follow", scripts = true, extraHead = "" }) {
+// Ads and tag manager. Left off pages where visitors type personal details.
+const THIRD_PARTY = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9455217122501464" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K5XP2442"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+`;
+function layout({ title, desc, path: pagePath, prefix, nav, body, ld = [], type = "website", robots = "index,follow", scripts = true, extraHead = "", thirdParty = true }) {
   const canonical = SITE + pagePath;
   const home = prefix || "./";
   const link = (p) => (prefix + p) || "./";
@@ -292,14 +301,7 @@ function layout({ title, desc, path: pagePath, prefix, nav, body, ld = [], type 
 <link rel="stylesheet" href="${link("css/style.css")}">
 <script>(function(){try{if(localStorage.getItem("skillprep:theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
 ${extraHead}${ld.map(jsonLd).join("\n")}
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9455217122501464" crossorigin="anonymous"></script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K5XP2442"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-</head>
+${thirdParty ? THIRD_PARTY : ""}</head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
@@ -317,6 +319,7 @@ ${extraHead}${ld.map(jsonLd).join("\n")}
         </div>
       </details>
       ${navItem("projects", "Projects", link("projects/"))}
+      ${navItem("resume", "Resume", link("resume-builder/"))}
       ${navItem("about", "About", link("about/"))}
       ${navItem("contact", "Contact", link("contact/"))}
     </nav>
@@ -349,6 +352,7 @@ ${body}
         <a href="${link("aptitude/")}">Aptitude practice</a>
         <a href="${link("practice-tests/#guide-quizzes")}">Short guide quizzes</a>
         <a href="${link("projects/")}">Hands-on projects</a>
+        <a href="${link("resume-builder/")}">Resume builder</a>
         ${typeof PROJECTS !== "undefined" ? PROJECTS.map((pr) => `<a href="${link("projects/" + pr.slug + "/")}">${esc(pr.title.replace(/^Project \d: /, ""))}</a>`).join("\n        ") : ""}
       </nav>
       <nav aria-labelledby="footAbout">
@@ -579,6 +583,7 @@ function homePage() {
         ${pathCard({ id: "aptitude", href: "aptitude/", icon: "Aptitude", title: "Placement aptitude", text: "Quantitative topics in practice or timed mode.", meta: `${APTITUDE.length} topics · ${APT_QS} questions`, action: "Start practising" })}
         ${pathCard({ href: "projects/", icon: "Power BI", title: "Hands-on projects", text: "Download data, finish the tasks and check the answer key.", meta: `${PROJECTS.length} projects`, action: "View projects" })}
     </ul>
+    <div class="card apt-mock-cta"><div><h3>Resume builder</h3><p class="muted">Write your resume, pick a template and save it as an A4 PDF. Your details stay in your browser.</p></div><a class="btn" href="resume-builder/">Build a resume</a></div>
   </div>
 </section>
 
@@ -925,7 +930,7 @@ function privacyPage() {
     <h2>What we collect</h2>
     <p>SkillPrep has no accounts and no newsletter sign-up, and we do not run our own analytics. We do show advertising through Google AdSense and use a few third-party services, all described below.</p>
     <h2>What stays on your device</h2>
-    <p>SkillPrep itself sets no cookies. It uses your browser's local storage to remember your practice-test scores, progress and bookmarks, your light or dark theme choice, and whether you dismissed the notice at the bottom of the page. This data stays on your device, is not sent to us, and you can clear it in your browser settings. The progress export and import buttons work entirely in your browser.</p>
+    <p>SkillPrep itself sets no cookies. It uses your browser's local storage to remember your practice-test scores, progress and bookmarks, your light or dark theme choice, and whether you dismissed the notice at the bottom of the page. If you use the resume builder, what you type is also stored there until you delete it; that page loads no advertising or tag manager scripts. This data stays on your device, is not sent to us, and you can clear it in your browser settings. The progress export and import buttons work entirely in your browser.</p>
     <h2>Advertising (Google AdSense)</h2>
     <p>SkillPrep shows ads served by Google AdSense. Google and its advertising partners may use cookies and similar technologies, and may collect information such as your IP address, browser details and the pages you visit, to serve and measure ads. Ads may be personalised or non-personalised. We do not receive this data and do not control which ads are shown.</p>
     <p>Visitors in the EEA, the UK and Switzerland: Google requires consent for personalised advertising there, collected through a consent management platform certified by Google. Where consent has not been given, only non-personalised or limited ads can be shown. Where Google's consent message is shown on this site, it lets you accept, reject or manage your choices, and the companies that may receive data are listed by Google in its <a href="https://support.google.com/adsense/answer/9012903" rel="noopener">ad technology partners</a> list. The notice at the bottom of our pages is informational only and is not a consent tool.</p>
@@ -1121,6 +1126,33 @@ for (const e of fs.existsSync(path.join(ROOT, "projects")) ? fs.readdirSync(path
 const crumbList = (...items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + u })) });
 const aptCount = APT_QS;
 
+function resumePage() {
+  const body = `${pageHero("Resume Builder", "Fill in your details, watch the page update, then print it or save it as a PDF. No sign-up, and nothing you type is uploaded.")}
+<div class="container resume-layout">
+  <p class="resume-jump"><a href="#resumeTools">See preview and download</a></p>
+  <div id="resumeForm" class="resume-form"><noscript><p class="card">The resume builder needs JavaScript.</p></noscript></div>
+  <div class="resume-side">
+    <div id="resumeTools" class="resume-tools"></div>
+    <p class="resume-status" id="resumeStatus" role="status">Your resume saves in this browser as you type.</p>
+    <div id="resumeSheet" class="resume-sheet" role="region" aria-label="Resume preview"></div>
+  </div>
+</div>
+<div class="container resume-notes">
+  <div class="card prose">
+    <h2>Saving as PDF</h2>
+    <p>Choose “Print or save as PDF”, then select “Save as PDF” as the printer. Set the paper size to A4 and turn off “Headers and footers” if your browser shows that option. The preview does not show page breaks, so check the print preview for length.</p>
+    <h2>Writing tips</h2>
+    <ul><li>Start each point with what you did, and add a result you can support, such as a number or an outcome.</li><li>Match your skills and wording to the job advert, using only what is true for you.</li><li>One page is usually enough for students and early careers.</li></ul>
+    <h2>Your privacy</h2>
+    <p>Your resume is stored only in this browser and is not sent to us. This page loads no advertising or tag manager scripts. On a shared computer, use “Delete my resume” when you finish. Clearing your browser data also removes it.</p>
+  </div>
+</div>
+<script src="../js/resume.js" defer></script>`;
+  return layout({ title: "Free Resume Builder, No Sign-up | SkillPrep", desc: "Build a resume in your browser: three templates, reorderable sections, live preview and A4 PDF through print. No sign-up and nothing is uploaded.", path: "resume-builder/", prefix: "../", nav: "resume", body, thirdParty: false,
+    extraHead: `<style>@page{size:A4;margin:14mm}@media print{html,body{background:#fff!important}.site-header,.site-footer,.page-hero,.resume-form,.resume-jump,.resume-tools,.resume-status,.resume-notes,.cookie-consent,.back-top,.skip-link{display:none!important}.container.resume-layout{display:block;max-width:none;margin:0;padding:0}.resume-side{position:static;max-height:none;overflow:visible}.resume-sheet{border:0;box-shadow:none;padding:0;min-height:0}}</style>\n`,
+    ld: [crumbList(["Home", ""], ["Resume builder", "resume-builder/"])] });
+}
+
 function aptitudeHub() {
   const body = `${pageHero("Placement Aptitude Practice", `Free quantitative aptitude practice for campus placements and entry-level tests: ${APTITUDE.length} topics, ${aptCount} explained questions, no sign-up.`)}
 <div class="container">
@@ -1188,6 +1220,7 @@ posts.forEach((p) => write(p.url + "index.html", guidePage(p)));
 write("aptitude/index.html", aptitudeHub());
 APTITUDE.forEach((t, i) => write(`aptitude/${t.slug}/index.html`, aptitudePage(t, i)));
 write("aptitude/mock/index.html", aptitudeMockPage());
+write("resume-builder/index.html", resumePage());
 write("projects/index.html", projectsHub());
 PROJECTS.forEach((pr) => write(`projects/${pr.slug}/index.html`, projectPage(pr)));
 write("about/index.html", aboutPage());
@@ -1203,7 +1236,7 @@ const urls = [["", latestGuide], ["guides/", latestGuide], ["practice-tests/", p
   ["privacy/", cfg.privacyUpdated || cfg.lastReviewed], ["terms/", cfg.lastReviewed],
   ["projects/", pageDate("projects/", cfg.lastReviewed)], ...PROJECTS.map((pr) => [`projects/${pr.slug}/`, pageDate("projects/", cfg.lastReviewed)]),
   ...posts.map((p) => [p.url, p.reviewed]),
-  ["aptitude/", pageDate("aptitude/", cfg.lastReviewed)], ["aptitude/mock/", pageDate("aptitude/", cfg.lastReviewed)], ...APTITUDE.map((t) => [`aptitude/${t.slug}/`, pageDate("aptitude/", cfg.lastReviewed)])];
+  ["aptitude/", pageDate("aptitude/", cfg.lastReviewed)], ["aptitude/mock/", pageDate("aptitude/", cfg.lastReviewed)], ["resume-builder/", pageDate("resume-builder/", cfg.lastReviewed)], ...APTITUDE.map((t) => [`aptitude/${t.slug}/`, pageDate("aptitude/", cfg.lastReviewed)])];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, d]) => `  <url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod></url>`).join("\n")}
@@ -1220,4 +1253,4 @@ if (!new RegExp("n \\* " + TIMING.timedSecPerQ + "\\b").test(fs.readFileSync(pat
   nums.forEach((n) => { if (!h.includes(`>${n}<`) && !h.includes(`${n} full-length`) && !h.includes(`${n} questions`) && !h.includes(`${n} entries`)) throw new Error(`Stats mismatch: ${f} does not show ${n}`); });
 });
 
-console.log(`Built ${posts.length} guides + 6 pages + ${APTITUDE.length + 2} aptitude pages + 404 + sitemap (${urls.length} URLs). Practice questions: ${TOTAL_QS}.`);
+console.log(`Built ${posts.length} guides + 7 pages + ${APTITUDE.length + 2} aptitude pages + 404 + sitemap (${urls.length} URLs). Practice questions: ${TOTAL_QS}.`);

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Resume Builder, No Sign-up | SkillPrep</title>
+<meta name="description" content="Build a resume in your browser: three templates, reorderable sections, live preview and A4 PDF through print. No sign-up and nothing is uploaded.">
+<link rel="canonical" href="https://skillsprep.github.io/resume-builder/">
+<meta name="google-site-verification" content="rOGMro0A_ltGwtwagVfnPJFPmn59apiGYOa0LKMT4n8">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0D1B2A">
+<meta property="og:site_name" content="SkillPrep">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Resume Builder, No Sign-up | SkillPrep">
+<meta property="og:description" content="Build a resume in your browser: three templates, reorderable sections, live preview and A4 PDF through print. No sign-up and nothing is uploaded.">
+<meta property="og:url" content="https://skillsprep.github.io/resume-builder/">
+<meta property="og:image" content="https://skillsprep.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Resume Builder, No Sign-up | SkillPrep">
+<meta name="twitter:description" content="Build a resume in your browser: three templates, reorderable sections, live preview and A4 PDF through print. No sign-up and nothing is uploaded.">
+<meta name="twitter:image" content="https://skillsprep.github.io/assets/og-image.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../css/style.css">
+<script>(function(){try{if(localStorage.getItem("skillprep:theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+<style>@page{size:A4;margin:14mm}@media print{html,body{background:#fff!important}.site-header,.site-footer,.page-hero,.resume-form,.resume-jump,.resume-tools,.resume-status,.resume-notes,.cookie-consent,.back-top,.skip-link{display:none!important}.container.resume-layout{display:block;max-width:none;margin:0;padding:0}.resume-side{position:static;max-height:none;overflow:visible}.resume-sheet{border:0;box-shadow:none;padding:0;min-height:0}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skillsprep.github.io/"},{"@type":"ListItem","position":2,"name":"Resume builder","item":"https://skillsprep.github.io/resume-builder/"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../" class="logo"><span class="mark" aria-hidden="true">S</span> SkillPrep</a>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="../" class="nav-home">Home</a>
+      <a href="../guides/">Study Guides</a>
+      <details class="nav-group">
+        <summary>Practice</summary>
+        <div class="nav-menu">
+          <a href="../practice-tests/"><b>Practice tests</b><span>Full-length assessments</span></a>
+          <a href="../aptitude/"><b>Aptitude</b><span>Placement topics, timed mode</span></a>
+          <a href="../practice-tests/#guide-quizzes"><b>Guide quizzes</b><span>Short checks with explanations</span></a>
+        </div>
+      </details>
+      <a href="../projects/">Projects</a>
+      <a href="../resume-builder/" aria-current="page">Resume</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <div class="header-tools">
+    <a class="icon-btn" href=".././#searchInput" aria-label="Search guides and topics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <button class="burger icon-btn" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="container"><h1>Resume Builder</h1><p>Fill in your details, watch the page update, then print it or save it as a PDF. No sign-up, and nothing you type is uploaded.</p></div></section>
+<div class="container resume-layout">
+  <p class="resume-jump"><a href="#resumeTools">See preview and download</a></p>
+  <div id="resumeForm" class="resume-form"><noscript><p class="card">The resume builder needs JavaScript.</p></noscript></div>
+  <div class="resume-side">
+    <div id="resumeTools" class="resume-tools"></div>
+    <p class="resume-status" id="resumeStatus" role="status">Your resume saves in this browser as you type.</p>
+    <div id="resumeSheet" class="resume-sheet" role="region" aria-label="Resume preview"></div>
+  </div>
+</div>
+<div class="container resume-notes">
+  <div class="card prose">
+    <h2>Saving as PDF</h2>
+    <p>Choose “Print or save as PDF”, then select “Save as PDF” as the printer. Set the paper size to A4 and turn off “Headers and footers” if your browser shows that option. The preview does not show page breaks, so check the print preview for length.</p>
+    <h2>Writing tips</h2>
+    <ul><li>Start each point with what you did, and add a result you can support, such as a number or an outcome.</li><li>Match your skills and wording to the job advert, using only what is true for you.</li><li>One page is usually enough for students and early careers.</li></ul>
+    <h2>Your privacy</h2>
+    <p>Your resume is stored only in this browser and is not sent to us. This page loads no advertising or tag manager scripts. On a shared computer, use “Delete my resume” when you finish. Clearing your browser data also removes it.</p>
+  </div>
+</div>
+<script src="../js/resume.js" defer></script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="foot-intro">
+        <h2 class="foot-h">SkillPrep</h2>
+        <p class="foot-about">Free, concept-first study guides and unofficial practice tests for everyday work skills. Learn the "why" behind every answer.</p>
+      </div>
+      <nav aria-labelledby="footLearn">
+        <h2 class="foot-h" id="footLearn">Learning resources</h2>
+        <a href=".././#guides">All learning resources</a>
+        <a href="../guides/">Study guides by subject</a>
+        <a href="../guides/excel-study-guide/">Excel Study Guide</a>
+        <a href="../guides/python-study-guide/">Python Fundamentals</a>
+        <a href="../guides/advanced-python-study-guide/">Advanced Python Study Guide</a>
+      </nav>
+      <nav aria-labelledby="footPractice">
+        <h2 class="foot-h" id="footPractice">Practice &amp; projects</h2>
+        <a href="../practice-tests/">Practice tests</a>
+        <a href="../aptitude/">Aptitude practice</a>
+        <a href="../practice-tests/#guide-quizzes">Short guide quizzes</a>
+        <a href="../projects/">Hands-on projects</a>
+        <a href="../resume-builder/">Resume builder</a>
+        <a href="../projects/sales-cleanup-excel-sheets/">Clean and Analyse a Messy Sales File</a>
+        <a href="../projects/shop-sql-queries/">Answer Business Questions with SQL</a>
+        <a href="../projects/power-bi-sales-model/">Build a Star Schema and DAX Measures in Power BI</a>
+      </nav>
+      <nav aria-labelledby="footAbout">
+        <h2 class="foot-h" id="footAbout">About &amp; policies</h2>
+        <a href="../about/">About</a>
+        <a href="../contact/">Contact</a>
+        <a href="../privacy/">Privacy policy</a>
+        <a href="../terms/">Terms of use</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SkillPrep. All rights reserved.</span>
+      <span>Independent educational site. Not affiliated with LinkedIn, Microsoft or any other vendor; product names are trademarks of their owners.</span>
+    </div>
+  </div>
+</footer>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+<div id="cookieConsent" class="cookie-consent" role="region" aria-label="Cookie and advertising notice" hidden>
+  <div class="cookie-inner">
+    <p>SkillPrep stores your quiz progress, theme choice and this notice in your browser's local storage, and sets no cookies of its own. Ads are served by Google AdSense, which may use cookies<span class="ck-more">; where the law requires it, Google shows its own consent choices</span>. See our <a href="../privacy/">Privacy Policy</a>.</p>
+    <div class="cookie-actions">
+      <button id="cookieAccept" class="btn">OK</button>
+    </div>
+  </div>
+</div>
+<script src="../js/site.js" defer></script>
+</body>
+</html>
