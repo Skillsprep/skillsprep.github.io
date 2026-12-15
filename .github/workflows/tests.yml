@@ -1,0 +1,34 @@
+name: Tests
+
+# Runs on every pull request and every push to main. A failing step marks the check as failed,
+# so a pull request cannot pass with broken content, SEO, accessibility or answer keys.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the site
+        run: node tools/build.js
+      - name: Generated pages must be committed
+        # The site is served straight from the repository, so the built HTML has to match the sources.
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "Run 'node tools/build.js' and commit the result. These files differ:"
+            git status --porcelain
+            exit 1
+          fi
+      - name: Run all tests
+        run: node tools/test.js

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15 (tests and README)
+- Added `.github/workflows/tests.yml`: on every pull request and push to `main` it builds the site, fails if the committed pages differ from the build, and runs `node tools/test.js`.
+- Added a root `README.md` (layout, commands, pull request checks, privacy rule for pages where visitors type personal details).
+
 ## 2026-12-15
 - Added the ATS resume checker at `/ats-checker/`: paste resume text and an optional job description to get keyword match, missing keywords, section and heading checks, contact checks, vague-wording flags and prioritised suggestions. It is an ATS-readiness and quality check, not a simulation of any employer's system, and it shows no single hiring-style score.
 - The analysis runs in the browser (`js/ats.js`). It makes no network requests, stores nothing, and the page loads no AdSense or tag manager scripts, as on the resume builder.
