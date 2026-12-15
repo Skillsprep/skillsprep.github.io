@@ -268,7 +268,7 @@ function layout({ title, desc, path: pagePath, prefix, nav, body, ld = [], type 
   const link = (p) => (prefix + p) || "./";
   // "section" marks the parent of the current page (for example Guides while reading a guide).
   const navItem = (key, label, href, cls = "") => `<a href="${href}"${nav === key ? ' aria-current="page"' : nav === key + ":section" ? ' aria-current="true"' : ""}${cls ? ` class="${cls}"` : ""}>${label}</a>`;
-  const inPractice = nav === "tests" || nav === "aptitude";
+  const inPractice = nav === "tests" || nav === "aptitude" || nav === "typing";
   const inResume = nav === "resume" || nav === "ats";
   const popular = posts.slice(0, 3);
   return `<!DOCTYPE html>
@@ -316,6 +316,7 @@ ${thirdParty ? THIRD_PARTY : ""}</head>
         <div class="nav-menu">
           ${navItem("tests", "<b>Practice tests</b><span>Full-length assessments</span>", link("practice-tests/"))}
           ${navItem("aptitude", "<b>Aptitude</b><span>Placement topics, timed mode</span>", link("aptitude/"))}
+          ${navItem("typing", "<b>Typing test</b><span>30 seconds to 5 minutes, WPM</span>", link("typing-test/"))}
           <a href="${link("practice-tests/#guide-quizzes")}"><b>Guide quizzes</b><span>Short checks with explanations</span></a>
         </div>
       </details>
@@ -357,6 +358,7 @@ ${body}
         <h2 class="foot-h" id="footPractice">Practice &amp; projects</h2>
         <a href="${link("practice-tests/")}">Practice tests</a>
         <a href="${link("aptitude/")}">Aptitude practice</a>
+        <a href="${link("typing-test/")}">Typing speed test</a>
         <a href="${link("practice-tests/#guide-quizzes")}">Short guide quizzes</a>
         <a href="${link("projects/")}">Hands-on projects</a>
         <a href="${link("resume-builder/")}">Resume builder</a>
@@ -593,6 +595,7 @@ function homePage() {
     </ul>
     <div class="card apt-mock-cta"><div><h3>Resume builder</h3><p class="muted">Write your resume, pick a template and save it as an A4 PDF. Your details stay in your browser.</p></div><a class="btn" href="resume-builder/">Build a resume</a></div>
     <div class="card apt-mock-cta"><div><h3>ATS resume checker</h3><p class="muted">Paste your resume and a job description to see missing keywords, section problems and vague wording. It runs in your browser.</p></div><a class="btn" href="ats-checker/">Check your resume</a></div>
+    <div class="card apt-mock-cta"><div><h3>Typing speed test</h3><p class="muted">Test your speed and accuracy for 30 seconds up to 5 minutes. Results stay in your browser.</p></div><a class="btn" href="typing-test/">Test your typing</a></div>
   </div>
 </section>
 
@@ -939,7 +942,7 @@ function privacyPage() {
     <h2>What we collect</h2>
     <p>SkillPrep has no accounts and no newsletter sign-up, and we do not run our own analytics. We do show advertising through Google AdSense and use a few third-party services, all described below.</p>
     <h2>What stays on your device</h2>
-    <p>SkillPrep itself sets no cookies. It uses your browser's local storage to remember your practice-test scores, progress and bookmarks, your light or dark theme choice, and whether you dismissed the notice at the bottom of the page. If you use the resume builder, what you type is also stored there until you delete it; that page loads no advertising or tag manager scripts. The ATS resume checker analyses the text you paste inside your browser, does not save it and loads no advertising or tag manager scripts either. This data stays on your device, is not sent to us, and you can clear it in your browser settings. The progress export and import buttons work entirely in your browser.</p>
+    <p>SkillPrep itself sets no cookies. It uses your browser's local storage to remember your practice-test scores, progress and bookmarks, your light or dark theme choice, and whether you dismissed the notice at the bottom of the page. If you use the resume builder, what you type is also stored there until you delete it; that page loads no advertising or tag manager scripts. The ATS resume checker analyses the text you paste inside your browser, does not save it and loads no advertising or tag manager scripts either. The typing speed test saves your last length and difficulty and up to 50 recent results (date, speed and accuracy, never the text you typed) in your browser, has a delete button, and loads no advertising or tag manager scripts. This data stays on your device, is not sent to us, and you can clear it in your browser settings. The progress export and import buttons work entirely in your browser.</p>
     <h2>Advertising (Google AdSense)</h2>
     <p>SkillPrep shows ads served by Google AdSense. Google and its advertising partners may use cookies and similar technologies, and may collect information such as your IP address, browser details and the pages you visit, to serve and measure ads. Ads may be personalised or non-personalised. We do not receive this data and do not control which ads are shown.</p>
     <p>Visitors in the EEA, the UK and Switzerland: Google requires consent for personalised advertising there, collected through a consent management platform certified by Google. Where consent has not been given, only non-personalised or limited ads can be shown. Where Google's consent message is shown on this site, it lets you accept, reject or manage your choices, and the companies that may receive data are listed by Google in its <a href="https://support.google.com/adsense/answer/9012903" rel="noopener">ad technology partners</a> list. The notice at the bottom of our pages is informational only and is not a consent tool.</p>
@@ -1210,6 +1213,49 @@ function atsPage() {
     ld: [crumbList(["Home", ""], ["ATS checker", "ats-checker/"])] });
 }
 
+function typingPage() {
+  const faq = [
+    ["How is words per minute worked out?", "Only correct characters count. The number of correct characters is divided by 5, the usual length of one word in typing tests, and then by the minutes used. A mistake you fix with Backspace before moving on does not count against you."],
+    ["Why does the timer wait for my first key?", "So you can read the text and settle your hands first. The clock starts when you type your first character and stops when time runs out or you reach the end of the text."],
+    ["Which length should I choose?", "Thirty and 60 seconds show your quick speed. Three and 5 minutes show the pace you can keep, which is closer to real work. Accuracy matters as much as speed, so aim for 95% or more before you push the speed."],
+    ["Is a typing test part of placements?", "Some employers test typing for data entry and support roles. Test formats and pass marks vary by employer, so check the instructions you receive rather than relying on any single number."],
+    ["Does it work on a phone?", "Yes, but speed on a touch keyboard is not comparable with a full keyboard. For a meaningful result, use a physical keyboard."],
+    ["What is saved in my browser?", "Your last chosen length and difficulty and your latest 50 results: date, length, difficulty, speed and accuracy. The text you type is not saved. Use “Delete my history” on the results screen to remove it."]
+  ];
+  const body = `${pageHero("Typing Speed Test", "Measure your typing speed and accuracy in 30 seconds, 60 seconds, 3 minutes or 5 minutes. Free, with no sign-up.")}
+<div class="container tt-wrap">
+  <div class="card tt-app" id="typingApp"><noscript><p>The typing test needs JavaScript. The tips below work without it.</p></noscript></div>
+  <div class="card prose">
+    <h2>How the test works</h2>
+    <ol>
+      <li>Choose a length: 30 seconds, 60 seconds, 3 minutes or 5 minutes.</li>
+      <li>Choose a difficulty: easy (simple lowercase words), medium (sentences with capitals and punctuation) or hard (numbers, symbols and code-like text).</li>
+      <li>Press Start, then type the text shown. The timer begins with your first key.</li>
+      <li>At the end you see words per minute, accuracy, and the correct and incorrect characters.</li>
+    </ol>
+    <p>The text is original and is shuffled each time, so you will not get the same passage twice in a row.</p>
+    <h2>Tips for better results</h2>
+    <ul>
+      <li>Sit upright, keep your wrists level and rest your fingers on the home row (A S D F and J K L ;).</li>
+      <li>Look at the text, not the keys. Slow down until you make few mistakes, then build speed.</li>
+      <li>Short daily practice beats one long session. Ten minutes a day is a good start.</li>
+      <li>Do not stop to fix every mistake in the middle of a word, and do not rush to catch up after one.</li>
+    </ul>
+    <h2>Your privacy</h2>
+    <p>The test runs in your browser and uploads nothing. It saves your settings and recent results on this device only. This page loads no advertising or tag manager scripts, so nothing pops up or moves while you type.</p>
+    <h2>More practice</h2>
+    <ul><li><a href="../aptitude/">Aptitude practice</a> for placement tests.</li><li><a href="../resume-builder/">Resume builder</a> and the <a href="../ats-checker/">ATS resume checker</a>.</li></ul>
+  </div>
+  <div class="faq-list">
+    <h2 class="section-title">Questions about the typing test</h2>
+    ${faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join("\n    ")}
+  </div>
+</div>
+<script src="../js/typing.js" defer></script>`;
+  return layout({ title: "Free Typing Speed Test: WPM and Accuracy | SkillPrep", desc: "Free typing speed test with 30-second, 60-second, 3-minute and 5-minute options, three difficulty levels, WPM and accuracy. No sign-up.", path: "typing-test/", prefix: "../", nav: "typing", body, thirdParty: false,
+    ld: [crumbList(["Home", ""], ["Typing test", "typing-test/"])] });
+}
+
 function aptitudeHub() {
   const body = `${pageHero("Placement Aptitude Practice", `Free quantitative aptitude practice for campus placements and entry-level tests: ${APTITUDE.length} topics, ${aptCount} explained questions, no sign-up.`)}
 <div class="container">
@@ -1279,6 +1325,7 @@ APTITUDE.forEach((t, i) => write(`aptitude/${t.slug}/index.html`, aptitudePage(t
 write("aptitude/mock/index.html", aptitudeMockPage());
 write("resume-builder/index.html", resumePage());
 write("ats-checker/index.html", atsPage());
+write("typing-test/index.html", typingPage());
 write("projects/index.html", projectsHub());
 PROJECTS.forEach((pr) => write(`projects/${pr.slug}/index.html`, projectPage(pr)));
 write("about/index.html", aboutPage());
@@ -1294,7 +1341,7 @@ const urls = [["", latestGuide], ["guides/", latestGuide], ["practice-tests/", p
   ["privacy/", cfg.privacyUpdated || cfg.lastReviewed], ["terms/", cfg.lastReviewed],
   ["projects/", pageDate("projects/", cfg.lastReviewed)], ...PROJECTS.map((pr) => [`projects/${pr.slug}/`, pageDate("projects/", cfg.lastReviewed)]),
   ...posts.map((p) => [p.url, p.reviewed]),
-  ["aptitude/", pageDate("aptitude/", cfg.lastReviewed)], ["aptitude/mock/", pageDate("aptitude/", cfg.lastReviewed)], ["resume-builder/", pageDate("resume-builder/", cfg.lastReviewed)], ["ats-checker/", pageDate("ats-checker/", cfg.lastReviewed)], ...APTITUDE.map((t) => [`aptitude/${t.slug}/`, pageDate("aptitude/", cfg.lastReviewed)])];
+  ["aptitude/", pageDate("aptitude/", cfg.lastReviewed)], ["aptitude/mock/", pageDate("aptitude/", cfg.lastReviewed)], ["resume-builder/", pageDate("resume-builder/", cfg.lastReviewed)], ["ats-checker/", pageDate("ats-checker/", cfg.lastReviewed)], ["typing-test/", pageDate("typing-test/", cfg.lastReviewed)], ...APTITUDE.map((t) => [`aptitude/${t.slug}/`, pageDate("aptitude/", cfg.lastReviewed)])];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, d]) => `  <url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod></url>`).join("\n")}
@@ -1311,4 +1358,4 @@ if (!new RegExp("n \\* " + TIMING.timedSecPerQ + "\\b").test(fs.readFileSync(pat
   nums.forEach((n) => { if (!h.includes(`>${n}<`) && !h.includes(`${n} full-length`) && !h.includes(`${n} questions`) && !h.includes(`${n} entries`)) throw new Error(`Stats mismatch: ${f} does not show ${n}`); });
 });
 
-console.log(`Built ${posts.length} guides + 8 pages + ${APTITUDE.length + 2} aptitude pages + 404 + sitemap (${urls.length} URLs). Practice questions: ${TOTAL_QS}.`);
+console.log(`Built ${posts.length} guides + 9 pages + ${APTITUDE.length + 2} aptitude pages + 404 + sitemap (${urls.length} URLs). Practice questions: ${TOTAL_QS}.`);

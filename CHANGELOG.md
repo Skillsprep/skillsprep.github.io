@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-15 (typing test)
+- Added the typing speed test at `/typing-test/`: 30 second, 60 second, 3 minute and 5 minute tests, easy, medium and hard text (90 original passages), live timer, WPM, accuracy, correct and incorrect characters, a results screen and local history.
+- Speed counts correct characters only, at 5 characters per word. The timer starts on the first key. Pasting is disabled.
+- Saved in the browser only (`sp-typing:v1`): last settings and up to 50 results, never the typed text. Stored data is validated on load, and there is a "Delete my history" button.
+- The page loads no AdSense or tag manager scripts, so nothing can pop up or shift the text during a timed test.
+- Added `tools/test_typing.js` (hand-computed scoring, passage rules, history validation, no network or unexpected storage), run by `tools/test.js`.
+- Added "Typing test" to the Practice menu, footer, homepage, sitemap and privacy policy.
+
 ## 2026-12-15 (tests and README)
 - Added `.github/workflows/tests.yml`: on every pull request and push to `main` it builds the site, fails if the committed pages differ from the build, and runs `node tools/test.js`.
 - Added a root `README.md` (layout, commands, pull request checks, privacy rule for pages where visitors type personal details).
