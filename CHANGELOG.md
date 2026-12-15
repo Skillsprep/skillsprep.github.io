@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15
+- Added the ATS resume checker at `/ats-checker/`: paste resume text and an optional job description to get keyword match, missing keywords, section and heading checks, contact checks, vague-wording flags and prioritised suggestions. It is an ATS-readiness and quality check, not a simulation of any employer's system, and it shows no single hiring-style score.
+- The analysis runs in the browser (`js/ats.js`). It makes no network requests, stores nothing, and the page loads no AdSense or tag manager scripts, as on the resume builder.
+- Added `tools/test_ats.js` (hand-computed expectations, edge cases, and a check that the script uses no network, storage or HTML insertion), run by `tools/test.js`.
+- Header: "Resume" is now a menu with the resume builder and the ATS checker. Added footer link, homepage card, sitemap entry and a privacy policy sentence.
+
 ## 2026-12-10
 - Added placement aptitude practice at `/aptitude/`: 10 topics, 100 questions, practice and timed modes, mark for review, results review and retake.
 - Added `tools/test_aptitude.js` (independent answer check), run by `tools/test.js`.

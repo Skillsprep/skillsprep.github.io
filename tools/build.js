@@ -269,6 +269,7 @@ function layout({ title, desc, path: pagePath, prefix, nav, body, ld = [], type 
   // "section" marks the parent of the current page (for example Guides while reading a guide).
   const navItem = (key, label, href, cls = "") => `<a href="${href}"${nav === key ? ' aria-current="page"' : nav === key + ":section" ? ' aria-current="true"' : ""}${cls ? ` class="${cls}"` : ""}>${label}</a>`;
   const inPractice = nav === "tests" || nav === "aptitude";
+  const inResume = nav === "resume" || nav === "ats";
   const popular = posts.slice(0, 3);
   return `<!DOCTYPE html>
 <html lang="en">
@@ -319,7 +320,13 @@ ${thirdParty ? THIRD_PARTY : ""}</head>
         </div>
       </details>
       ${navItem("projects", "Projects", link("projects/"))}
-      ${navItem("resume", "Resume", link("resume-builder/"))}
+      <details class="nav-group${inResume ? " is-current" : ""}">
+        <summary>Resume</summary>
+        <div class="nav-menu">
+          ${navItem("resume", "<b>Resume builder</b><span>Templates, A4 PDF, saved on your device</span>", link("resume-builder/"))}
+          ${navItem("ats", "<b>ATS checker</b><span>Keywords, sections and wording</span>", link("ats-checker/"))}
+        </div>
+      </details>
       ${navItem("about", "About", link("about/"))}
       ${navItem("contact", "Contact", link("contact/"))}
     </nav>
@@ -353,6 +360,7 @@ ${body}
         <a href="${link("practice-tests/#guide-quizzes")}">Short guide quizzes</a>
         <a href="${link("projects/")}">Hands-on projects</a>
         <a href="${link("resume-builder/")}">Resume builder</a>
+        <a href="${link("ats-checker/")}">ATS resume checker</a>
         ${typeof PROJECTS !== "undefined" ? PROJECTS.map((pr) => `<a href="${link("projects/" + pr.slug + "/")}">${esc(pr.title.replace(/^Project \d: /, ""))}</a>`).join("\n        ") : ""}
       </nav>
       <nav aria-labelledby="footAbout">
@@ -584,6 +592,7 @@ function homePage() {
         ${pathCard({ href: "projects/", icon: "Power BI", title: "Hands-on projects", text: "Download data, finish the tasks and check the answer key.", meta: `${PROJECTS.length} projects`, action: "View projects" })}
     </ul>
     <div class="card apt-mock-cta"><div><h3>Resume builder</h3><p class="muted">Write your resume, pick a template and save it as an A4 PDF. Your details stay in your browser.</p></div><a class="btn" href="resume-builder/">Build a resume</a></div>
+    <div class="card apt-mock-cta"><div><h3>ATS resume checker</h3><p class="muted">Paste your resume and a job description to see missing keywords, section problems and vague wording. It runs in your browser.</p></div><a class="btn" href="ats-checker/">Check your resume</a></div>
   </div>
 </section>
 
@@ -930,7 +939,7 @@ function privacyPage() {
     <h2>What we collect</h2>
     <p>SkillPrep has no accounts and no newsletter sign-up, and we do not run our own analytics. We do show advertising through Google AdSense and use a few third-party services, all described below.</p>
     <h2>What stays on your device</h2>
-    <p>SkillPrep itself sets no cookies. It uses your browser's local storage to remember your practice-test scores, progress and bookmarks, your light or dark theme choice, and whether you dismissed the notice at the bottom of the page. If you use the resume builder, what you type is also stored there until you delete it; that page loads no advertising or tag manager scripts. This data stays on your device, is not sent to us, and you can clear it in your browser settings. The progress export and import buttons work entirely in your browser.</p>
+    <p>SkillPrep itself sets no cookies. It uses your browser's local storage to remember your practice-test scores, progress and bookmarks, your light or dark theme choice, and whether you dismissed the notice at the bottom of the page. If you use the resume builder, what you type is also stored there until you delete it; that page loads no advertising or tag manager scripts. The ATS resume checker analyses the text you paste inside your browser, does not save it and loads no advertising or tag manager scripts either. This data stays on your device, is not sent to us, and you can clear it in your browser settings. The progress export and import buttons work entirely in your browser.</p>
     <h2>Advertising (Google AdSense)</h2>
     <p>SkillPrep shows ads served by Google AdSense. Google and its advertising partners may use cookies and similar technologies, and may collect information such as your IP address, browser details and the pages you visit, to serve and measure ads. Ads may be personalised or non-personalised. We do not receive this data and do not control which ads are shown.</p>
     <p>Visitors in the EEA, the UK and Switzerland: Google requires consent for personalised advertising there, collected through a consent management platform certified by Google. Where consent has not been given, only non-personalised or limited ads can be shown. Where Google's consent message is shown on this site, it lets you accept, reject or manage your choices, and the companies that may receive data are listed by Google in its <a href="https://support.google.com/adsense/answer/9012903" rel="noopener">ad technology partners</a> list. The notice at the bottom of our pages is informational only and is not a consent tool.</p>
@@ -1153,6 +1162,54 @@ function resumePage() {
     ld: [crumbList(["Home", ""], ["Resume builder", "resume-builder/"])] });
 }
 
+function atsPage() {
+  const faq = [
+    ["Is this the same as the system an employer uses?", "No. Employers use different applicant tracking systems, and their settings are private. This tool checks the text you paste against common good practice and against the words in a job description. It cannot tell you how any employer's software will read or rank your resume."],
+    ["What does the keyword match percentage mean?", "It is the share of keywords found in the job description that also appear in your resume text. It helps you spot wording you may have left out. It does not predict whether you will get an interview, and a higher number is not always better."],
+    ["Should I add every missing keyword?", "No. Add a keyword only where it honestly describes something you have done or know. Listing skills you do not have can fail you in a technical round and can count against you if it is found later."],
+    ["Why does it check headings?", "Many tools and recruiters look for familiar section names such as Education, Skills and Projects. Creative names such as “My Journey” can be missed, so plain names are the safer choice."],
+    ["Can it read my PDF or Word file?", "Not at the moment. Copy the text from your file and paste it in. If text pasted from a PDF comes out jumbled, the file may be hard for other software to read too, so it is worth checking."],
+    ["Is my resume uploaded or saved?", "No. The analysis runs in your browser. The text is not sent anywhere and is not saved, so closing or reloading the page clears it."]
+  ];
+  const body = `${pageHero("ATS Resume Checker", "Check your resume text against a job description. See missing keywords, section and heading problems and vague wording, all in your browser.")}
+<div class="container ats-wrap">
+  <p class="ats-note">An ATS-readiness and resume quality check, not a copy of any employer’s system. The results are guidance and do not predict whether you will be shortlisted.</p>
+  <div class="card ats-app" id="atsApp"><noscript><p>The checker needs JavaScript. The tips below work without it.</p></noscript></div>
+  <div class="card prose">
+    <h2>How to use it</h2>
+    <ol>
+      <li>Copy the text of your resume and paste it into the first box.</li>
+      <li>Optional: paste the job advert into the second box to compare keywords.</li>
+      <li>Press “Check my resume”, start with “What to improve first” and edit your resume file. Run it again to see the change.</li>
+    </ol>
+    <p>Not sure what to expect? Press “Load sample” to try an invented example.</p>
+    <h2>What it checks</h2>
+    <ul>
+      <li><b>Keywords:</b> skills and repeated terms from the job description, and whether your resume contains them. Common spelling variants such as JS and JavaScript are treated as the same.</li>
+      <li><b>Sections and headings:</b> whether Education, Skills, Experience or Projects, and a summary are present under recognisable names.</li>
+      <li><b>Contact details:</b> email, phone and a LinkedIn or GitHub link.</li>
+      <li><b>Wording:</b> duty-style phrases such as “responsible for”, claims without proof such as “team player”, and vague words such as “various”.</li>
+      <li><b>Basics:</b> length, years and dates, bullet points that contain numbers, and first-person wording.</li>
+    </ul>
+    <h2>What it cannot check</h2>
+    <p>It sees only the text you paste. It cannot see your layout, fonts, columns, tables, images or the order in which software reads them. Its keyword list is built from the job description and a built-in list of common skills that leans towards IT roles, so for other fields it relies on words the advert repeats.</p>
+    <h2>Formatting that can cause trouble</h2>
+    <p>Some systems read multi-column layouts, tables, text boxes, icons and text inside headers or footers in a jumbled order or miss them. A single column, standard fonts, plain section headings and text you can select are the safest choices. Save as a PDF made from a text document, not a picture of one, unless the employer asks for a Word file.</p>
+    <h2>Your privacy</h2>
+    <p>The text you paste is analysed in your browser and is not uploaded or saved. This page loads no advertising or tag manager scripts. Clear the boxes with “Clear” or reload the page when you finish, especially on a shared computer.</p>
+    <h2>Next steps</h2>
+    <ul><li><a href="../resume-builder/">Resume builder</a>: write your resume and save it as an A4 PDF.</li><li><a href="../aptitude/">Aptitude practice</a>: prepare for the test round that often comes after shortlisting.</li></ul>
+  </div>
+  <div class="faq-list">
+    <h2 class="section-title">Questions about the checker</h2>
+    ${faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join("\n    ")}
+  </div>
+</div>
+<script src="../js/ats.js" defer></script>`;
+  return layout({ title: "Free ATS Resume Checker, Private | SkillPrep", desc: "Compare your resume with a job description in your browser: keyword match, missing sections and headings, and vague wording. Nothing is uploaded or saved.", path: "ats-checker/", prefix: "../", nav: "ats", body, thirdParty: false,
+    ld: [crumbList(["Home", ""], ["ATS checker", "ats-checker/"])] });
+}
+
 function aptitudeHub() {
   const body = `${pageHero("Placement Aptitude Practice", `Free quantitative aptitude practice for campus placements and entry-level tests: ${APTITUDE.length} topics, ${aptCount} explained questions, no sign-up.`)}
 <div class="container">
@@ -1221,6 +1278,7 @@ write("aptitude/index.html", aptitudeHub());
 APTITUDE.forEach((t, i) => write(`aptitude/${t.slug}/index.html`, aptitudePage(t, i)));
 write("aptitude/mock/index.html", aptitudeMockPage());
 write("resume-builder/index.html", resumePage());
+write("ats-checker/index.html", atsPage());
 write("projects/index.html", projectsHub());
 PROJECTS.forEach((pr) => write(`projects/${pr.slug}/index.html`, projectPage(pr)));
 write("about/index.html", aboutPage());
@@ -1236,7 +1294,7 @@ const urls = [["", latestGuide], ["guides/", latestGuide], ["practice-tests/", p
   ["privacy/", cfg.privacyUpdated || cfg.lastReviewed], ["terms/", cfg.lastReviewed],
   ["projects/", pageDate("projects/", cfg.lastReviewed)], ...PROJECTS.map((pr) => [`projects/${pr.slug}/`, pageDate("projects/", cfg.lastReviewed)]),
   ...posts.map((p) => [p.url, p.reviewed]),
-  ["aptitude/", pageDate("aptitude/", cfg.lastReviewed)], ["aptitude/mock/", pageDate("aptitude/", cfg.lastReviewed)], ["resume-builder/", pageDate("resume-builder/", cfg.lastReviewed)], ...APTITUDE.map((t) => [`aptitude/${t.slug}/`, pageDate("aptitude/", cfg.lastReviewed)])];
+  ["aptitude/", pageDate("aptitude/", cfg.lastReviewed)], ["aptitude/mock/", pageDate("aptitude/", cfg.lastReviewed)], ["resume-builder/", pageDate("resume-builder/", cfg.lastReviewed)], ["ats-checker/", pageDate("ats-checker/", cfg.lastReviewed)], ...APTITUDE.map((t) => [`aptitude/${t.slug}/`, pageDate("aptitude/", cfg.lastReviewed)])];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, d]) => `  <url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod></url>`).join("\n")}
@@ -1253,4 +1311,4 @@ if (!new RegExp("n \\* " + TIMING.timedSecPerQ + "\\b").test(fs.readFileSync(pat
   nums.forEach((n) => { if (!h.includes(`>${n}<`) && !h.includes(`${n} full-length`) && !h.includes(`${n} questions`) && !h.includes(`${n} entries`)) throw new Error(`Stats mismatch: ${f} does not show ${n}`); });
 });
 
-console.log(`Built ${posts.length} guides + 7 pages + ${APTITUDE.length + 2} aptitude pages + 404 + sitemap (${urls.length} URLs). Practice questions: ${TOTAL_QS}.`);
+console.log(`Built ${posts.length} guides + 8 pages + ${APTITUDE.length + 2} aptitude pages + 404 + sitemap (${urls.length} URLs). Practice questions: ${TOTAL_QS}.`);

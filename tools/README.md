@@ -17,3 +17,7 @@ Questions live in `tools/content/aptitude.json` (`answer` is the index of the co
 ## Practice projects data
 
 `python3 tools/make_data.py` regenerates `projects/data/` (CSV files, `shop.sql`, `answers.json`) from a fixed seed; it needs only the Python standard library. The project pages read `answers.json` at build time, and `node tools/test.js` recomputes every expected value independently and runs the SQL answers in SQLite. After changing the generator, run it, then `node tools/build.js` and `node tools/test.js`.
+
+## ATS resume checker
+
+The analysis is in `js/ats.js` (plain functions, also loaded by `node tools/test_ats.js`). To change what it flags, edit the `WEAK` phrase list, the `HEADINGS` names, `SKILL_LIST` (known skills) or `GENERIC` (words ignored when reading a job description). Add a test with a hand-worked expected value for each change. The page loads no ad or tag manager scripts because visitors paste their whole resume into it.
