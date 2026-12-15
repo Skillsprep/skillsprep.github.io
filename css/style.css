@@ -1153,3 +1153,50 @@ summary:hover { color: var(--teal-text); }
   .resume-jump { display: block; margin: 0; }
   #resumeTools { scroll-margin-top: 76px; }
 }
+
+/* ===== ATS resume checker ===== */
+.ats-wrap { padding-top: var(--space-6); padding-bottom: var(--space-6); }
+.ats-wrap > .card, .ats-wrap > .faq-list { margin-top: var(--space-5); }
+.ats-note { font-size: var(--text-sm); color: var(--muted); margin: 0 0 var(--space-3); }
+.ats-inputs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); }
+.ats-inputs .rf textarea { min-height: 220px; line-height: 1.5; }
+.ats-hint { font-size: var(--text-sm); color: var(--muted); font-weight: 400; margin: 4px 0 0; }
+.ats-count { display: block; font-size: var(--text-xs); color: var(--muted); font-weight: 400; margin-top: 2px; }
+.ats-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+.ats-out { margin-top: var(--space-5); }
+.ats-out:empty { display: none; }
+.ats-result-title { color: var(--navy); font-size: var(--text-xl); margin-bottom: var(--space-3); scroll-margin-top: 84px; }
+.ats-result-title:focus { outline: none; }
+.ats-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.ats-stat-label { font-size: var(--text-sm); font-weight: 600; color: var(--muted); }
+.ats-stat-num { font-size: var(--text-xl); font-weight: 800; color: var(--navy); line-height: 1.2; margin: 2px 0; }
+.ats-stat-note { font-size: var(--text-sm); color: var(--body); }
+.ats-block { margin-top: var(--space-4); }
+.ats-block h3 { color: var(--navy); margin-bottom: var(--space-3); }
+.ats-block h4 { color: var(--navy); font-size: var(--text-md); margin: var(--space-4) 0 var(--space-2); }
+.ats-block ol { padding-left: 1.25rem; }
+.ats-block li + li { margin-top: var(--space-2); }
+.ats-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; }
+.ats-tags .ats-tag { margin: 0; padding: 3px 12px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--navy-tint); color: var(--ink); font-size: var(--text-sm); }
+.ats-checks, .ats-weak { list-style: none; padding: 0; }
+.ats-check { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+.ats-check:last-child { border-bottom: 0; }
+.ats-check-title { font-weight: 700; color: var(--navy); }
+.ats-check-detail { font-size: var(--text-sm); color: var(--body); }
+.ats-badge { flex: none; min-width: 58px; text-align: center; padding: 2px 8px; border-radius: var(--radius-sm); border: 1px solid var(--line); font-size: var(--text-xs); font-weight: 800; letter-spacing: .03em; color: var(--ink); }
+.ats-badge.ats-pass { background: var(--teal-tint-2); border-color: var(--teal-text); }
+.ats-badge.ats-warn { background: var(--mark); border-style: dashed; border-color: var(--muted); }
+.ats-badge.ats-fail { background: var(--navy-tint); border-width: 2px; border-color: var(--ink); }
+.ats-weak li { padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+.ats-weak li:last-child { border-bottom: 0; }
+.ats-weak-phrase { font-weight: 700; color: var(--navy); }
+.ats-weak mark { background: var(--mark); color: var(--ink); padding: 0 3px; border-radius: 3px; }
+.ats-weak-line { font-size: var(--text-sm); color: var(--muted); overflow-wrap: anywhere; }
+.ats-weak-tip { font-size: var(--text-sm); }
+@media (max-width: 860px) {
+  .ats-inputs { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .ats-stats { grid-template-columns: minmax(0, 1fr); }
+  .ats-actions .btn { flex: 1 1 100%; }
+}
