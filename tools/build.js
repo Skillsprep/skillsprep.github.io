@@ -9,6 +9,7 @@ const path = require("path");
 const cfg = require("./config");
 const TAKEAWAYS = require("./content/takeaways");
 const APTITUDE = require("./content/aptitude.json");
+const INTERVIEW = require("./content/interview.js");
 // Power BI and Google Sheets guides live in their own files; place it right after the SQL guide in the site order.
 const POSTS = (() => {
   const base = require("./content/guides"), extra = require("./content/powerbi"), sheets = require("./content/sheets");
@@ -321,6 +322,7 @@ ${thirdParty ? THIRD_PARTY : ""}</head>
         </div>
       </details>
       ${navItem("projects", "Projects", link("projects/"))}
+      ${navItem("interview", "Interview prep", link("interview/"))}
       <details class="nav-group${inResume ? " is-current" : ""}">
         <summary>Resume</summary>
         <div class="nav-menu">
@@ -359,6 +361,7 @@ ${body}
         <a href="${link("practice-tests/")}">Practice tests</a>
         <a href="${link("aptitude/")}">Aptitude practice</a>
         <a href="${link("typing-test/")}">Typing speed test</a>
+        <a href="${link("interview/")}">Interview preparation</a>
         <a href="${link("practice-tests/#guide-quizzes")}">Short guide quizzes</a>
         <a href="${link("projects/")}">Hands-on projects</a>
         <a href="${link("resume-builder/")}">Resume builder</a>
@@ -596,6 +599,7 @@ function homePage() {
     <div class="card apt-mock-cta"><div><h3>Resume builder</h3><p class="muted">Write your resume, pick a template and save it as an A4 PDF. Your details stay in your browser.</p></div><a class="btn" href="resume-builder/">Build a resume</a></div>
     <div class="card apt-mock-cta"><div><h3>ATS resume checker</h3><p class="muted">Paste your resume and a job description to see missing keywords, section problems and vague wording. It runs in your browser.</p></div><a class="btn" href="ats-checker/">Check your resume</a></div>
     <div class="card apt-mock-cta"><div><h3>Typing speed test</h3><p class="muted">Test your speed and accuracy for 30 seconds up to 5 minutes. Results stay in your browser.</p></div><a class="btn" href="typing-test/">Test your typing</a></div>
+    <div class="card apt-mock-cta"><div><h3>Interview preparation</h3><p class="muted">${INTERVIEW.reduce((n, c) => n + c.questions.length, 0)} questions across HR, technical and programming topics, each with a sample answer, plus a self-assessed mock interview.</p></div><a class="btn" href="interview/">Prepare for interviews</a></div>
   </div>
 </section>
 
@@ -942,7 +946,7 @@ function privacyPage() {
     <h2>What we collect</h2>
     <p>SkillPrep has no accounts and no newsletter sign-up, and we do not run our own analytics. We do show advertising through Google AdSense and use a few third-party services, all described below.</p>
     <h2>What stays on your device</h2>
-    <p>SkillPrep itself sets no cookies. It uses your browser's local storage to remember your practice-test scores, progress and bookmarks, your light or dark theme choice, and whether you dismissed the notice at the bottom of the page. If you use the resume builder, what you type is also stored there until you delete it; that page loads no advertising or tag manager scripts. The ATS resume checker analyses the text you paste inside your browser, does not save it and loads no advertising or tag manager scripts either. The typing speed test saves your last length and difficulty and up to 50 recent results (date, speed and accuracy, never the text you typed) in your browser, has a delete button, and loads no advertising or tag manager scripts. This data stays on your device, is not sent to us, and you can clear it in your browser settings. The progress export and import buttons work entirely in your browser.</p>
+    <p>SkillPrep itself sets no cookies. It uses your browser's local storage to remember your practice-test scores, progress and bookmarks, your light or dark theme choice, and whether you dismissed the notice at the bottom of the page. If you use the resume builder, what you type is also stored there until you delete it; that page loads no advertising or tag manager scripts. The ATS resume checker analyses the text you paste inside your browser, does not save it and loads no advertising or tag manager scripts either. The typing speed test saves your last length and difficulty and up to 50 recent results (date, speed and accuracy, never the text you typed) in your browser, has a delete button, and loads no advertising or tag manager scripts. The mock interview saves up to 20 recent session summaries (date and your own ratings, never the answers you type) in your browser, has a delete button, and also loads no advertising or tag manager scripts. This data stays on your device, is not sent to us, and you can clear it in your browser settings. The progress export and import buttons work entirely in your browser.</p>
     <h2>Advertising (Google AdSense)</h2>
     <p>SkillPrep shows ads served by Google AdSense. Google and its advertising partners may use cookies and similar technologies, and may collect information such as your IP address, browser details and the pages you visit, to serve and measure ads. Ads may be personalised or non-personalised. We do not receive this data and do not control which ads are shown.</p>
     <p>Visitors in the EEA, the UK and Switzerland: Google requires consent for personalised advertising there, collected through a consent management platform certified by Google. Where consent has not been given, only non-personalised or limited ads can be shown. Where Google's consent message is shown on this site, it lets you accept, reject or manage your choices, and the companies that may receive data are listed by Google in its <a href="https://support.google.com/adsense/answer/9012903" rel="noopener">ad technology partners</a> list. The notice at the bottom of our pages is informational only and is not a consent tool.</p>
@@ -1256,6 +1260,110 @@ function typingPage() {
     ld: [crumbList(["Home", ""], ["Typing test", "typing-test/"])] });
 }
 
+/* ---------------- interview preparation ---------------- */
+const IV_BLURB = {
+  hr: "Self-introduction, strengths, teamwork and pressure, with sample answers.",
+  technical: "Object-oriented ideas, operating systems, databases and networks.",
+  python: "Mutability, comprehensions, decorators and exceptions.",
+  java: "The JVM, strings, OOP, collections and exceptions.",
+  javascript: "Scope, closures, this, promises and the event loop.",
+  "html-css": "Semantic HTML, the box model, flexbox, grid and accessibility.",
+  sql: "Joins, GROUP BY, NULL, duplicates and indexes.",
+  dsa: "Arrays, stacks, searching, sorting and Big-O.",
+  "group-discussion": "Practice topics with balanced points for and against.",
+  freshers: "Projects, having no experience, salary questions and online interviews."
+};
+const IV_LANG = { python: "Python", java: "Java", javascript: "JavaScript", sql: "SQL", html: "HTML", css: "CSS", text: "Text" };
+const IV_RUN = { python: "Python", java: "Java", javascript: "Node.js", sql: "SQLite" };
+const ivCount = INTERVIEW.reduce((n, c) => n + c.questions.length, 0);
+const ivH1 = (c) => (c.slug === "group-discussion" ? "Group Discussion Topics" : `${c.name} Interview Questions`);
+const ivFind = (ref, from) => { const [slug, id] = ref.includes("/") ? ref.split("/") : [from.slug, ref]; const cat = INTERVIEW.find((c) => c.slug === slug); return { cat, q: cat.questions.find((x) => x.id === id) }; };
+
+function interviewHub() {
+  const body = `${pageHero("Interview Preparation for Freshers", `${ivCount} interview questions in ${INTERVIEW.length} categories, each with an explanation, a sample answer, an example and related questions. Free, no sign-up.`)}
+<div class="container iv-wrap">
+  <div class="card apt-mock-cta"><div><h2>Mock interview</h2><p class="muted">Mixed questions, one at a time. Practise your answer, compare it with the model answer and rate yourself.</p></div><a class="btn" href="mock/">Start a mock interview</a></div>
+  <div class="apt-topics">
+    ${INTERVIEW.map((c) => { const n = (l) => c.questions.filter((q) => q.level === l).length; return `<a class="card" href="${c.slug}/"><h2>${esc(c.name)}</h2><p>${esc(IV_BLURB[c.slug])}</p><p class="muted">${c.questions.length} questions · ${n("Easy")} easy, ${n("Medium")} medium, ${n("Hard")} hard</p></a>`; }).join("\n    ")}
+  </div>
+  <div class="card prose">
+    <h2>How to use these questions</h2>
+    <ol>
+      <li>Pick a category and read a question. Before opening it, say your own answer aloud.</li>
+      <li>Open the question and compare. Read the explanation, then the sample answer, and note what you missed.</li>
+      <li>Rewrite the sample answer using your own facts. Interviewers notice memorised answers.</li>
+      <li>Use the mock interview to practise a mixed set and see which categories to revise.</li>
+    </ol>
+    <p>These are original practice questions. They are not taken from any company's interviews, and we do not claim that any of them will be asked. Code examples in Python, Java, JavaScript and SQL were run to check the output shown. HTML and CSS snippets are illustrations to try in a browser.</p>
+  </div>
+</div>`;
+  return layout({ title: "Interview Preparation for Freshers | SkillPrep", desc: `Free interview preparation for freshers: ${ivCount} questions across HR, technical, Python, Java, JavaScript, SQL and more, with sample answers and a mock interview.`, path: "interview/", prefix: "../", nav: "interview", body,
+    ld: [crumbList(["Home", ""], ["Interview prep", "interview/"])] });
+}
+
+function ivCode(code) {
+  if (!code) return "";
+  const lang = IV_LANG[code.lang];
+  const out = code.output !== undefined ? `<p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>${esc(code.output)}</code></pre>` : "";
+  const note = code.output !== undefined ? `Run with ${IV_RUN[code.lang]} to check the output` : "Illustration, not run by the site";
+  return `<div class="iv-code"><p class="iv-code-label">${lang} example <span class="muted">(${note})</span></p><pre class="iv-pre" tabindex="0"><code>${esc(code.source)}</code></pre>${out}</div>`;
+}
+
+function interviewCategoryPage(c, i) {
+  const next = INTERVIEW[(i + 1) % INTERVIEW.length], prev = INTERVIEW[(i + INTERVIEW.length - 1) % INTERVIEW.length];
+  const q = (x) => `<details class="card iv-q" id="${x.id}">
+    <summary><span class="iv-qtext">${esc(x.q)}</span><span class="iv-level iv-lv-${x.level.toLowerCase()}">${x.level}</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>${esc(x.explanation)}</p>
+      <h3>Sample answer</h3><p>${esc(x.answer)}</p>
+      <h3>Example</h3><p>${esc(x.example)}</p>${ivCode(x.code)}
+      <h3>Related questions</h3><ul>${x.related.map((r) => { const t = ivFind(r, c); return `<li><a href="${t.cat.slug === c.slug ? "" : `../${t.cat.slug}/`}#${t.q.id}">${esc(t.q.q)}</a>${t.cat.slug === c.slug ? "" : ` <span class="muted">(${esc(t.cat.name)})</span>`}</li>`; }).join("")}</ul>
+    </div>
+  </details>`;
+  const sqlNote = c.slug === "sql" ? `<p class="muted">The queries were run on SQLite. Syntax for dates, limits and some functions differs between MySQL, PostgreSQL and SQL Server.</p>` : "";
+  const body = `<section class="page-hero"><div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true" class="sep">›</span> <a href="../">Interview prep</a> <span aria-hidden="true" class="sep">›</span> <span aria-current="page">${esc(c.name)}</span></nav>
+  <h1>${esc(ivH1(c))}</h1><p>${esc(c.intro)}</p></div></section>
+<div class="container iv-wrap">
+  <div class="card apt-mock-cta"><div><h2>Practise it as a mock interview</h2><p class="muted">Answer first, then compare with the model answer.</p></div><a class="btn" href="../mock/">Start a mock interview</a></div>
+  <h2 class="section-title">${c.questions.length} questions</h2>
+  <div class="iv-tools" id="ivTools"></div>
+  <div class="iv-list">
+    ${c.questions.map(q).join("\n    ")}
+  </div>
+  ${sqlNote}
+  <div class="card"><h2>More interview topics</h2><ul><li><a href="../${prev.slug}/">${esc(prev.name)}</a></li><li><a href="../${next.slug}/">${esc(next.name)}</a></li><li><a href="../">All interview categories</a></li></ul>
+  <p class="muted">These are original practice questions, not taken from any company's interviews. Use the sample answers as a structure, and replace the details with your own facts.</p></div>
+</div>
+<script src="../../js/interview.js" defer></script>`;
+  return layout({ title: c.title + " | SkillPrep", desc: c.description, path: `interview/${c.slug}/`, prefix: "../../", nav: "interview", body,
+    ld: [crumbList(["Home", ""], ["Interview prep", "interview/"], [c.name, `interview/${c.slug}/`])] });
+}
+
+function interviewMockPage() {
+  const payload = JSON.stringify({ categories: INTERVIEW.map((c) => ({ slug: c.slug, name: c.name, questions: c.questions.map((x) => ({ id: x.id, q: x.q, level: x.level, explanation: x.explanation, answer: x.answer, example: x.example, code: x.code ? { lang: IV_LANG[x.code.lang], source: x.code.source, output: x.code.output } : null })) })) }).replace(/</g, "\\u003c");
+  const body = `<section class="page-hero"><div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true" class="sep">›</span> <a href="../">Interview prep</a> <span aria-hidden="true" class="sep">›</span> <span aria-current="page">Mock interview</span></nav>
+  <h1>Mock Interview Practice</h1><p>Answer each question in your own words, then compare with the model answer and rate yourself honestly.</p></div></section>
+<div class="container iv-wrap">
+  <div class="card" id="ivApp"><p>The mock interview needs JavaScript. The <a href="../">category pages</a> list every question with its answer and work without it.</p></div>
+  <div class="card prose">
+    <h2>How it works</h2>
+    <ul>
+      <li>Choose the categories and how many questions you want. Questions are mixed and shared between the categories.</li>
+      <li>Type or say your answer first. What you type is not saved, and nothing leaves your browser.</li>
+      <li>Open the model answer, then rate how your answer compared. The rating is your own judgement, not a score from the site.</li>
+      <li>At the end you see which categories to revise, with links to those questions.</li>
+    </ul>
+    <p>Your recent session summaries (date and your own ratings) are saved in this browser only, and you can delete them at any time. This page loads no advertising or tag manager scripts. The questions are original practice questions, not taken from any company's interviews.</p>
+  </div>
+</div>
+<script type="application/json" id="ivData">${payload}</script>
+<script src="../../js/interview.js" defer></script>`;
+  return layout({ title: "Mock Interview Practice for Freshers | SkillPrep", desc: "Free mock interview practice: mixed HR, technical and programming questions, model answers and a self-assessment. Nothing is uploaded or saved except your ratings.", path: "interview/mock/", prefix: "../../", nav: "interview", body, thirdParty: false,
+    ld: [crumbList(["Home", ""], ["Interview prep", "interview/"], ["Mock interview", "interview/mock/"])] });
+}
+
 function aptitudeHub() {
   const body = `${pageHero("Placement Aptitude Practice", `Free quantitative aptitude practice for campus placements and entry-level tests: ${APTITUDE.length} topics, ${aptCount} explained questions, no sign-up.`)}
 <div class="container">
@@ -1326,6 +1434,9 @@ write("aptitude/mock/index.html", aptitudeMockPage());
 write("resume-builder/index.html", resumePage());
 write("ats-checker/index.html", atsPage());
 write("typing-test/index.html", typingPage());
+write("interview/index.html", interviewHub());
+INTERVIEW.forEach((c, i) => write(`interview/${c.slug}/index.html`, interviewCategoryPage(c, i)));
+write("interview/mock/index.html", interviewMockPage());
 write("projects/index.html", projectsHub());
 PROJECTS.forEach((pr) => write(`projects/${pr.slug}/index.html`, projectPage(pr)));
 write("about/index.html", aboutPage());
@@ -1341,7 +1452,7 @@ const urls = [["", latestGuide], ["guides/", latestGuide], ["practice-tests/", p
   ["privacy/", cfg.privacyUpdated || cfg.lastReviewed], ["terms/", cfg.lastReviewed],
   ["projects/", pageDate("projects/", cfg.lastReviewed)], ...PROJECTS.map((pr) => [`projects/${pr.slug}/`, pageDate("projects/", cfg.lastReviewed)]),
   ...posts.map((p) => [p.url, p.reviewed]),
-  ["aptitude/", pageDate("aptitude/", cfg.lastReviewed)], ["aptitude/mock/", pageDate("aptitude/", cfg.lastReviewed)], ["resume-builder/", pageDate("resume-builder/", cfg.lastReviewed)], ["ats-checker/", pageDate("ats-checker/", cfg.lastReviewed)], ["typing-test/", pageDate("typing-test/", cfg.lastReviewed)], ...APTITUDE.map((t) => [`aptitude/${t.slug}/`, pageDate("aptitude/", cfg.lastReviewed)])];
+  ["aptitude/", pageDate("aptitude/", cfg.lastReviewed)], ["aptitude/mock/", pageDate("aptitude/", cfg.lastReviewed)], ["resume-builder/", pageDate("resume-builder/", cfg.lastReviewed)], ["ats-checker/", pageDate("ats-checker/", cfg.lastReviewed)], ["typing-test/", pageDate("typing-test/", cfg.lastReviewed)], ["interview/", pageDate("interview/", cfg.lastReviewed)], ...INTERVIEW.map((c) => [`interview/${c.slug}/`, pageDate("interview/", cfg.lastReviewed)]), ["interview/mock/", pageDate("interview/", cfg.lastReviewed)], ...APTITUDE.map((t) => [`aptitude/${t.slug}/`, pageDate("aptitude/", cfg.lastReviewed)])];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, d]) => `  <url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod></url>`).join("\n")}
@@ -1358,4 +1469,4 @@ if (!new RegExp("n \\* " + TIMING.timedSecPerQ + "\\b").test(fs.readFileSync(pat
   nums.forEach((n) => { if (!h.includes(`>${n}<`) && !h.includes(`${n} full-length`) && !h.includes(`${n} questions`) && !h.includes(`${n} entries`)) throw new Error(`Stats mismatch: ${f} does not show ${n}`); });
 });
 
-console.log(`Built ${posts.length} guides + 9 pages + ${APTITUDE.length + 2} aptitude pages + 404 + sitemap (${urls.length} URLs). Practice questions: ${TOTAL_QS}.`);
+console.log(`Built ${posts.length} guides + 9 pages + ${APTITUDE.length + 2} aptitude pages + ${INTERVIEW.length + 2} interview pages + 404 + sitemap (${urls.length} URLs). Practice questions: ${TOTAL_QS}.`);

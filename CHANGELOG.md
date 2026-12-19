@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-19 (interview preparation)
+- Added `/interview/`: 10 categories (HR, technical, Python, Java, JavaScript, HTML and CSS, SQL, data structures and algorithms, group discussion, freshers), 74 original questions. Each has an explanation, a sample answer, an example, a difficulty level and related questions. The pages work without JavaScript; a small script adds expand all and opens the question a link points to.
+- Added `/interview/mock/`: a self-assessed mock interview. Pick categories and 5, 10 or 15 questions, practise an answer, compare it with the model answer and rate yourself. The result lists the questions to revisit. The page loads no AdSense or tag manager scripts, typed answers are never stored, and only session counts are saved (`sp-interview:v1`, 20 sessions, with a delete button).
+- Question content lives in `tools/content/interview/<slug>.js`. `tools/test_interview.js` checks the structure and related links, compiles or runs every Python, Java, JavaScript and SQL example and compares its output with the stated output (31 examples), tests the question picker and summary logic, and checks the built pages. HTML and CSS snippets are illustrations and are not run.
+- Questions are not claimed to come from any company's interviews. No company-specific hiring policies or statistics are stated.
+- Added "Interview prep" to the header, footer, homepage, sitemap and privacy policy.
+
 ## 2026-12-15 (typing test)
 - Added the typing speed test at `/typing-test/`: 30 second, 60 second, 3 minute and 5 minute tests, easy, medium and hard text (90 original passages), live timer, WPM, accuracy, correct and incorrect characters, a results screen and local history.
 - Speed counts correct characters only, at 5 characters per word. The timer starts on the first key. Pasting is disabled.

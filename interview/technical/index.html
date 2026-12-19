@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical Interview Questions: CS Fundamentals | SkillPrep</title>
+<meta name="description" content="Computer science fundamentals for fresher interviews: OOP, DBMS, OS, networks and more, with explanations, sample answers and related questions.">
+<link rel="canonical" href="https://skillsprep.github.io/interview/technical/">
+<meta name="google-site-verification" content="rOGMro0A_ltGwtwagVfnPJFPmn59apiGYOa0LKMT4n8">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0D1B2A">
+<meta property="og:site_name" content="SkillPrep">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Technical Interview Questions: CS Fundamentals | SkillPrep">
+<meta property="og:description" content="Computer science fundamentals for fresher interviews: OOP, DBMS, OS, networks and more, with explanations, sample answers and related questions.">
+<meta property="og:url" content="https://skillsprep.github.io/interview/technical/">
+<meta property="og:image" content="https://skillsprep.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Technical Interview Questions: CS Fundamentals | SkillPrep">
+<meta name="twitter:description" content="Computer science fundamentals for fresher interviews: OOP, DBMS, OS, networks and more, with explanations, sample answers and related questions.">
+<meta name="twitter:image" content="https://skillsprep.github.io/assets/og-image.png">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../../css/style.css">
+<script>(function(){try{if(localStorage.getItem("skillprep:theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skillsprep.github.io/"},{"@type":"ListItem","position":2,"name":"Interview prep","item":"https://skillsprep.github.io/interview/"},{"@type":"ListItem","position":3,"name":"Technical","item":"https://skillsprep.github.io/interview/technical/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9455217122501464" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K5XP2442"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../../" class="logo"><span class="mark" aria-hidden="true">S</span> SkillPrep</a>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="../../" class="nav-home">Home</a>
+      <a href="../../guides/">Study Guides</a>
+      <details class="nav-group">
+        <summary>Practice</summary>
+        <div class="nav-menu">
+          <a href="../../practice-tests/"><b>Practice tests</b><span>Full-length assessments</span></a>
+          <a href="../../aptitude/"><b>Aptitude</b><span>Placement topics, timed mode</span></a>
+          <a href="../../typing-test/"><b>Typing test</b><span>30 seconds to 5 minutes, WPM</span></a>
+          <a href="../../practice-tests/#guide-quizzes"><b>Guide quizzes</b><span>Short checks with explanations</span></a>
+        </div>
+      </details>
+      <a href="../../projects/">Projects</a>
+      <a href="../../interview/" aria-current="page">Interview prep</a>
+      <details class="nav-group">
+        <summary>Resume</summary>
+        <div class="nav-menu">
+          <a href="../../resume-builder/"><b>Resume builder</b><span>Templates, A4 PDF, saved on your device</span></a>
+          <a href="../../ats-checker/"><b>ATS checker</b><span>Keywords, sections and wording</span></a>
+        </div>
+      </details>
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+    </nav>
+    <div class="header-tools">
+    <a class="icon-btn" href="../.././#searchInput" aria-label="Search guides and topics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <button class="burger icon-btn" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true" class="sep">›</span> <a href="../">Interview prep</a> <span aria-hidden="true" class="sep">›</span> <span aria-current="page">Technical</span></nav>
+  <h1>Technical Interview Questions</h1><p>Technical rounds for freshers often begin with computer science fundamentals: object-oriented programming, databases, operating systems and networks. These questions test whether you understand ideas clearly enough to explain them in plain words. Each one below gives the explanation, an answer you can adapt, and an example.</p></div></section>
+<div class="container iv-wrap">
+  <div class="card apt-mock-cta"><div><h2>Practise it as a mock interview</h2><p class="muted">Answer first, then compare with the model answer.</p></div><a class="btn" href="../mock/">Start a mock interview</a></div>
+  <h2 class="section-title">8 questions</h2>
+  <div class="iv-tools" id="ivTools"></div>
+  <div class="iv-list">
+    <details class="card iv-q" id="oop-pillars">
+    <summary><span class="iv-qtext">What are the four pillars of object-oriented programming?</span><span class="iv-level iv-lv-easy">Easy</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>The four ideas usually named are encapsulation, abstraction, inheritance and polymorphism. Encapsulation bundles data with the methods that use it and controls access to it. Abstraction exposes what an object does and hides how. Inheritance lets a class reuse and extend another class. Polymorphism lets the same method call behave differently depending on the object.</p>
+      <h3>Sample answer</h3><p>Encapsulation keeps data and the code that works on it together and limits direct access. Abstraction shows only what is needed and hides the details. Inheritance lets a child class reuse its parent's behaviour. Polymorphism means one call, such as speak, does the right thing for each type of object. I can show polymorphism with an Animal class and its subclasses.</p>
+      <h3>Example</h3><p>Each subclass overrides speak, and the same loop calls the right version for every object.</p><div class="iv-code"><p class="iv-code-label">Python example <span class="muted">(Run with Python to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>class Animal:
+    def speak(self):
+        return &quot;...&quot;
+
+class Dog(Animal):
+    def speak(self):
+        return &quot;Woof&quot;
+
+class Cat(Animal):
+    def speak(self):
+        return &quot;Meow&quot;
+
+for pet in [Dog(), Cat(), Animal()]:
+    print(pet.speak())</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>Woof
+Meow
+...</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#compiler-vs-interpreter">What is the difference between a compiler and an interpreter?</a></li><li><a href="../java/#overloading-vs-overriding">What is the difference between method overloading and method overriding?</a> <span class="muted">(Java)</span></li><li><a href="../java/#abstract-class-vs-interface">When would you use an abstract class and when an interface?</a> <span class="muted">(Java)</span></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="compiler-vs-interpreter">
+    <summary><span class="iv-qtext">What is the difference between a compiler and an interpreter?</span><span class="iv-level iv-lv-easy">Easy</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>A compiler translates the whole program into machine code or another lower-level form before it runs, and reports many errors up front. An interpreter reads and runs the program step by step. In practice the line is blurred: Java compiles to bytecode that the JVM runs, and Python compiles to bytecode that its interpreter executes. So it is better to describe how a particular language is usually run.</p>
+      <h3>Sample answer</h3><p>A compiler converts the full source code into another form before execution, while an interpreter executes the code line by line. C is typically compiled to machine code. Python source is usually run by an interpreter, although it is first turned into bytecode, and Java is compiled to bytecode that the JVM runs.</p>
+      <h3>Example</h3><p>A C program is compiled once and the resulting file is run. A Python script is run directly with the interpreter.</p>
+      <h3>Related questions</h3><ul><li><a href="#oop-pillars">What are the four pillars of object-oriented programming?</a></li><li><a href="../java/#jdk-jre-jvm">What is the difference between JDK, JRE and JVM?</a> <span class="muted">(Java)</span></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="process-vs-thread">
+    <summary><span class="iv-qtext">What is the difference between a process and a thread?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>A process is a program in execution with its own memory space. A thread is a unit of execution inside a process, and the threads of one process share its memory and resources. Because they share memory, threads are cheaper to create and communicate faster, but they need care (locks, for example) to avoid conflicts. Separate processes are better isolated from each other.</p>
+      <h3>Sample answer</h3><p>A process is an independent running program with its own memory. A thread lives inside a process and shares that process's memory with other threads. Threads are lighter and share data easily, but sharing needs synchronisation to avoid errors, while processes are more isolated, so a crash in one does not directly corrupt another.</p>
+      <h3>Example</h3><p>A browser may run each tab as a separate process, while inside one tab several threads can handle things like scripts and network requests.</p>
+      <h3>Related questions</h3><ul><li><a href="#deadlock">What is a deadlock and what conditions cause it?</a></li><li><a href="#compiler-vs-interpreter">What is the difference between a compiler and an interpreter?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="deadlock">
+    <summary><span class="iv-qtext">What is a deadlock and what conditions cause it?</span><span class="iv-level iv-lv-hard">Hard</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>A deadlock happens when a set of processes or threads are each waiting for a resource held by another in the set, so none can continue. Four conditions must all hold: mutual exclusion (a resource can be used by one at a time), hold and wait (a process holds one resource while waiting for another), no preemption (a resource cannot be taken away by force) and circular wait (a cycle of waiting). Breaking any one condition prevents deadlock.</p>
+      <h3>Sample answer</h3><p>A deadlock is when two or more processes wait forever for resources held by each other. It needs mutual exclusion, hold and wait, no preemption and circular wait together. A common prevention is to make every process request resources in the same fixed order, which removes circular wait.</p>
+      <h3>Example</h3><p>Thread A holds lock 1 and waits for lock 2, while thread B holds lock 2 and waits for lock 1. If both always took lock 1 first, this could not happen.</p>
+      <h3>Related questions</h3><ul><li><a href="#process-vs-thread">What is the difference between a process and a thread?</a></li><li><a href="#acid-properties">What are the ACID properties of a database transaction?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="acid-properties">
+    <summary><span class="iv-qtext">What are the ACID properties of a database transaction?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>ACID describes the guarantees of a reliable transaction. Atomicity means a transaction happens completely or not at all. Consistency means it moves the database from one valid state to another, following the defined rules. Isolation means concurrent transactions do not interfere in ways that break correctness. Durability means that once a transaction is committed, its result survives a crash.</p>
+      <h3>Sample answer</h3><p>Atomicity: all steps of a transaction succeed or none do. Consistency: the data always follows the database's rules. Isolation: transactions running together do not corrupt each other. Durability: committed data is not lost, even after a failure. A bank transfer is the usual example, where the debit and the credit must both happen or neither.</p>
+      <h3>Example</h3><p>Moving 500 rupees from account A to account B has two updates. If the system fails after the debit, atomicity means the debit is undone.</p>
+      <h3>Related questions</h3><ul><li><a href="#normalization">What is normalization and why is it used?</a></li><li><a href="../sql/#primary-vs-foreign-key">What is the difference between a primary key and a foreign key?</a> <span class="muted">(SQL)</span></li><li><a href="#deadlock">What is a deadlock and what conditions cause it?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="normalization">
+    <summary><span class="iv-qtext">What is normalization and why is it used?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>Normalization is organising tables so that each fact is stored in one place. It reduces repeated data and the update, insert and delete problems that repetition causes. First normal form needs atomic values in each column. Second normal form removes partial dependence on part of a composite key. Third normal form removes dependence of non-key columns on other non-key columns. Sometimes a design is deliberately denormalised for speed.</p>
+      <h3>Sample answer</h3><p>Normalization splits data into related tables so that each fact is stored once, which avoids repetition and inconsistent updates. In first normal form columns hold single values, in second form every non-key column depends on the whole key, and in third form non-key columns depend only on the key. Denormalisation is a sensible choice when read speed matters more.</p>
+      <h3>Example</h3><p>Instead of storing a student's city in every enrolment row, keep it once in a students table and link to it by student id.</p>
+      <h3>Related questions</h3><ul><li><a href="#acid-properties">What are the ACID properties of a database transaction?</a></li><li><a href="../sql/#primary-vs-foreign-key">What is the difference between a primary key and a foreign key?</a> <span class="muted">(SQL)</span></li><li><a href="../sql/#joins">What is the difference between INNER JOIN and LEFT JOIN?</a> <span class="muted">(SQL)</span></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="tcp-vs-udp">
+    <summary><span class="iv-qtext">What is the difference between TCP and UDP?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>TCP is connection-oriented: it sets up a connection, delivers data in order, resends lost data and controls the sending speed, which makes it reliable but slower to start. UDP is connectionless and sends independent packets with no delivery guarantee, so it has less overhead and lower delay. TCP suits web pages, email and file transfer. UDP suits things where speed matters more than perfect delivery, such as live video, voice calls and games, and it is also used by DNS queries.</p>
+      <h3>Sample answer</h3><p>TCP gives reliable, ordered delivery by setting up a connection and retransmitting lost data. UDP just sends packets without guarantees, so it is faster and lighter. I would choose TCP for a web page or file download and UDP for a live call, where a late packet is worse than a missing one.</p>
+      <h3>Example</h3><p>A web browser fetches a page over TCP so no part of it goes missing, whereas a video call tolerates a lost fraction of a second.</p>
+      <h3>Related questions</h3><ul><li><a href="#what-happens-when-you-open-a-url">What happens when you type a URL into a browser and press Enter?</a></li><li><a href="#process-vs-thread">What is the difference between a process and a thread?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="what-happens-when-you-open-a-url">
+    <summary><span class="iv-qtext">What happens when you type a URL into a browser and press Enter?</span><span class="iv-level iv-lv-hard">Hard</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>In outline: the browser checks its cache and then uses DNS to find the server's IP address. It opens a TCP connection to that address and, for https, completes a TLS handshake to set up encryption. It sends an HTTP request, the server returns a response, and the browser parses the HTML, requests other files such as CSS, JavaScript and images, builds the page and draws it. You do not need every detail; a clear ordered outline is what is expected.</p>
+      <h3>Sample answer</h3><p>The browser first resolves the domain name to an IP address using DNS. It then connects to the server over TCP and, for https, sets up an encrypted TLS connection. It sends an HTTP request and gets back HTML, which it parses, fetching styles, scripts and images, and finally renders the page on screen.</p>
+      <h3>Example</h3><p>Follow the order: DNS lookup, TCP connection, TLS handshake, HTTP request and response, then parsing and rendering. Mention caching if you have time.</p>
+      <h3>Related questions</h3><ul><li><a href="#tcp-vs-udp">What is the difference between TCP and UDP?</a></li><li><a href="../html-css/#semantic-html">What is semantic HTML and why does it matter?</a> <span class="muted">(HTML and CSS)</span></li></ul>
+    </div>
+  </details>
+  </div>
+  
+  <div class="card"><h2>More interview topics</h2><ul><li><a href="../hr/">HR</a></li><li><a href="../python/">Python</a></li><li><a href="../">All interview categories</a></li></ul>
+  <p class="muted">These are original practice questions, not taken from any company's interviews. Use the sample answers as a structure, and replace the details with your own facts.</p></div>
+</div>
+<script src="../../js/interview.js" defer></script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="foot-intro">
+        <h2 class="foot-h">SkillPrep</h2>
+        <p class="foot-about">Free, concept-first study guides and unofficial practice tests for everyday work skills. Learn the "why" behind every answer.</p>
+      </div>
+      <nav aria-labelledby="footLearn">
+        <h2 class="foot-h" id="footLearn">Learning resources</h2>
+        <a href="../.././#guides">All learning resources</a>
+        <a href="../../guides/">Study guides by subject</a>
+        <a href="../../guides/excel-study-guide/">Excel Study Guide</a>
+        <a href="../../guides/python-study-guide/">Python Fundamentals</a>
+        <a href="../../guides/advanced-python-study-guide/">Advanced Python Study Guide</a>
+      </nav>
+      <nav aria-labelledby="footPractice">
+        <h2 class="foot-h" id="footPractice">Practice &amp; projects</h2>
+        <a href="../../practice-tests/">Practice tests</a>
+        <a href="../../aptitude/">Aptitude practice</a>
+        <a href="../../typing-test/">Typing speed test</a>
+        <a href="../../interview/">Interview preparation</a>
+        <a href="../../practice-tests/#guide-quizzes">Short guide quizzes</a>
+        <a href="../../projects/">Hands-on projects</a>
+        <a href="../../resume-builder/">Resume builder</a>
+        <a href="../../ats-checker/">ATS resume checker</a>
+        <a href="../../projects/sales-cleanup-excel-sheets/">Clean and Analyse a Messy Sales File</a>
+        <a href="../../projects/shop-sql-queries/">Answer Business Questions with SQL</a>
+        <a href="../../projects/power-bi-sales-model/">Build a Star Schema and DAX Measures in Power BI</a>
+      </nav>
+      <nav aria-labelledby="footAbout">
+        <h2 class="foot-h" id="footAbout">About &amp; policies</h2>
+        <a href="../../about/">About</a>
+        <a href="../../contact/">Contact</a>
+        <a href="../../privacy/">Privacy policy</a>
+        <a href="../../terms/">Terms of use</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SkillPrep. All rights reserved.</span>
+      <span>Independent educational site. Not affiliated with LinkedIn, Microsoft or any other vendor; product names are trademarks of their owners.</span>
+    </div>
+  </div>
+</footer>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+<div id="cookieConsent" class="cookie-consent" role="region" aria-label="Cookie and advertising notice" hidden>
+  <div class="cookie-inner">
+    <p>SkillPrep stores your quiz progress, theme choice and this notice in your browser's local storage, and sets no cookies of its own. Ads are served by Google AdSense, which may use cookies<span class="ck-more">; where the law requires it, Google shows its own consent choices</span>. See our <a href="../../privacy/">Privacy Policy</a>.</p>
+    <div class="cookie-actions">
+      <button id="cookieAccept" class="btn">OK</button>
+    </div>
+  </div>
+</div>
+<script src="../../js/site.js" defer></script>
+</body>
+</html>

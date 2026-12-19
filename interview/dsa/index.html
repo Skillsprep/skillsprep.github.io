@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSA Interview Questions for Freshers | SkillPrep</title>
+<meta name="description" content="Data structures and algorithms interview questions for freshers: arrays, stacks, searching, sorting and Big-O, with Python code that was run and checked.">
+<link rel="canonical" href="https://skillsprep.github.io/interview/dsa/">
+<meta name="google-site-verification" content="rOGMro0A_ltGwtwagVfnPJFPmn59apiGYOa0LKMT4n8">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0D1B2A">
+<meta property="og:site_name" content="SkillPrep">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DSA Interview Questions for Freshers | SkillPrep">
+<meta property="og:description" content="Data structures and algorithms interview questions for freshers: arrays, stacks, searching, sorting and Big-O, with Python code that was run and checked.">
+<meta property="og:url" content="https://skillsprep.github.io/interview/dsa/">
+<meta property="og:image" content="https://skillsprep.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DSA Interview Questions for Freshers | SkillPrep">
+<meta name="twitter:description" content="Data structures and algorithms interview questions for freshers: arrays, stacks, searching, sorting and Big-O, with Python code that was run and checked.">
+<meta name="twitter:image" content="https://skillsprep.github.io/assets/og-image.png">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../../css/style.css">
+<script>(function(){try{if(localStorage.getItem("skillprep:theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skillsprep.github.io/"},{"@type":"ListItem","position":2,"name":"Interview prep","item":"https://skillsprep.github.io/interview/"},{"@type":"ListItem","position":3,"name":"Data Structures and Algorithms","item":"https://skillsprep.github.io/interview/dsa/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9455217122501464" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K5XP2442"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../../" class="logo"><span class="mark" aria-hidden="true">S</span> SkillPrep</a>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="../../" class="nav-home">Home</a>
+      <a href="../../guides/">Study Guides</a>
+      <details class="nav-group">
+        <summary>Practice</summary>
+        <div class="nav-menu">
+          <a href="../../practice-tests/"><b>Practice tests</b><span>Full-length assessments</span></a>
+          <a href="../../aptitude/"><b>Aptitude</b><span>Placement topics, timed mode</span></a>
+          <a href="../../typing-test/"><b>Typing test</b><span>30 seconds to 5 minutes, WPM</span></a>
+          <a href="../../practice-tests/#guide-quizzes"><b>Guide quizzes</b><span>Short checks with explanations</span></a>
+        </div>
+      </details>
+      <a href="../../projects/">Projects</a>
+      <a href="../../interview/" aria-current="page">Interview prep</a>
+      <details class="nav-group">
+        <summary>Resume</summary>
+        <div class="nav-menu">
+          <a href="../../resume-builder/"><b>Resume builder</b><span>Templates, A4 PDF, saved on your device</span></a>
+          <a href="../../ats-checker/"><b>ATS checker</b><span>Keywords, sections and wording</span></a>
+        </div>
+      </details>
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+    </nav>
+    <div class="header-tools">
+    <a class="icon-btn" href="../.././#searchInput" aria-label="Search guides and topics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <button class="burger icon-btn" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true" class="sep">›</span> <a href="../">Interview prep</a> <span aria-hidden="true" class="sep">›</span> <span aria-current="page">Data Structures and Algorithms</span></nav>
+  <h1>Data Structures and Algorithms Interview Questions</h1><p>Data structures and algorithms questions check how you think about efficiency and structure. The Python examples below were run to confirm their output. In an interview, say your approach and its time and space cost aloud before writing code.</p></div></section>
+<div class="container iv-wrap">
+  <div class="card apt-mock-cta"><div><h2>Practise it as a mock interview</h2><p class="muted">Answer first, then compare with the model answer.</p></div><a class="btn" href="../mock/">Start a mock interview</a></div>
+  <h2 class="section-title">7 questions</h2>
+  <div class="iv-tools" id="ivTools"></div>
+  <div class="iv-list">
+    <details class="card iv-q" id="array-vs-linked-list">
+    <summary><span class="iv-qtext">What is the difference between an array and a linked list?</span><span class="iv-level iv-lv-easy">Easy</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>An array stores items in a contiguous block of memory, so reading an item by index takes constant time, but inserting or removing in the middle means shifting items and the size is fixed in many languages. A linked list stores each item in a node with a reference to the next, so inserting or removing a node, once you have it, needs only a pointer change, but reaching the nth item means walking the list from the start.</p>
+      <h3>Sample answer</h3><p>An array gives fast access by index because its items sit next to each other in memory, but inserting in the middle is slow. A linked list is made of nodes that point to the next one, so insertion is cheap once I am at the position, but access by index is slow because I must traverse from the head.</p>
+      <h3>Example</h3><p>Reading the 1000th item is one step in an array and a thousand steps in a linked list.</p>
+      <h3>Related questions</h3><ul><li><a href="#stack-vs-queue">What is the difference between a stack and a queue?</a></li><li><a href="#reverse-linked-list">How do you reverse a singly linked list?</a></li><li><a href="../java/#arraylist-vs-linkedlist">What is the difference between ArrayList and LinkedList?</a> <span class="muted">(Java)</span></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="stack-vs-queue">
+    <summary><span class="iv-qtext">What is the difference between a stack and a queue?</span><span class="iv-level iv-lv-easy">Easy</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>A stack is last in, first out (LIFO): the most recently added item is removed first, like a pile of plates. A queue is first in, first out (FIFO): items leave in the order they arrived, like a line at a ticket counter. Stacks are used for undo, function calls and checking balanced brackets. Queues are used for scheduling tasks and breadth-first search. In Python, use a list for a stack and collections.deque for a queue, since removing from the front of a list is slow.</p>
+      <h3>Sample answer</h3><p>A stack removes the last item added, so it is last in, first out, and a queue removes the oldest item, so it is first in, first out. I would use a stack for undo or matching brackets and a queue for processing tasks in order. In Python I use a list as a stack and deque as a queue.</p>
+      <h3>Example</h3><p>After adding 1, 2 and 3, a stack gives back 3 first and a queue gives back 1 first.</p><div class="iv-code"><p class="iv-code-label">Python example <span class="muted">(Run with Python to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>from collections import deque
+
+stack = []
+stack.append(1)
+stack.append(2)
+stack.append(3)
+print(stack.pop())
+
+queue = deque()
+queue.append(1)
+queue.append(2)
+queue.append(3)
+print(queue.popleft())</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>3
+1</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#array-vs-linked-list">What is the difference between an array and a linked list?</a></li><li><a href="#time-complexity">What is time complexity and what does Big-O notation tell you?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="time-complexity">
+    <summary><span class="iv-qtext">What is time complexity and what does Big-O notation tell you?</span><span class="iv-level iv-lv-easy">Easy</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>Time complexity describes how the number of steps an algorithm needs grows as the input size n grows, ignoring constants. Big-O gives an upper bound on that growth. O(1) is constant, O(log n) grows very slowly, O(n) grows in proportion to the input, O(n log n) is typical for good sorting, and O(n squared) appears with nested loops over the input. It lets you compare algorithms without depending on a particular computer.</p>
+      <h3>Sample answer</h3><p>Time complexity shows how the work grows with the input size, and Big-O describes the upper bound of that growth. For example, a single loop over n items is O(n), and two nested loops over n items are O(n squared), so doubling the input makes the work about four times larger.</p>
+      <h3>Example</h3><p>The function below counts steps for nested loops. Doubling n from 10 to 20 changes the count from 100 to 400, which is four times as many.</p><div class="iv-code"><p class="iv-code-label">Python example <span class="muted">(Run with Python to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>def pairs(n):
+    count = 0
+    for i in range(n):
+        for j in range(n):
+            count += 1
+    return count
+
+print(pairs(10), pairs(20))</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>100 400</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#binary-search">How does binary search work and what is its time complexity?</a></li><li><a href="#merge-sort">How does merge sort work and why is it O(n log n)?</a></li><li><a href="#two-sum">Given a list of numbers and a target, find two numbers that add up to the target.</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="binary-search">
+    <summary><span class="iv-qtext">How does binary search work and what is its time complexity?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>Binary search finds an item in a sorted list by repeatedly looking at the middle element and discarding the half that cannot contain the target. Each step halves the search range, so it takes O(log n) time, compared with O(n) for checking items one by one. It only works if the data is sorted. Common mistakes are off-by-one errors in the bounds and an infinite loop from not moving the bounds past the middle.</p>
+      <h3>Sample answer</h3><p>Binary search needs a sorted list. I compare the target with the middle item and then continue in the left or right half, so the search range halves each time and the running time is O(log n). I set low and high pointers and move them past the middle each time to avoid an infinite loop.</p>
+      <h3>Example</h3><p>Searching for 23 in the sorted list finds it at index 5, and searching for 7 returns -1 because it is not present.</p><div class="iv-code"><p class="iv-code-label">Python example <span class="muted">(Run with Python to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>def binary_search(items, target):
+    low, high = 0, len(items) - 1
+    while low &lt;= high:
+        mid = (low + high) // 2
+        if items[mid] == target:
+            return mid
+        if items[mid] &lt; target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+data = [2, 5, 8, 12, 16, 23, 38]
+print(binary_search(data, 23))
+print(binary_search(data, 7))</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>5
+-1</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#time-complexity">What is time complexity and what does Big-O notation tell you?</a></li><li><a href="#merge-sort">How does merge sort work and why is it O(n log n)?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="two-sum">
+    <summary><span class="iv-qtext">Given a list of numbers and a target, find two numbers that add up to the target.</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>A brute-force answer checks every pair, which is O(n squared). A better answer uses a dictionary: for each number, work out the value needed (target minus the number) and check whether you have already seen it. If so, you have the pair, and if not, store the current number with its index. This makes one pass over the list, so the time is O(n), at the cost of O(n) extra space.</p>
+      <h3>Sample answer</h3><p>I would use a dictionary of the values I have seen with their indexes. For each number I look up target minus that number. If it is already in the dictionary, I return the two indexes, and otherwise I store the current number. This is O(n) time and O(n) space, compared with O(n squared) for checking all pairs.</p>
+      <h3>Example</h3><p>For [2, 7, 11, 15] and target 9, the numbers at indexes 0 and 1 add up to 9.</p><div class="iv-code"><p class="iv-code-label">Python example <span class="muted">(Run with Python to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>def two_sum(nums, target):
+    seen = {}
+    for i, n in enumerate(nums):
+        need = target - n
+        if need in seen:
+            return [seen[need], i]
+        seen[n] = i
+    return []
+
+print(two_sum([2, 7, 11, 15], 9))
+print(two_sum([3, 2, 4], 6))</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>[0, 1]
+[1, 2]</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#time-complexity">What is time complexity and what does Big-O notation tell you?</a></li><li><a href="#binary-search">How does binary search work and what is its time complexity?</a></li><li><a href="../python/#list-tuple-set-dict">How are a list, a tuple, a set and a dictionary different?</a> <span class="muted">(Python)</span></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="reverse-linked-list">
+    <summary><span class="iv-qtext">How do you reverse a singly linked list?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>Walk through the list once, keeping three references: the previous node, the current node and the next node. For each node, save the next node, point the current node back at the previous one, then move previous and current forward. When current becomes empty, previous is the new head. This takes O(n) time and O(1) extra space, because it only changes pointers.</p>
+      <h3>Sample answer</h3><p>I keep a previous pointer that starts empty. For each node I save its next node, make it point to previous, move previous to this node and continue with the saved next node. When the loop ends, previous is the new head. It runs in O(n) time with constant extra space.</p>
+      <h3>Example</h3><p>A list 1, 2, 3 becomes 3, 2, 1 after the pointers are turned around.</p><div class="iv-code"><p class="iv-code-label">Python example <span class="muted">(Run with Python to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>class Node:
+    def __init__(self, value, next=None):
+        self.value = value
+        self.next = next
+
+def reverse(head):
+    prev = None
+    while head:
+        nxt = head.next
+        head.next = prev
+        prev = head
+        head = nxt
+    return prev
+
+def to_list(head):
+    out = []
+    while head:
+        out.append(head.value)
+        head = head.next
+    return out
+
+head = Node(1, Node(2, Node(3)))
+print(to_list(reverse(head)))</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>[3, 2, 1]</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#array-vs-linked-list">What is the difference between an array and a linked list?</a></li><li><a href="#stack-vs-queue">What is the difference between a stack and a queue?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="merge-sort">
+    <summary><span class="iv-qtext">How does merge sort work and why is it O(n log n)?</span><span class="iv-level iv-lv-hard">Hard</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>Merge sort is divide and conquer. It splits the list in half, sorts each half recursively, and then merges the two sorted halves by repeatedly taking the smaller front item. The list is halved about log n times, and each level of merging touches all n items, so the total is O(n log n) in every case. It needs O(n) extra space and is stable, meaning equal items keep their original order.</p>
+      <h3>Sample answer</h3><p>Merge sort splits the list into halves, sorts each half recursively and merges the sorted halves. There are about log n levels of splitting and each level does O(n) work merging, so the total is O(n log n), in the best, average and worst cases. It uses extra space for merging and keeps equal items in order.</p>
+      <h3>Example</h3><p>The list 5, 2, 9, 1, 5, 6 is sorted into 1, 2, 5, 5, 6, 9, and the two 5s keep their original order.</p><div class="iv-code"><p class="iv-code-label">Python example <span class="muted">(Run with Python to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>def merge_sort(a):
+    if len(a) &lt;= 1:
+        return a
+    mid = len(a) // 2
+    left, right = merge_sort(a[:mid]), merge_sort(a[mid:])
+    out = []
+    i = j = 0
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:
+            out.append(left[i])
+            i += 1
+        else:
+            out.append(right[j])
+            j += 1
+    return out + left[i:] + right[j:]
+
+print(merge_sort([5, 2, 9, 1, 5, 6]))</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>[1, 2, 5, 5, 6, 9]</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#time-complexity">What is time complexity and what does Big-O notation tell you?</a></li><li><a href="#binary-search">How does binary search work and what is its time complexity?</a></li></ul>
+    </div>
+  </details>
+  </div>
+  
+  <div class="card"><h2>More interview topics</h2><ul><li><a href="../sql/">SQL</a></li><li><a href="../group-discussion/">Group Discussion Topics</a></li><li><a href="../">All interview categories</a></li></ul>
+  <p class="muted">These are original practice questions, not taken from any company's interviews. Use the sample answers as a structure, and replace the details with your own facts.</p></div>
+</div>
+<script src="../../js/interview.js" defer></script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="foot-intro">
+        <h2 class="foot-h">SkillPrep</h2>
+        <p class="foot-about">Free, concept-first study guides and unofficial practice tests for everyday work skills. Learn the "why" behind every answer.</p>
+      </div>
+      <nav aria-labelledby="footLearn">
+        <h2 class="foot-h" id="footLearn">Learning resources</h2>
+        <a href="../.././#guides">All learning resources</a>
+        <a href="../../guides/">Study guides by subject</a>
+        <a href="../../guides/excel-study-guide/">Excel Study Guide</a>
+        <a href="../../guides/python-study-guide/">Python Fundamentals</a>
+        <a href="../../guides/advanced-python-study-guide/">Advanced Python Study Guide</a>
+      </nav>
+      <nav aria-labelledby="footPractice">
+        <h2 class="foot-h" id="footPractice">Practice &amp; projects</h2>
+        <a href="../../practice-tests/">Practice tests</a>
+        <a href="../../aptitude/">Aptitude practice</a>
+        <a href="../../typing-test/">Typing speed test</a>
+        <a href="../../interview/">Interview preparation</a>
+        <a href="../../practice-tests/#guide-quizzes">Short guide quizzes</a>
+        <a href="../../projects/">Hands-on projects</a>
+        <a href="../../resume-builder/">Resume builder</a>
+        <a href="../../ats-checker/">ATS resume checker</a>
+        <a href="../../projects/sales-cleanup-excel-sheets/">Clean and Analyse a Messy Sales File</a>
+        <a href="../../projects/shop-sql-queries/">Answer Business Questions with SQL</a>
+        <a href="../../projects/power-bi-sales-model/">Build a Star Schema and DAX Measures in Power BI</a>
+      </nav>
+      <nav aria-labelledby="footAbout">
+        <h2 class="foot-h" id="footAbout">About &amp; policies</h2>
+        <a href="../../about/">About</a>
+        <a href="../../contact/">Contact</a>
+        <a href="../../privacy/">Privacy policy</a>
+        <a href="../../terms/">Terms of use</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SkillPrep. All rights reserved.</span>
+      <span>Independent educational site. Not affiliated with LinkedIn, Microsoft or any other vendor; product names are trademarks of their owners.</span>
+    </div>
+  </div>
+</footer>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+<div id="cookieConsent" class="cookie-consent" role="region" aria-label="Cookie and advertising notice" hidden>
+  <div class="cookie-inner">
+    <p>SkillPrep stores your quiz progress, theme choice and this notice in your browser's local storage, and sets no cookies of its own. Ads are served by Google AdSense, which may use cookies<span class="ck-more">; where the law requires it, Google shows its own consent choices</span>. See our <a href="../../privacy/">Privacy Policy</a>.</p>
+    <div class="cookie-actions">
+      <button id="cookieAccept" class="btn">OK</button>
+    </div>
+  </div>
+</div>
+<script src="../../js/site.js" defer></script>
+</body>
+</html>

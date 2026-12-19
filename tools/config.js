@@ -11,7 +11,7 @@ module.exports = {
   // Date shown as "Last reviewed" on every guide (ISO). Update when you re-check content.
   lastReviewed: "2026-10-18",
   // Date shown as "Last updated" on the Privacy page only (kept separate so it doesn't claim guides were re-reviewed).
-  privacyUpdated: "2026-12-15",
+  privacyUpdated: "2026-12-19",
   // Homepage category filter: these six chips show first; every other category sits behind "More categories".
   // Reorder from Search Console / AdSense page data when you have it. Each name must match a guide's category (the build checks).
   featuredCategories: ["Excel", "Python", "SQL", "Power BI", "Generative AI", "Project Management"],
@@ -60,7 +60,7 @@ module.exports = {
     "developer-skills-study-guide": "Developer Fundamentals: HTTP, APIs, Debugging"
   },
   // Real last-change dates for sitemap lastmod, for pages that are not guides (guides use their own "reviewed" date).
-  pageUpdated: { "typing-test/": "2026-12-15", "ats-checker/": "2026-12-15", "resume-builder/": "2026-12-14", "aptitude/": "2026-12-10", "contact/": "2026-11-14", "projects/": "2026-11-22", "practice-tests/": "2026-11-27", "about/": "2026-11-27" },
+  pageUpdated: { "interview/": "2026-12-19", "typing-test/": "2026-12-15", "ats-checker/": "2026-12-15", "resume-builder/": "2026-12-14", "aptitude/": "2026-12-10", "contact/": "2026-11-14", "projects/": "2026-11-22", "practice-tests/": "2026-11-27", "about/": "2026-11-27" },
   // Hand-picked "Related guides" shown in each guide's sidebar (slug -> up to 3 slugs). Edit freely;
   // the build fails if a slug doesn't exist. Guides not listed fall back to the first other guides.
   related: {

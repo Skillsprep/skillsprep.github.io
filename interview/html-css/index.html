@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML and CSS Interview Questions for Freshers | SkillPrep</title>
+<meta name="description" content="HTML and CSS interview questions for freshers: semantic tags, box model, flexbox, specificity and more, with sample answers and examples.">
+<link rel="canonical" href="https://skillsprep.github.io/interview/html-css/">
+<meta name="google-site-verification" content="rOGMro0A_ltGwtwagVfnPJFPmn59apiGYOa0LKMT4n8">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0D1B2A">
+<meta property="og:site_name" content="SkillPrep">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HTML and CSS Interview Questions for Freshers | SkillPrep">
+<meta property="og:description" content="HTML and CSS interview questions for freshers: semantic tags, box model, flexbox, specificity and more, with sample answers and examples.">
+<meta property="og:url" content="https://skillsprep.github.io/interview/html-css/">
+<meta property="og:image" content="https://skillsprep.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HTML and CSS Interview Questions for Freshers | SkillPrep">
+<meta name="twitter:description" content="HTML and CSS interview questions for freshers: semantic tags, box model, flexbox, specificity and more, with sample answers and examples.">
+<meta name="twitter:image" content="https://skillsprep.github.io/assets/og-image.png">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../../css/style.css">
+<script>(function(){try{if(localStorage.getItem("skillprep:theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skillsprep.github.io/"},{"@type":"ListItem","position":2,"name":"Interview prep","item":"https://skillsprep.github.io/interview/"},{"@type":"ListItem","position":3,"name":"HTML and CSS","item":"https://skillsprep.github.io/interview/html-css/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9455217122501464" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K5XP2442"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../../" class="logo"><span class="mark" aria-hidden="true">S</span> SkillPrep</a>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="../../" class="nav-home">Home</a>
+      <a href="../../guides/">Study Guides</a>
+      <details class="nav-group">
+        <summary>Practice</summary>
+        <div class="nav-menu">
+          <a href="../../practice-tests/"><b>Practice tests</b><span>Full-length assessments</span></a>
+          <a href="../../aptitude/"><b>Aptitude</b><span>Placement topics, timed mode</span></a>
+          <a href="../../typing-test/"><b>Typing test</b><span>30 seconds to 5 minutes, WPM</span></a>
+          <a href="../../practice-tests/#guide-quizzes"><b>Guide quizzes</b><span>Short checks with explanations</span></a>
+        </div>
+      </details>
+      <a href="../../projects/">Projects</a>
+      <a href="../../interview/" aria-current="page">Interview prep</a>
+      <details class="nav-group">
+        <summary>Resume</summary>
+        <div class="nav-menu">
+          <a href="../../resume-builder/"><b>Resume builder</b><span>Templates, A4 PDF, saved on your device</span></a>
+          <a href="../../ats-checker/"><b>ATS checker</b><span>Keywords, sections and wording</span></a>
+        </div>
+      </details>
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+    </nav>
+    <div class="header-tools">
+    <a class="icon-btn" href="../.././#searchInput" aria-label="Search guides and topics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <button class="burger icon-btn" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true" class="sep">›</span> <a href="../">Interview prep</a> <span aria-hidden="true" class="sep">›</span> <span aria-current="page">HTML and CSS</span></nav>
+  <h1>HTML and CSS Interview Questions</h1><p>HTML and CSS questions test whether you build pages that are well structured, accessible and responsive, not only whether you know tags. The code snippets here are short illustrations to read, and they are not run by the site's tests, so try them in a browser while you study.</p></div></section>
+<div class="container iv-wrap">
+  <div class="card apt-mock-cta"><div><h2>Practise it as a mock interview</h2><p class="muted">Answer first, then compare with the model answer.</p></div><a class="btn" href="../mock/">Start a mock interview</a></div>
+  <h2 class="section-title">8 questions</h2>
+  <div class="iv-tools" id="ivTools"></div>
+  <div class="iv-list">
+    <details class="card iv-q" id="semantic-html">
+    <summary><span class="iv-qtext">What is semantic HTML and why does it matter?</span><span class="iv-level iv-lv-easy">Easy</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>Semantic HTML uses elements that describe the meaning of the content, such as header, nav, main, article, section and footer, instead of generic div elements everywhere. This helps screen readers and other assistive technology understand the page, helps search engines interpret its structure, and makes the code easier for other developers to read.</p>
+      <h3>Sample answer</h3><p>Semantic HTML means choosing tags for their meaning, such as nav for navigation and main for the main content, rather than using div for everything. It improves accessibility, helps search engines understand the page and makes the code easier to maintain.</p>
+      <h3>Example</h3><p>A page built with header, nav, main and footer tells assistive technology where the navigation and the main content are.</p><div class="iv-code"><p class="iv-code-label">HTML example <span class="muted">(Illustration, not run by the site)</span></p><pre class="iv-pre" tabindex="0"><code>&lt;header&gt;
+  &lt;nav&gt;
+    &lt;a href=&quot;/&quot;&gt;Home&lt;/a&gt;
+    &lt;a href=&quot;/about&quot;&gt;About&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h1&gt;Article title&lt;/h1&gt;
+    &lt;p&gt;Content goes here.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;
+&lt;footer&gt;Contact details&lt;/footer&gt;</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#accessibility-basics">What are some basic steps to make a web page accessible?</a></li><li><a href="#block-inline-inline-block">What is the difference between block, inline and inline-block elements?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="box-model">
+    <summary><span class="iv-qtext">Explain the CSS box model.</span><span class="iv-level iv-lv-easy">Easy</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>Every element is a rectangular box made of four layers from inside out: content, padding, border and margin. Padding is space between the content and the border, and margin is space outside the border. By default (content-box) the width you set applies to the content only, so padding and border add to the total size. Setting box-sizing: border-box makes the width include padding and border, which is easier to plan with.</p>
+      <h3>Sample answer</h3><p>The box model says every element has content, then padding, then a border, then margin outside it. With the default content-box sizing, padding and border are added to the width. I usually set box-sizing to border-box so that a width of 200px means the whole box, including padding and border, is 200px.</p>
+      <h3>Example</h3><p>With border-box, a box that is 200px wide with 20px padding and a 2px border still takes 200px of width.</p><div class="iv-code"><p class="iv-code-label">CSS example <span class="muted">(Illustration, not run by the site)</span></p><pre class="iv-pre" tabindex="0"><code>*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.card {
+  width: 200px;
+  padding: 20px;
+  border: 2px solid #333;
+  margin: 16px;
+}</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#block-inline-inline-block">What is the difference between block, inline and inline-block elements?</a></li><li><a href="#position-values">What are the values of the CSS position property?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="block-inline-inline-block">
+    <summary><span class="iv-qtext">What is the difference between block, inline and inline-block elements?</span><span class="iv-level iv-lv-easy">Easy</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>A block element, such as div or p, starts on a new line and takes the full available width, and you can set its width, height, margin and padding. An inline element, such as span or a, flows within a line of text, ignores width and height and its vertical margin does not push other lines apart. An inline-block element flows like inline but accepts width and height like a block.</p>
+      <h3>Sample answer</h3><p>Block elements start on a new line and stretch across the available width. Inline elements sit within the text line and ignore width and height. Inline-block elements sit in the line like inline ones but let me set width and height.</p>
+      <h3>Example</h3><p>Two spans next to each other stay on one line, while two divs stack. Giving a link display: inline-block lets it have a set width and height.</p>
+      <h3>Related questions</h3><ul><li><a href="#box-model">Explain the CSS box model.</a></li><li><a href="#flexbox-vs-grid">When would you use Flexbox and when CSS Grid?</a></li><li><a href="#semantic-html">What is semantic HTML and why does it matter?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="flexbox-vs-grid">
+    <summary><span class="iv-qtext">When would you use Flexbox and when CSS Grid?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>Flexbox lays items out along one axis, a row or a column, and is good for components such as a navigation bar, a row of buttons or centring content. CSS Grid lays items out in two dimensions, rows and columns together, and is good for whole page layouts and card galleries. They work well together, for example a grid for the page and flexbox inside each card.</p>
+      <h3>Sample answer</h3><p>I use Flexbox for one-dimensional layouts such as a nav bar or a row of items that should space out or wrap. I use Grid for two-dimensional layouts where I control rows and columns together, such as a gallery or the overall page layout. Often I use both in one page.</p>
+      <h3>Example</h3><p>A navigation bar with items spread across a row is a flexbox job, while a page with a sidebar and content area is a natural grid.</p><div class="iv-code"><p class="iv-code-label">CSS example <span class="muted">(Illustration, not run by the site)</span></p><pre class="iv-pre" tabindex="0"><code>.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#responsive-design">How do you make a web page responsive?</a></li><li><a href="#position-values">What are the values of the CSS position property?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="css-specificity">
+    <summary><span class="iv-qtext">How does CSS specificity decide which rule wins?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>When several rules target the same element and property, the browser picks the one with the highest specificity. Inline styles rank highest, then IDs, then classes, attributes and pseudo-classes, then element selectors. If two rules are equally specific, the one written later wins. The !important flag overrides normal ordering, but overusing it makes styles hard to maintain.</p>
+      <h3>Sample answer</h3><p>Specificity ranks selectors: inline styles first, then IDs, then classes, attributes and pseudo-classes, then plain element selectors. If specificity is equal, the later rule wins. I try to keep selectors simple, mostly classes, and I avoid !important.</p>
+      <h3>Example</h3><p>Below, the paragraph with class note is coloured red even though the earlier element rule says blue, because a class outranks an element selector.</p><div class="iv-code"><p class="iv-code-label">CSS example <span class="muted">(Illustration, not run by the site)</span></p><pre class="iv-pre" tabindex="0"><code>p.note { color: red; }
+p { color: blue; }</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#box-model">Explain the CSS box model.</a></li><li><a href="#responsive-design">How do you make a web page responsive?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="position-values">
+    <summary><span class="iv-qtext">What are the values of the CSS position property?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>static is the default, where the element follows normal flow. relative keeps the element in the flow but lets you shift it, and it becomes the reference point for absolutely positioned children. absolute removes the element from the flow and positions it against its nearest positioned ancestor. fixed positions it against the browser window, so it stays when scrolling. sticky acts as relative until a scroll threshold is reached and then sticks like fixed.</p>
+      <h3>Sample answer</h3><p>static is normal flow. relative offsets an element from its normal place and acts as an anchor for absolute children. absolute takes the element out of the flow and positions it relative to the nearest positioned ancestor. fixed sticks to the viewport, and sticky switches between relative and fixed as you scroll.</p>
+      <h3>Example</h3><p>A badge on a card is absolutely positioned in the card's corner, so the card itself is given position: relative.</p><div class="iv-code"><p class="iv-code-label">CSS example <span class="muted">(Illustration, not run by the site)</span></p><pre class="iv-pre" tabindex="0"><code>.card { position: relative; }
+.card .badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#box-model">Explain the CSS box model.</a></li><li><a href="#flexbox-vs-grid">When would you use Flexbox and when CSS Grid?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="responsive-design">
+    <summary><span class="iv-qtext">How do you make a web page responsive?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>Responsive design makes a page work on screens of different sizes. Start with the viewport meta tag, so mobile browsers use the device width. Use flexible layouts (percentages, flexbox, grid) and relative units rather than fixed pixel widths, make images scale with max-width: 100%, and add media queries to change the layout at breakpoints. Designing for small screens first and adding rules for larger ones is a common approach.</p>
+      <h3>Sample answer</h3><p>I add the viewport meta tag, use flexible layouts such as flexbox or grid with relative units, make images scale with max-width: 100%, and use media queries to adjust the layout at certain widths. I usually start from the mobile layout and enhance for larger screens.</p>
+      <h3>Example</h3><p>A grid of three columns switches to a single column on narrow screens through a media query.</p><div class="iv-code"><p class="iv-code-label">CSS example <span class="muted">(Illustration, not run by the site)</span></p><pre class="iv-pre" tabindex="0"><code>img { max-width: 100%; height: auto; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .gallery { grid-template-columns: repeat(3, 1fr); }
+}</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#flexbox-vs-grid">When would you use Flexbox and when CSS Grid?</a></li><li><a href="#accessibility-basics">What are some basic steps to make a web page accessible?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="accessibility-basics">
+    <summary><span class="iv-qtext">What are some basic steps to make a web page accessible?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>Accessibility means people with different abilities can use the page. Core steps include using semantic elements and a logical heading order, giving every image an alt attribute that describes it (or an empty alt if it is purely decorative), connecting form fields to labels, making everything usable with a keyboard with a visible focus outline, and keeping text colour contrast high enough to read. Test with the keyboard and a screen reader where you can.</p>
+      <h3>Sample answer</h3><p>I use semantic HTML and a proper heading order, add meaningful alt text to images, connect every form input to a label, make sure the page works with the keyboard only and shows where the focus is, and check that text has enough colour contrast.</p>
+      <h3>Example</h3><p>A label linked to an input lets a screen reader announce the field's name, and clicking the label focuses the field.</p><div class="iv-code"><p class="iv-code-label">HTML example <span class="muted">(Illustration, not run by the site)</span></p><pre class="iv-pre" tabindex="0"><code>&lt;label for=&quot;email&quot;&gt;Email address&lt;/label&gt;
+&lt;input id=&quot;email&quot; type=&quot;email&quot; name=&quot;email&quot;&gt;
+
+&lt;img src=&quot;chart.png&quot; alt=&quot;Bar chart of monthly sales rising from January to June&quot;&gt;</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#semantic-html">What is semantic HTML and why does it matter?</a></li><li><a href="#responsive-design">How do you make a web page responsive?</a></li></ul>
+    </div>
+  </details>
+  </div>
+  
+  <div class="card"><h2>More interview topics</h2><ul><li><a href="../javascript/">JavaScript</a></li><li><a href="../sql/">SQL</a></li><li><a href="../">All interview categories</a></li></ul>
+  <p class="muted">These are original practice questions, not taken from any company's interviews. Use the sample answers as a structure, and replace the details with your own facts.</p></div>
+</div>
+<script src="../../js/interview.js" defer></script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="foot-intro">
+        <h2 class="foot-h">SkillPrep</h2>
+        <p class="foot-about">Free, concept-first study guides and unofficial practice tests for everyday work skills. Learn the "why" behind every answer.</p>
+      </div>
+      <nav aria-labelledby="footLearn">
+        <h2 class="foot-h" id="footLearn">Learning resources</h2>
+        <a href="../.././#guides">All learning resources</a>
+        <a href="../../guides/">Study guides by subject</a>
+        <a href="../../guides/excel-study-guide/">Excel Study Guide</a>
+        <a href="../../guides/python-study-guide/">Python Fundamentals</a>
+        <a href="../../guides/advanced-python-study-guide/">Advanced Python Study Guide</a>
+      </nav>
+      <nav aria-labelledby="footPractice">
+        <h2 class="foot-h" id="footPractice">Practice &amp; projects</h2>
+        <a href="../../practice-tests/">Practice tests</a>
+        <a href="../../aptitude/">Aptitude practice</a>
+        <a href="../../typing-test/">Typing speed test</a>
+        <a href="../../interview/">Interview preparation</a>
+        <a href="../../practice-tests/#guide-quizzes">Short guide quizzes</a>
+        <a href="../../projects/">Hands-on projects</a>
+        <a href="../../resume-builder/">Resume builder</a>
+        <a href="../../ats-checker/">ATS resume checker</a>
+        <a href="../../projects/sales-cleanup-excel-sheets/">Clean and Analyse a Messy Sales File</a>
+        <a href="../../projects/shop-sql-queries/">Answer Business Questions with SQL</a>
+        <a href="../../projects/power-bi-sales-model/">Build a Star Schema and DAX Measures in Power BI</a>
+      </nav>
+      <nav aria-labelledby="footAbout">
+        <h2 class="foot-h" id="footAbout">About &amp; policies</h2>
+        <a href="../../about/">About</a>
+        <a href="../../contact/">Contact</a>
+        <a href="../../privacy/">Privacy policy</a>
+        <a href="../../terms/">Terms of use</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SkillPrep. All rights reserved.</span>
+      <span>Independent educational site. Not affiliated with LinkedIn, Microsoft or any other vendor; product names are trademarks of their owners.</span>
+    </div>
+  </div>
+</footer>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+<div id="cookieConsent" class="cookie-consent" role="region" aria-label="Cookie and advertising notice" hidden>
+  <div class="cookie-inner">
+    <p>SkillPrep stores your quiz progress, theme choice and this notice in your browser's local storage, and sets no cookies of its own. Ads are served by Google AdSense, which may use cookies<span class="ck-more">; where the law requires it, Google shows its own consent choices</span>. See our <a href="../../privacy/">Privacy Policy</a>.</p>
+    <div class="cookie-actions">
+      <button id="cookieAccept" class="btn">OK</button>
+    </div>
+  </div>
+</div>
+<script src="../../js/site.js" defer></script>
+</body>
+</html>
