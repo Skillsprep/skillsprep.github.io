@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Interview Questions for Freshers | SkillPrep</title>
+<meta name="description" content="Python interview questions for freshers with explanations, sample answers, tested code examples and related questions. Free, no sign-up.">
+<link rel="canonical" href="https://skillsprep.github.io/interview/python/">
+<meta name="google-site-verification" content="rOGMro0A_ltGwtwagVfnPJFPmn59apiGYOa0LKMT4n8">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0D1B2A">
+<meta property="og:site_name" content="SkillPrep">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Python Interview Questions for Freshers | SkillPrep">
+<meta property="og:description" content="Python interview questions for freshers with explanations, sample answers, tested code examples and related questions. Free, no sign-up.">
+<meta property="og:url" content="https://skillsprep.github.io/interview/python/">
+<meta property="og:image" content="https://skillsprep.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Python Interview Questions for Freshers | SkillPrep">
+<meta name="twitter:description" content="Python interview questions for freshers with explanations, sample answers, tested code examples and related questions. Free, no sign-up.">
+<meta name="twitter:image" content="https://skillsprep.github.io/assets/og-image.png">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../../css/style.css">
+<script>(function(){try{if(localStorage.getItem("skillprep:theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skillsprep.github.io/"},{"@type":"ListItem","position":2,"name":"Interview prep","item":"https://skillsprep.github.io/interview/"},{"@type":"ListItem","position":3,"name":"Python","item":"https://skillsprep.github.io/interview/python/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9455217122501464" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K5XP2442"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../../" class="logo"><span class="mark" aria-hidden="true">S</span> SkillPrep</a>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="../../" class="nav-home">Home</a>
+      <a href="../../guides/">Study Guides</a>
+      <details class="nav-group">
+        <summary>Practice</summary>
+        <div class="nav-menu">
+          <a href="../../practice-tests/"><b>Practice tests</b><span>Full-length assessments</span></a>
+          <a href="../../aptitude/"><b>Aptitude</b><span>Placement topics, timed mode</span></a>
+          <a href="../../typing-test/"><b>Typing test</b><span>30 seconds to 5 minutes, WPM</span></a>
+          <a href="../../practice-tests/#guide-quizzes"><b>Guide quizzes</b><span>Short checks with explanations</span></a>
+        </div>
+      </details>
+      <a href="../../projects/">Projects</a>
+      <a href="../../interview/" aria-current="page">Interview prep</a>
+      <details class="nav-group">
+        <summary>Resume</summary>
+        <div class="nav-menu">
+          <a href="../../resume-builder/"><b>Resume builder</b><span>Templates, A4 PDF, saved on your device</span></a>
+          <a href="../../ats-checker/"><b>ATS checker</b><span>Keywords, sections and wording</span></a>
+        </div>
+      </details>
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+    </nav>
+    <div class="header-tools">
+    <a class="icon-btn" href="../.././#searchInput" aria-label="Search guides and topics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <button class="burger icon-btn" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true" class="sep">›</span> <a href="../">Interview prep</a> <span aria-hidden="true" class="sep">›</span> <span aria-current="page">Python</span></nav>
+  <h1>Python Interview Questions</h1><p>Python questions for freshers usually test whether you understand how the language behaves, not whether you can recite syntax. Each question below has a plain explanation, an answer you can adapt to your own words, and a short example whose output was checked by running it.</p></div></section>
+<div class="container iv-wrap">
+  <div class="card apt-mock-cta"><div><h2>Practise it as a mock interview</h2><p class="muted">Answer first, then compare with the model answer.</p></div><a class="btn" href="../mock/">Start a mock interview</a></div>
+  <h2 class="section-title">7 questions</h2>
+  <div class="iv-tools" id="ivTools"></div>
+  <div class="iv-list">
+    <details class="card iv-q" id="mutable-vs-immutable">
+    <summary><span class="iv-qtext">What is the difference between mutable and immutable objects in Python?</span><span class="iv-level iv-lv-easy">Easy</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>A mutable object can be changed after it is created, and an immutable one cannot. Lists, dictionaries and sets are mutable. Integers, floats, strings and tuples are immutable. The difference matters because several names can point to the same object, so changing a mutable object through one name is visible through every other name.</p>
+      <h3>Sample answer</h3><p>Mutable objects such as lists and dictionaries can be changed in place, while immutable objects such as strings and tuples cannot be changed once created. If two variables refer to the same list, a change made through one shows up in the other. With an immutable type, any change creates a new object instead.</p>
+      <h3>Example</h3><p>Appending to a list through a second name changes the original list. Trying to assign to an item of a tuple raises a TypeError.</p><div class="iv-code"><p class="iv-code-label">Python example <span class="muted">(Run with Python to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>a = [1, 2, 3]
+b = a
+b.append(4)
+print(a)
+
+t = (1, 2, 3)
+try:
+    t[0] = 9
+except TypeError as e:
+    print(&quot;TypeError:&quot;, e)</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>[1, 2, 3, 4]
+TypeError: 'tuple' object does not support item assignment</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#list-tuple-set-dict">How are a list, a tuple, a set and a dictionary different?</a></li><li><a href="#is-vs-equals">What is the difference between == and is in Python?</a></li><li><a href="#mutable-default-argument">What goes wrong when a function uses a mutable default argument such as a list?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="list-tuple-set-dict">
+    <summary><span class="iv-qtext">How are a list, a tuple, a set and a dictionary different?</span><span class="iv-level iv-lv-easy">Easy</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>A list is an ordered, changeable collection that allows duplicates. A tuple is ordered but cannot be changed. A set holds unique items with no position, so you cannot index it. A dictionary maps keys to values and its keys must be unique and hashable. Choose by what you need: order and change, a fixed record, uniqueness, or lookup by key.</p>
+      <h3>Sample answer</h3><p>I use a list when I need an ordered collection that can grow, a tuple for a fixed group of values such as a coordinate, a set when I only care about unique items or fast membership checks, and a dictionary when I need to look values up by a key.</p>
+      <h3>Example</h3><p>Turning a list with repeated values into a set removes the repeats. A tuple holds a point, and a dictionary finds an age by name.</p><div class="iv-code"><p class="iv-code-label">Python example <span class="muted">(Run with Python to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>items = [1, 2, 2, 3]
+print(len(items), len(set(items)))
+
+point = (2, 5)
+ages = {&quot;Asha&quot;: 21, &quot;Ravi&quot;: 22}
+print(point[0], ages[&quot;Ravi&quot;])</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>4 3
+2 22</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#mutable-vs-immutable">What is the difference between mutable and immutable objects in Python?</a></li><li><a href="#list-comprehension-vs-generator">What is the difference between a list comprehension and a generator expression?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="is-vs-equals">
+    <summary><span class="iv-qtext">What is the difference between == and is in Python?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>The == operator asks whether two objects have equal values. The is operator asks whether two names refer to the very same object in memory. Two separate lists with the same contents are equal but are not the same object. Use is for checks against None, and == for comparing values.</p>
+      <h3>Sample answer</h3><p>== compares values and is compares identity. Two different lists holding the same items are equal, so == gives True, but they are separate objects, so is gives False. I use is only for singletons such as None, for example x is None.</p>
+      <h3>Example</h3><p>Two lists with the same items compare equal, but only a second name for the first list is the same object.</p><div class="iv-code"><p class="iv-code-label">Python example <span class="muted">(Run with Python to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>a = [1, 2]
+b = [1, 2]
+print(a == b, a is b)
+
+c = a
+print(c is a)</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>True False
+True</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#mutable-vs-immutable">What is the difference between mutable and immutable objects in Python?</a></li><li><a href="#mutable-default-argument">What goes wrong when a function uses a mutable default argument such as a list?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="mutable-default-argument">
+    <summary><span class="iv-qtext">What goes wrong when a function uses a mutable default argument such as a list?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>Python creates a default value once, when the function is defined, not each time it is called. If that default is a list, every call that relies on it shares the same list, so items from earlier calls remain. The usual fix is to use None as the default and create a new list inside the function when the argument is None.</p>
+      <h3>Sample answer</h3><p>The default list is created once when the function is defined, so all calls that do not pass their own list share it and keep adding to it. I avoid this by defaulting to None and creating a fresh list inside the function.</p>
+      <h3>Example</h3><p>Calling the first function twice returns a list that grows across calls. The None-based version gives a fresh list each time.</p><div class="iv-code"><p class="iv-code-label">Python example <span class="muted">(Run with Python to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>def add(item, bucket=[]):
+    bucket.append(item)
+    return bucket
+
+print(add(1))
+print(add(2))
+
+def add_safe(item, bucket=None):
+    if bucket is None:
+        bucket = []
+    bucket.append(item)
+    return bucket
+
+print(add_safe(1))
+print(add_safe(2))</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>[1]
+[1, 2]
+[1]
+[2]</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#mutable-vs-immutable">What is the difference between mutable and immutable objects in Python?</a></li><li><a href="#is-vs-equals">What is the difference between == and is in Python?</a></li><li><a href="#exception-handling">How does exception handling work with try, except and finally?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="exception-handling">
+    <summary><span class="iv-qtext">How does exception handling work with try, except and finally?</span><span class="iv-level iv-lv-easy">Easy</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>Code that might fail goes in the try block. If an error of a matching type is raised, the matching except block runs instead of the program stopping. The finally block runs in every case, whether or not an error happened, so it is the place for clean-up such as closing a file. Catch specific exceptions rather than everything, so real bugs are not hidden.</p>
+      <h3>Sample answer</h3><p>I put the risky code in try, handle the specific errors I expect in except, and put clean-up code in finally because it always runs. I avoid a bare except, since it can hide mistakes I did not expect.</p>
+      <h3>Example</h3><p>A division function returns a message for division by zero, and finally prints a line on both calls. Note that finally runs before the returned value is printed.</p><div class="iv-code"><p class="iv-code-label">Python example <span class="muted">(Run with Python to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>def divide(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return &quot;cannot divide by zero&quot;
+    finally:
+        print(&quot;done&quot;)
+
+print(divide(6, 3))
+print(divide(1, 0))</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>done
+2.0
+done
+cannot divide by zero</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#mutable-default-argument">What goes wrong when a function uses a mutable default argument such as a list?</a></li><li><a href="#decorators">What is a decorator in Python and why would you use one?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="list-comprehension-vs-generator">
+    <summary><span class="iv-qtext">What is the difference between a list comprehension and a generator expression?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>A list comprehension builds the whole list in memory straight away. A generator expression, written with round brackets, produces one value at a time only when asked, so it uses very little memory and suits large or endless sequences. A generator can be used only once: after its values are consumed, it is empty.</p>
+      <h3>Sample answer</h3><p>A list comprehension creates all the items at once and stores them, while a generator expression creates them one at a time as needed. I use a generator when I only loop over the values once or the data is large, and a list when I need to index it or use it several times.</p>
+      <h3>Example</h3><p>The list holds all five squares. The generator hands out the first two on request, and sum then adds only what is left.</p><div class="iv-code"><p class="iv-code-label">Python example <span class="muted">(Run with Python to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>squares = [n * n for n in range(5)]
+lazy = (n * n for n in range(5))
+print(squares)
+print(next(lazy), next(lazy))
+print(sum(lazy))</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>[0, 1, 4, 9, 16]
+0 1
+29</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#list-tuple-set-dict">How are a list, a tuple, a set and a dictionary different?</a></li><li><a href="#decorators">What is a decorator in Python and why would you use one?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="decorators">
+    <summary><span class="iv-qtext">What is a decorator in Python and why would you use one?</span><span class="iv-level iv-lv-hard">Hard</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>A decorator is a function that takes another function and returns a new function that adds behaviour around it, such as logging, timing or checking permissions. The @name line above a function definition is shorthand for passing the function to the decorator and using the result in its place. In real code, functools.wraps is added to keep the original function's name and documentation.</p>
+      <h3>Sample answer</h3><p>A decorator wraps a function to add behaviour without changing the function's own code. I would use one for something that repeats across many functions, such as timing or logging. The @ syntax applies it, and I add functools.wraps so the wrapped function keeps its name.</p>
+      <h3>Example</h3><p>A shout decorator calls the original function and turns its result to upper case.</p><div class="iv-code"><p class="iv-code-label">Python example <span class="muted">(Run with Python to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>def shout(func):
+    def wrapper(*args, **kwargs):
+        return func(*args, **kwargs).upper()
+    return wrapper
+
+@shout
+def greet(name):
+    return &quot;hello, &quot; + name
+
+print(greet(&quot;asha&quot;))</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>HELLO, ASHA</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#list-comprehension-vs-generator">What is the difference between a list comprehension and a generator expression?</a></li><li><a href="#exception-handling">How does exception handling work with try, except and finally?</a></li></ul>
+    </div>
+  </details>
+  </div>
+  
+  <div class="card"><h2>More interview topics</h2><ul><li><a href="../technical/">Technical</a></li><li><a href="../java/">Java</a></li><li><a href="../">All interview categories</a></li></ul>
+  <p class="muted">These are original practice questions, not taken from any company's interviews. Use the sample answers as a structure, and replace the details with your own facts.</p></div>
+</div>
+<script src="../../js/interview.js" defer></script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="foot-intro">
+        <h2 class="foot-h">SkillPrep</h2>
+        <p class="foot-about">Free, concept-first study guides and unofficial practice tests for everyday work skills. Learn the "why" behind every answer.</p>
+      </div>
+      <nav aria-labelledby="footLearn">
+        <h2 class="foot-h" id="footLearn">Learning resources</h2>
+        <a href="../.././#guides">All learning resources</a>
+        <a href="../../guides/">Study guides by subject</a>
+        <a href="../../guides/excel-study-guide/">Excel Study Guide</a>
+        <a href="../../guides/python-study-guide/">Python Fundamentals</a>
+        <a href="../../guides/advanced-python-study-guide/">Advanced Python Study Guide</a>
+      </nav>
+      <nav aria-labelledby="footPractice">
+        <h2 class="foot-h" id="footPractice">Practice &amp; projects</h2>
+        <a href="../../practice-tests/">Practice tests</a>
+        <a href="../../aptitude/">Aptitude practice</a>
+        <a href="../../typing-test/">Typing speed test</a>
+        <a href="../../interview/">Interview preparation</a>
+        <a href="../../practice-tests/#guide-quizzes">Short guide quizzes</a>
+        <a href="../../projects/">Hands-on projects</a>
+        <a href="../../resume-builder/">Resume builder</a>
+        <a href="../../ats-checker/">ATS resume checker</a>
+        <a href="../../projects/sales-cleanup-excel-sheets/">Clean and Analyse a Messy Sales File</a>
+        <a href="../../projects/shop-sql-queries/">Answer Business Questions with SQL</a>
+        <a href="../../projects/power-bi-sales-model/">Build a Star Schema and DAX Measures in Power BI</a>
+      </nav>
+      <nav aria-labelledby="footAbout">
+        <h2 class="foot-h" id="footAbout">About &amp; policies</h2>
+        <a href="../../about/">About</a>
+        <a href="../../contact/">Contact</a>
+        <a href="../../privacy/">Privacy policy</a>
+        <a href="../../terms/">Terms of use</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SkillPrep. All rights reserved.</span>
+      <span>Independent educational site. Not affiliated with LinkedIn, Microsoft or any other vendor; product names are trademarks of their owners.</span>
+    </div>
+  </div>
+</footer>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+<div id="cookieConsent" class="cookie-consent" role="region" aria-label="Cookie and advertising notice" hidden>
+  <div class="cookie-inner">
+    <p>SkillPrep stores your quiz progress, theme choice and this notice in your browser's local storage, and sets no cookies of its own. Ads are served by Google AdSense, which may use cookies<span class="ck-more">; where the law requires it, Google shows its own consent choices</span>. See our <a href="../../privacy/">Privacy Policy</a>.</p>
+    <div class="cookie-actions">
+      <button id="cookieAccept" class="btn">OK</button>
+    </div>
+  </div>
+</div>
+<script src="../../js/site.js" defer></script>
+</body>
+</html>

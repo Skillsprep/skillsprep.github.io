@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Interview Questions for Freshers | SkillPrep</title>
+<meta name="description" content="Java interview questions for freshers with explanations, sample answers, compiled and run code examples and related questions. Free, no sign-up.">
+<link rel="canonical" href="https://skillsprep.github.io/interview/java/">
+<meta name="google-site-verification" content="rOGMro0A_ltGwtwagVfnPJFPmn59apiGYOa0LKMT4n8">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0D1B2A">
+<meta property="og:site_name" content="SkillPrep">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Java Interview Questions for Freshers | SkillPrep">
+<meta property="og:description" content="Java interview questions for freshers with explanations, sample answers, compiled and run code examples and related questions. Free, no sign-up.">
+<meta property="og:url" content="https://skillsprep.github.io/interview/java/">
+<meta property="og:image" content="https://skillsprep.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Java Interview Questions for Freshers | SkillPrep">
+<meta name="twitter:description" content="Java interview questions for freshers with explanations, sample answers, compiled and run code examples and related questions. Free, no sign-up.">
+<meta name="twitter:image" content="https://skillsprep.github.io/assets/og-image.png">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../../css/style.css">
+<script>(function(){try{if(localStorage.getItem("skillprep:theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skillsprep.github.io/"},{"@type":"ListItem","position":2,"name":"Interview prep","item":"https://skillsprep.github.io/interview/"},{"@type":"ListItem","position":3,"name":"Java","item":"https://skillsprep.github.io/interview/java/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9455217122501464" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K5XP2442"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../../" class="logo"><span class="mark" aria-hidden="true">S</span> SkillPrep</a>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="../../" class="nav-home">Home</a>
+      <a href="../../guides/">Study Guides</a>
+      <details class="nav-group">
+        <summary>Practice</summary>
+        <div class="nav-menu">
+          <a href="../../practice-tests/"><b>Practice tests</b><span>Full-length assessments</span></a>
+          <a href="../../aptitude/"><b>Aptitude</b><span>Placement topics, timed mode</span></a>
+          <a href="../../typing-test/"><b>Typing test</b><span>30 seconds to 5 minutes, WPM</span></a>
+          <a href="../../practice-tests/#guide-quizzes"><b>Guide quizzes</b><span>Short checks with explanations</span></a>
+        </div>
+      </details>
+      <a href="../../projects/">Projects</a>
+      <a href="../../interview/" aria-current="page">Interview prep</a>
+      <details class="nav-group">
+        <summary>Resume</summary>
+        <div class="nav-menu">
+          <a href="../../resume-builder/"><b>Resume builder</b><span>Templates, A4 PDF, saved on your device</span></a>
+          <a href="../../ats-checker/"><b>ATS checker</b><span>Keywords, sections and wording</span></a>
+        </div>
+      </details>
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+    </nav>
+    <div class="header-tools">
+    <a class="icon-btn" href="../.././#searchInput" aria-label="Search guides and topics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <button class="burger icon-btn" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true" class="sep">›</span> <a href="../">Interview prep</a> <span aria-hidden="true" class="sep">›</span> <span aria-current="page">Java</span></nav>
+  <h1>Java Interview Questions</h1><p>Java questions for freshers focus on how the language and its runtime work, and on core object-oriented ideas. Every Java example below was compiled and run to check its output, so you can rely on the results shown.</p></div></section>
+<div class="container iv-wrap">
+  <div class="card apt-mock-cta"><div><h2>Practise it as a mock interview</h2><p class="muted">Answer first, then compare with the model answer.</p></div><a class="btn" href="../mock/">Start a mock interview</a></div>
+  <h2 class="section-title">8 questions</h2>
+  <div class="iv-tools" id="ivTools"></div>
+  <div class="iv-list">
+    <details class="card iv-q" id="jdk-jre-jvm">
+    <summary><span class="iv-qtext">What is the difference between JDK, JRE and JVM?</span><span class="iv-level iv-lv-easy">Easy</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>The JVM (Java Virtual Machine) runs Java bytecode and is what makes Java programs portable across systems. The JRE (Java Runtime Environment) was the package of the JVM plus the standard class libraries needed to run programs. The JDK (Java Development Kit) adds development tools such as the javac compiler. In recent Java versions a separate JRE download is no longer the usual route, but the three terms are still asked about.</p>
+      <h3>Sample answer</h3><p>The JVM executes bytecode. The JRE is the JVM plus the libraries needed to run a Java program. The JDK includes the JRE's contents and also the tools to develop programs, such as the javac compiler. So to write and compile code I need the JDK, and to only run it I need a runtime.</p>
+      <h3>Example</h3><p>You write Main.java, compile it with javac from the JDK to get Main.class, and the JVM then runs that bytecode.</p>
+      <h3>Related questions</h3><ul><li><a href="#string-pool-and-equals">Why does == give false for two equal strings in Java while equals gives true?</a></li><li><a href="../technical/#compiler-vs-interpreter">What is the difference between a compiler and an interpreter?</a> <span class="muted">(Technical)</span></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="string-pool-and-equals">
+    <summary><span class="iv-qtext">Why does == give false for two equal strings in Java while equals gives true?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>The == operator compares references, meaning whether two variables point to the same object. The equals method on String compares the characters. String literals with the same text are shared from the string pool, so two such literals are the same object. A string made with new String creates a separate object, so == is false even though the text is equal. Always use equals to compare string contents.</p>
+      <h3>Sample answer</h3><p>== checks whether both variables refer to the same object, and equals checks whether the text is the same. Two identical literals point to one pooled object, so == is true for them, but new String creates a new object, so == is false while equals is still true. I always compare strings with equals.</p>
+      <h3>Example</h3><p>Two literals are the same pooled object. A string created with new is a different object with the same characters.</p><div class="iv-code"><p class="iv-code-label">Java example <span class="muted">(Run with Java to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>public class Main {
+    public static void main(String[] args) {
+        String a = &quot;hello&quot;;
+        String b = &quot;hello&quot;;
+        String c = new String(&quot;hello&quot;);
+        System.out.println(a == b);
+        System.out.println(a == c);
+        System.out.println(a.equals(c));
+    }
+}</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>true
+false
+true</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#equals-and-hashcode">Why must you override hashCode when you override equals?</a></li><li><a href="../python/#is-vs-equals">What is the difference between == and is in Python?</a> <span class="muted">(Python)</span></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="overloading-vs-overriding">
+    <summary><span class="iv-qtext">What is the difference between method overloading and method overriding?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>Overloading means several methods in the same class share a name but have different parameter lists, and the compiler picks one based on the arguments. Overriding means a subclass provides its own version of a method that its parent already has, with the same signature, and the version that runs depends on the actual object at run time. Overloading is resolved at compile time and overriding at run time.</p>
+      <h3>Sample answer</h3><p>Overloading is the same method name with different parameters in one class, chosen by the compiler. Overriding is a subclass redefining a parent's method with the same signature, and Java chooses the version at run time from the object's real type. A parent reference to a child object therefore calls the child's method.</p>
+      <h3>Example</h3><p>The Printer class has show(int) and show(String). A Base variable holding a Child object calls Child's hello method.</p><div class="iv-code"><p class="iv-code-label">Java example <span class="muted">(Run with Java to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>class Printer {
+    void show(int x) { System.out.println(&quot;int &quot; + x); }
+    void show(String s) { System.out.println(&quot;string &quot; + s); }
+}
+
+class Base {
+    void hello() { System.out.println(&quot;base&quot;); }
+}
+
+class Child extends Base {
+    @Override
+    void hello() { System.out.println(&quot;child&quot;); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Printer p = new Printer();
+        p.show(5);
+        p.show(&quot;five&quot;);
+        Base b = new Child();
+        b.hello();
+    }
+}</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>int 5
+string five
+child</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#abstract-class-vs-interface">When would you use an abstract class and when an interface?</a></li><li><a href="../technical/#oop-pillars">What are the four pillars of object-oriented programming?</a> <span class="muted">(Technical)</span></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="abstract-class-vs-interface">
+    <summary><span class="iv-qtext">When would you use an abstract class and when an interface?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>An interface describes what a class can do, as a contract, and a class can implement many interfaces. An abstract class is a partly built class that can hold fields, constructors and shared method code, and a class can extend only one class. Use an interface to define a capability that unrelated classes share, and an abstract class when closely related classes share state or code. Since Java 8 interfaces can also have default methods.</p>
+      <h3>Sample answer</h3><p>I use an interface for a contract that different classes can implement, since a class can implement several. I use an abstract class when subclasses are closely related and share fields or method code. A class can extend only one abstract class but implement many interfaces.</p>
+      <h3>Example</h3><p>Shape is an interface with area(). Base is an abstract-style parent with shared code, and Square implements the contract.</p><div class="iv-code"><p class="iv-code-label">Java example <span class="muted">(Run with Java to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>interface Shape {
+    double area();
+}
+
+abstract class Base implements Shape {
+    String name() { return &quot;shape&quot;; }
+}
+
+class Square extends Base {
+    private final double side;
+    Square(double side) { this.side = side; }
+    public double area() { return side * side; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Shape s = new Square(3);
+        System.out.println(s.area());
+    }
+}</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>9.0</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#overloading-vs-overriding">What is the difference between method overloading and method overriding?</a></li><li><a href="../technical/#oop-pillars">What are the four pillars of object-oriented programming?</a> <span class="muted">(Technical)</span></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="equals-and-hashcode">
+    <summary><span class="iv-qtext">Why must you override hashCode when you override equals?</span><span class="iv-level iv-lv-hard">Hard</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>Hash-based collections such as HashSet and HashMap first use hashCode to find a bucket and then use equals to compare items in it. The rule is that equal objects must return the same hash code. If a class overrides equals but not hashCode, two equal objects can land in different buckets, so the collection may treat them as different. Without any override, equality is identity, so two objects with the same field values count as different.</p>
+      <h3>Sample answer</h3><p>HashSet and HashMap rely on both methods: hashCode picks the bucket and equals confirms a match. If I override equals but not hashCode, equal objects may get different hash codes and the collection can store duplicates or fail to find items. So equal objects must always have equal hash codes.</p>
+      <h3>Example</h3><p>Two points with the same coordinates are added to a set. Without equals and hashCode the set keeps both. With them it keeps one.</p><div class="iv-code"><p class="iv-code-label">Java example <span class="muted">(Run with Java to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
+
+class Point {
+    final int x, y;
+    Point(int x, int y) { this.x = x; this.y = y; }
+}
+
+class GoodPoint {
+    final int x, y;
+    GoodPoint(int x, int y) { this.x = x; this.y = y; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof GoodPoint)) return false;
+        GoodPoint p = (GoodPoint) o;
+        return x == p.x &amp;&amp; y == p.y;
+    }
+
+    @Override
+    public int hashCode() { return Objects.hash(x, y); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Set&lt;Point&gt; a = new HashSet&lt;&gt;();
+        a.add(new Point(1, 2));
+        a.add(new Point(1, 2));
+
+        Set&lt;GoodPoint&gt; b = new HashSet&lt;&gt;();
+        b.add(new GoodPoint(1, 2));
+        b.add(new GoodPoint(1, 2));
+
+        System.out.println(a.size());
+        System.out.println(b.size());
+    }
+}</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>2
+1</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#string-pool-and-equals">Why does == give false for two equal strings in Java while equals gives true?</a></li><li><a href="#arraylist-vs-linkedlist">What is the difference between ArrayList and LinkedList?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="checked-vs-unchecked-exceptions">
+    <summary><span class="iv-qtext">What is the difference between checked and unchecked exceptions in Java?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>Checked exceptions, such as IOException, are checked by the compiler: the code must either catch them or declare them with throws. They represent problems a program may reasonably recover from. Unchecked exceptions are subclasses of RuntimeException (for example NullPointerException and NumberFormatException) and the compiler does not force you to handle them. They usually point to a programming error. Errors, such as OutOfMemoryError, are separate and are not normally caught.</p>
+      <h3>Sample answer</h3><p>The compiler forces me to handle checked exceptions, either with try-catch or a throws clause, while unchecked exceptions, which extend RuntimeException, do not need to be declared. I catch a specific exception where I can do something useful about it, such as returning a default when text is not a valid number.</p>
+      <h3>Example</h3><p>Parsing the text abc as a number throws NumberFormatException, which is unchecked. The method below catches it and returns -1.</p><div class="iv-code"><p class="iv-code-label">Java example <span class="muted">(Run with Java to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>public class Main {
+    static int parse(String s) {
+        try {
+            return Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(parse(&quot;42&quot;));
+        System.out.println(parse(&quot;abc&quot;));
+    }
+}</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>42
+-1</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="../python/#exception-handling">How does exception handling work with try, except and finally?</a> <span class="muted">(Python)</span></li><li><a href="#final-finally-finalize">What is the difference between final, finally and finalize?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="final-finally-finalize">
+    <summary><span class="iv-qtext">What is the difference between final, finally and finalize?</span><span class="iv-level iv-lv-easy">Easy</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>The three look alike but are unrelated. The final keyword makes a variable a constant, stops a method being overridden or stops a class being extended. The finally block follows try and catch and runs whether or not an exception occurred, so it is used for clean-up. The finalize method was an old hook the garbage collector could call before removing an object, but it is deprecated and should not be used.</p>
+      <h3>Sample answer</h3><p>final is a keyword for constants, and for methods and classes that cannot be overridden or extended. finally is a block that always runs after try and catch, used for clean-up. finalize was a method called before garbage collection, which is deprecated, so I would not rely on it.</p>
+      <h3>Example</h3><p>A final variable cannot be reassigned, and a finally block closes a resource even if an exception was thrown.</p>
+      <h3>Related questions</h3><ul><li><a href="#checked-vs-unchecked-exceptions">What is the difference between checked and unchecked exceptions in Java?</a></li><li><a href="#arraylist-vs-linkedlist">What is the difference between ArrayList and LinkedList?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="arraylist-vs-linkedlist">
+    <summary><span class="iv-qtext">What is the difference between ArrayList and LinkedList?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>ArrayList stores items in a resizable array, so reading by index is fast and adding at the end is usually fast, but inserting or removing in the middle shifts items. LinkedList stores items in linked nodes, so adding or removing at a known position does not shift anything, but reaching an index means walking the list. For most everyday uses ArrayList is the better default.</p>
+      <h3>Sample answer</h3><p>ArrayList is backed by an array, so get by index is fast, while inserting in the middle is slower because items move. LinkedList is a chain of nodes, so inserting at a known node is cheap but access by index is slow. I use ArrayList by default and LinkedList only when I mainly add and remove at the ends or through an iterator.</p>
+      <h3>Example</h3><p>Reading the 500th item is quick in an ArrayList but needs 500 steps along the chain in a LinkedList.</p>
+      <h3>Related questions</h3><ul><li><a href="#equals-and-hashcode">Why must you override hashCode when you override equals?</a></li><li><a href="../dsa/#array-vs-linked-list">What is the difference between an array and a linked list?</a> <span class="muted">(Data Structures and Algorithms)</span></li></ul>
+    </div>
+  </details>
+  </div>
+  
+  <div class="card"><h2>More interview topics</h2><ul><li><a href="../python/">Python</a></li><li><a href="../javascript/">JavaScript</a></li><li><a href="../">All interview categories</a></li></ul>
+  <p class="muted">These are original practice questions, not taken from any company's interviews. Use the sample answers as a structure, and replace the details with your own facts.</p></div>
+</div>
+<script src="../../js/interview.js" defer></script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="foot-intro">
+        <h2 class="foot-h">SkillPrep</h2>
+        <p class="foot-about">Free, concept-first study guides and unofficial practice tests for everyday work skills. Learn the "why" behind every answer.</p>
+      </div>
+      <nav aria-labelledby="footLearn">
+        <h2 class="foot-h" id="footLearn">Learning resources</h2>
+        <a href="../.././#guides">All learning resources</a>
+        <a href="../../guides/">Study guides by subject</a>
+        <a href="../../guides/excel-study-guide/">Excel Study Guide</a>
+        <a href="../../guides/python-study-guide/">Python Fundamentals</a>
+        <a href="../../guides/advanced-python-study-guide/">Advanced Python Study Guide</a>
+      </nav>
+      <nav aria-labelledby="footPractice">
+        <h2 class="foot-h" id="footPractice">Practice &amp; projects</h2>
+        <a href="../../practice-tests/">Practice tests</a>
+        <a href="../../aptitude/">Aptitude practice</a>
+        <a href="../../typing-test/">Typing speed test</a>
+        <a href="../../interview/">Interview preparation</a>
+        <a href="../../practice-tests/#guide-quizzes">Short guide quizzes</a>
+        <a href="../../projects/">Hands-on projects</a>
+        <a href="../../resume-builder/">Resume builder</a>
+        <a href="../../ats-checker/">ATS resume checker</a>
+        <a href="../../projects/sales-cleanup-excel-sheets/">Clean and Analyse a Messy Sales File</a>
+        <a href="../../projects/shop-sql-queries/">Answer Business Questions with SQL</a>
+        <a href="../../projects/power-bi-sales-model/">Build a Star Schema and DAX Measures in Power BI</a>
+      </nav>
+      <nav aria-labelledby="footAbout">
+        <h2 class="foot-h" id="footAbout">About &amp; policies</h2>
+        <a href="../../about/">About</a>
+        <a href="../../contact/">Contact</a>
+        <a href="../../privacy/">Privacy policy</a>
+        <a href="../../terms/">Terms of use</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SkillPrep. All rights reserved.</span>
+      <span>Independent educational site. Not affiliated with LinkedIn, Microsoft or any other vendor; product names are trademarks of their owners.</span>
+    </div>
+  </div>
+</footer>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+<div id="cookieConsent" class="cookie-consent" role="region" aria-label="Cookie and advertising notice" hidden>
+  <div class="cookie-inner">
+    <p>SkillPrep stores your quiz progress, theme choice and this notice in your browser's local storage, and sets no cookies of its own. Ads are served by Google AdSense, which may use cookies<span class="ck-more">; where the law requires it, Google shows its own consent choices</span>. See our <a href="../../privacy/">Privacy Policy</a>.</p>
+    <div class="cookie-actions">
+      <button id="cookieAccept" class="btn">OK</button>
+    </div>
+  </div>
+</div>
+<script src="../../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript Interview Questions for Freshers | SkillPrep</title>
+<meta name="description" content="JavaScript interview questions for freshers with explanations, sample answers, code examples run in Node.js and related questions. Free, no sign-up.">
+<link rel="canonical" href="https://skillsprep.github.io/interview/javascript/">
+<meta name="google-site-verification" content="rOGMro0A_ltGwtwagVfnPJFPmn59apiGYOa0LKMT4n8">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0D1B2A">
+<meta property="og:site_name" content="SkillPrep">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JavaScript Interview Questions for Freshers | SkillPrep">
+<meta property="og:description" content="JavaScript interview questions for freshers with explanations, sample answers, code examples run in Node.js and related questions. Free, no sign-up.">
+<meta property="og:url" content="https://skillsprep.github.io/interview/javascript/">
+<meta property="og:image" content="https://skillsprep.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JavaScript Interview Questions for Freshers | SkillPrep">
+<meta name="twitter:description" content="JavaScript interview questions for freshers with explanations, sample answers, code examples run in Node.js and related questions. Free, no sign-up.">
+<meta name="twitter:image" content="https://skillsprep.github.io/assets/og-image.png">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../../css/style.css">
+<script>(function(){try{if(localStorage.getItem("skillprep:theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skillsprep.github.io/"},{"@type":"ListItem","position":2,"name":"Interview prep","item":"https://skillsprep.github.io/interview/"},{"@type":"ListItem","position":3,"name":"JavaScript","item":"https://skillsprep.github.io/interview/javascript/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9455217122501464" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K5XP2442"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../../" class="logo"><span class="mark" aria-hidden="true">S</span> SkillPrep</a>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="../../" class="nav-home">Home</a>
+      <a href="../../guides/">Study Guides</a>
+      <details class="nav-group">
+        <summary>Practice</summary>
+        <div class="nav-menu">
+          <a href="../../practice-tests/"><b>Practice tests</b><span>Full-length assessments</span></a>
+          <a href="../../aptitude/"><b>Aptitude</b><span>Placement topics, timed mode</span></a>
+          <a href="../../typing-test/"><b>Typing test</b><span>30 seconds to 5 minutes, WPM</span></a>
+          <a href="../../practice-tests/#guide-quizzes"><b>Guide quizzes</b><span>Short checks with explanations</span></a>
+        </div>
+      </details>
+      <a href="../../projects/">Projects</a>
+      <a href="../../interview/" aria-current="page">Interview prep</a>
+      <details class="nav-group">
+        <summary>Resume</summary>
+        <div class="nav-menu">
+          <a href="../../resume-builder/"><b>Resume builder</b><span>Templates, A4 PDF, saved on your device</span></a>
+          <a href="../../ats-checker/"><b>ATS checker</b><span>Keywords, sections and wording</span></a>
+        </div>
+      </details>
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+    </nav>
+    <div class="header-tools">
+    <a class="icon-btn" href="../.././#searchInput" aria-label="Search guides and topics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <button class="burger icon-btn" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true" class="sep">›</span> <a href="../">Interview prep</a> <span aria-hidden="true" class="sep">›</span> <span aria-current="page">JavaScript</span></nav>
+  <h1>JavaScript Interview Questions</h1><p>JavaScript questions for freshers usually probe how the language behaves: scope, equality, closures, the this keyword and asynchronous code. The code examples below were run in Node.js to check the output shown.</p></div></section>
+<div class="container iv-wrap">
+  <div class="card apt-mock-cta"><div><h2>Practise it as a mock interview</h2><p class="muted">Answer first, then compare with the model answer.</p></div><a class="btn" href="../mock/">Start a mock interview</a></div>
+  <h2 class="section-title">7 questions</h2>
+  <div class="iv-tools" id="ivTools"></div>
+  <div class="iv-list">
+    <details class="card iv-q" id="var-let-const">
+    <summary><span class="iv-qtext">What is the difference between var, let and const?</span><span class="iv-level iv-lv-easy">Easy</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>A var variable is function-scoped and is hoisted to the top of its function with the value undefined, so it can be read before the line that declares it. let and const are block-scoped and cannot be used before their declaration. const must be given a value when declared and cannot be reassigned, but if it holds an object or array, the contents can still change. Modern code prefers const, with let when reassignment is needed.</p>
+      <h3>Sample answer</h3><p>var is function-scoped and hoisted, while let and const are block-scoped. const cannot be reassigned, although an object or array stored in it can still be modified. I use const by default, let when I need to reassign, and I avoid var.</p>
+      <h3>Example</h3><p>A var declared inside a block is visible outside it, a let is not, and pushing into a const array works.</p><div class="iv-code"><p class="iv-code-label">JavaScript example <span class="muted">(Run with Node.js to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>console.log(typeof hoisted);
+var hoisted = 1;
+
+{
+  let a = 1;
+  var b = 2;
+}
+console.log(typeof a, b);
+
+const list = [1];
+list.push(2);
+console.log(list);</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>undefined
+undefined 2
+[ 1, 2 ]</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#equality-operators">What is the difference between == and === in JavaScript?</a></li><li><a href="#closures">What is a closure in JavaScript?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="equality-operators">
+    <summary><span class="iv-qtext">What is the difference between == and === in JavaScript?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>The === operator, strict equality, compares value and type without conversion. The == operator, loose equality, converts the operands to a common type first, which gives surprising results such as 0 == false being true. Because of this, most style guides recommend ===. One accepted use of == is x == null, which is true for both null and undefined.</p>
+      <h3>Sample answer</h3><p>=== checks both value and type, while == converts types before comparing. That conversion causes odd results, so I use === by default. Also, NaN is not equal to anything, including itself, so I use Number.isNaN to test for it.</p>
+      <h3>Example</h3><p>The number 1 equals the string '1' loosely but not strictly. null equals undefined loosely but not strictly, and NaN never equals itself.</p><div class="iv-code"><p class="iv-code-label">JavaScript example <span class="muted">(Run with Node.js to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>console.log(1 == &quot;1&quot;, 1 === &quot;1&quot;);
+console.log(null == undefined, null === undefined);
+console.log(0 == false, NaN === NaN);</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>true false
+true false
+true false</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#var-let-const">What is the difference between var, let and const?</a></li><li><a href="../python/#is-vs-equals">What is the difference between == and is in Python?</a> <span class="muted">(Python)</span></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="closures">
+    <summary><span class="iv-qtext">What is a closure in JavaScript?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>A closure is a function that remembers the variables from the place where it was created, even after that outer function has finished. Each call to the outer function creates a new set of those variables. Closures are used to keep private state, to build function factories and in callbacks. A common interview example is a counter whose count cannot be changed from outside.</p>
+      <h3>Sample answer</h3><p>A closure is an inner function that keeps access to the variables of its outer function after the outer function has returned. I can use it to hide data, such as a counter that can only be changed through the returned function.</p>
+      <h3>Example</h3><p>The counter function returns an inner function that keeps its own n, so each call continues from the last value.</p><div class="iv-code"><p class="iv-code-label">JavaScript example <span class="muted">(Run with Node.js to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>function counter() {
+  let n = 0;
+  return function () {
+    n += 1;
+    return n;
+  };
+}
+
+const next = counter();
+console.log(next(), next(), next());</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>1 2 3</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#this-keyword">How does the this keyword work in JavaScript?</a></li><li><a href="#var-let-const">What is the difference between var, let and const?</a></li><li><a href="../python/#decorators">What is a decorator in Python and why would you use one?</a> <span class="muted">(Python)</span></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="this-keyword">
+    <summary><span class="iv-qtext">How does the this keyword work in JavaScript?</span><span class="iv-level iv-lv-hard">Hard</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>In a regular function, this is decided by how the function is called, not where it is written. Called as obj.method(), this is obj. Called on its own, this is lost, and is undefined in strict mode or the global object otherwise. The methods call and apply set this explicitly, and bind returns a new function with this fixed. Arrow functions have no this of their own and use the this of the surrounding code.</p>
+      <h3>Sample answer</h3><p>For a normal function, this depends on the call: a method call uses the object before the dot, and a detached function loses it. I can set it explicitly with call, apply or bind. Arrow functions do not have their own this and take it from where they are defined.</p>
+      <h3>Example</h3><p>The same hello function gives different results for the original object, for call with another object, and for bind to the original.</p><div class="iv-code"><p class="iv-code-label">JavaScript example <span class="muted">(Run with Node.js to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>const user = {
+  name: &quot;Asha&quot;,
+  hello() {
+    return &quot;Hi &quot; + this.name;
+  },
+};
+
+console.log(user.hello());
+const detached = user.hello;
+console.log(detached.call({ name: &quot;Ravi&quot; }));
+console.log(detached.bind(user)());</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>Hi Asha
+Hi Ravi
+Hi Asha</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#closures">What is a closure in JavaScript?</a></li><li><a href="#event-loop">What is the event loop and in what order do synchronous code, promises and timers run?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="event-loop">
+    <summary><span class="iv-qtext">What is the event loop and in what order do synchronous code, promises and timers run?</span><span class="iv-level iv-lv-hard">Hard</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>JavaScript runs one piece of code at a time on a call stack. Asynchronous work, such as timers and network calls, is handled outside the stack, and its callbacks wait in queues. When the stack is empty, the event loop takes the next task. Promise callbacks go into the microtask queue, which is emptied after the current code finishes and before the next timer task. So the order is: current synchronous code, then promise callbacks, then timer callbacks.</p>
+      <h3>Sample answer</h3><p>JavaScript runs synchronous code first. When the stack is empty, it runs all queued promise callbacks (microtasks), and only then moves to the next timer or other task. So even a setTimeout with 0 milliseconds runs after a resolved promise's then callback.</p>
+      <h3>Example</h3><p>Start and end are logged first, then the promise callback, and the timeout last, even though its delay is zero.</p><div class="iv-code"><p class="iv-code-label">JavaScript example <span class="muted">(Run with Node.js to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>console.log(&quot;start&quot;);
+setTimeout(() =&gt; console.log(&quot;timeout&quot;), 0);
+Promise.resolve().then(() =&gt; console.log(&quot;promise&quot;));
+console.log(&quot;end&quot;);</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>start
+end
+promise
+timeout</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#async-await">What are async and await and how do they relate to promises?</a></li><li><a href="#this-keyword">How does the this keyword work in JavaScript?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="async-await">
+    <summary><span class="iv-qtext">What are async and await and how do they relate to promises?</span><span class="iv-level iv-lv-medium">Medium</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>A promise represents a value that will be available later. An async function always returns a promise, and inside it the await keyword pauses that function until a promise settles, then gives you its value, while the rest of the program keeps running. This makes asynchronous code read like normal top-to-bottom code. Errors are handled with try and catch around await.</p>
+      <h3>Sample answer</h3><p>async and await are a cleaner way to work with promises. An async function returns a promise, and await waits for a promise inside it without blocking the rest of the program. I wrap awaited calls in try and catch to handle errors.</p>
+      <h3>Example</h3><p>The function waits for the first value, then the second, then prints both in order.</p><div class="iv-code"><p class="iv-code-label">JavaScript example <span class="muted">(Run with Node.js to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>const wait = (ms, value) =&gt;
+  new Promise((resolve) =&gt; setTimeout(() =&gt; resolve(value), ms));
+
+async function main() {
+  const a = await wait(10, &quot;first&quot;);
+  const b = await wait(5, &quot;second&quot;);
+  console.log(a, b);
+}
+
+main();</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>first second</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#event-loop">What is the event loop and in what order do synchronous code, promises and timers run?</a></li><li><a href="#closures">What is a closure in JavaScript?</a></li></ul>
+    </div>
+  </details>
+    <details class="card iv-q" id="map-filter-reduce">
+    <summary><span class="iv-qtext">How do map, filter and reduce work on arrays?</span><span class="iv-level iv-lv-easy">Easy</span></summary>
+    <div class="iv-body">
+      <h3>Explanation</h3><p>All three take a function and return a result without changing the original array. map returns a new array with the function applied to each item. filter returns a new array containing only the items for which the function returns true. reduce combines all items into one value, using an accumulator that starts from the initial value you give. They make it easy to describe what you want instead of writing loops.</p>
+      <h3>Sample answer</h3><p>map transforms every item into a new array, filter keeps only the items that pass a test, and reduce folds the whole array into a single value such as a total. None of them changes the original array.</p>
+      <h3>Example</h3><p>From the numbers 1 to 5: filter keeps the even ones, map doubles each number, and reduce adds them up.</p><div class="iv-code"><p class="iv-code-label">JavaScript example <span class="muted">(Run with Node.js to check the output)</span></p><pre class="iv-pre" tabindex="0"><code>const nums = [1, 2, 3, 4, 5];
+const evens = nums.filter((n) =&gt; n % 2 === 0);
+const doubled = nums.map((n) =&gt; n * 2);
+const total = nums.reduce((sum, n) =&gt; sum + n, 0);
+console.log(evens, doubled, total);</code></pre><p class="iv-code-label">Output</p><pre class="iv-pre" tabindex="0"><code>[ 2, 4 ] [ 2, 4, 6, 8, 10 ] 15</code></pre></div>
+      <h3>Related questions</h3><ul><li><a href="#var-let-const">What is the difference between var, let and const?</a></li><li><a href="../python/#list-comprehension-vs-generator">What is the difference between a list comprehension and a generator expression?</a> <span class="muted">(Python)</span></li></ul>
+    </div>
+  </details>
+  </div>
+  
+  <div class="card"><h2>More interview topics</h2><ul><li><a href="../java/">Java</a></li><li><a href="../html-css/">HTML and CSS</a></li><li><a href="../">All interview categories</a></li></ul>
+  <p class="muted">These are original practice questions, not taken from any company's interviews. Use the sample answers as a structure, and replace the details with your own facts.</p></div>
+</div>
+<script src="../../js/interview.js" defer></script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="foot-intro">
+        <h2 class="foot-h">SkillPrep</h2>
+        <p class="foot-about">Free, concept-first study guides and unofficial practice tests for everyday work skills. Learn the "why" behind every answer.</p>
+      </div>
+      <nav aria-labelledby="footLearn">
+        <h2 class="foot-h" id="footLearn">Learning resources</h2>
+        <a href="../.././#guides">All learning resources</a>
+        <a href="../../guides/">Study guides by subject</a>
+        <a href="../../guides/excel-study-guide/">Excel Study Guide</a>
+        <a href="../../guides/python-study-guide/">Python Fundamentals</a>
+        <a href="../../guides/advanced-python-study-guide/">Advanced Python Study Guide</a>
+      </nav>
+      <nav aria-labelledby="footPractice">
+        <h2 class="foot-h" id="footPractice">Practice &amp; projects</h2>
+        <a href="../../practice-tests/">Practice tests</a>
+        <a href="../../aptitude/">Aptitude practice</a>
+        <a href="../../typing-test/">Typing speed test</a>
+        <a href="../../interview/">Interview preparation</a>
+        <a href="../../practice-tests/#guide-quizzes">Short guide quizzes</a>
+        <a href="../../projects/">Hands-on projects</a>
+        <a href="../../resume-builder/">Resume builder</a>
+        <a href="../../ats-checker/">ATS resume checker</a>
+        <a href="../../projects/sales-cleanup-excel-sheets/">Clean and Analyse a Messy Sales File</a>
+        <a href="../../projects/shop-sql-queries/">Answer Business Questions with SQL</a>
+        <a href="../../projects/power-bi-sales-model/">Build a Star Schema and DAX Measures in Power BI</a>
+      </nav>
+      <nav aria-labelledby="footAbout">
+        <h2 class="foot-h" id="footAbout">About &amp; policies</h2>
+        <a href="../../about/">About</a>
+        <a href="../../contact/">Contact</a>
+        <a href="../../privacy/">Privacy policy</a>
+        <a href="../../terms/">Terms of use</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SkillPrep. All rights reserved.</span>
+      <span>Independent educational site. Not affiliated with LinkedIn, Microsoft or any other vendor; product names are trademarks of their owners.</span>
+    </div>
+  </div>
+</footer>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+<div id="cookieConsent" class="cookie-consent" role="region" aria-label="Cookie and advertising notice" hidden>
+  <div class="cookie-inner">
+    <p>SkillPrep stores your quiz progress, theme choice and this notice in your browser's local storage, and sets no cookies of its own. Ads are served by Google AdSense, which may use cookies<span class="ck-more">; where the law requires it, Google shows its own consent choices</span>. See our <a href="../../privacy/">Privacy Policy</a>.</p>
+    <div class="cookie-actions">
+      <button id="cookieAccept" class="btn">OK</button>
+    </div>
+  </div>
+</div>
+<script src="../../js/site.js" defer></script>
+</body>
+</html>

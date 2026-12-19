@@ -115,6 +115,12 @@ if (fs.existsSync(guidesDir)) {
     process.stdout.write(r.stdout || "");
     if (r.status !== 0) { process.stderr.write(r.stderr || ""); errors++; }
 }
+// Interview question bank, code examples, mock interview logic and built pages
+{
+    const r = require("child_process").spawnSync(process.execPath, [path.join(__dirname, "test_interview.js")], { encoding: "utf8", timeout: 300000 });
+    process.stdout.write(r.stdout || "");
+    if (r.status !== 0) { process.stderr.write(r.stderr || ""); errors++; }
+}
 // SEO guards over the built pages
 {
     const r = require("child_process").spawnSync(process.execPath, [path.join(__dirname, "test_seo.js")], { encoding: "utf8" });
