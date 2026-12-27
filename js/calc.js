@@ -1,0 +1,428 @@
+// Student calculators: percentage, SGPA/CGPA and 4.0-scale GPA.
+// Everything runs in this browser: no network requests and nothing is stored. Every node is built with textContent.
+// The maths is plain functions so tools/test_calc.js can run it in Node, and tools/build.js uses it to print the worked examples.
+(function (root) {
+  "use strict";
+
+  /* ---------- numbers ---------- */
+
+  var NUM_RE = /^[+-]?(\d+\.?\d*|\.\d+)$/;
+  // Accepts 1200, 1,200 and 12,00,000 (commas and spaces are ignored). Returns null for anything else, including empty text and 1e5.
+  function parseNumber(s) {
+    if (typeof s === "number") return isFinite(s) ? s : null;
+    var t = String(s == null ? "" : s).replace(/[,\s]/g, "");
+    if (!NUM_RE.test(t)) return null;
+    var n = Number(t);
+    return isFinite(n) ? n : null;
+  }
+
+  // Rounds half up to `digits` decimals (so 1.005 shows as 1.01), groups digits the Indian way and never prints "-0".
+  function formatNumber(n, digits) {
+    if (typeof n !== "number" || !isFinite(n)) return "";
+    digits = digits == null ? 2 : digits;
+    var abs = Math.abs(n), f = Math.pow(10, digits), r = Math.round(abs * f + 1e-9) / f, sign = n < 0 ? "-" : "";
+    if (r === 0) {
+      if (abs === 0 || abs < 0.0001) return "0";
+      return sign + Number(abs.toPrecision(2)).toString();
+    }
+    var s;
+    try { s = new Intl.NumberFormat("en-IN", { maximumFractionDigits: digits }).format(r); } catch (e) { s = String(r); }
+    return sign + s;
+  }
+  var fmt = formatNumber;
+
+  /* ---------- percentage ---------- */
+
+  var PCT_MODES = ["of", "whatPercent", "change", "increase", "decrease"];
+
+  function percentage(mode, x, y) {
+    var r, out = { ok: true, value: null, text: "", working: "", note: "" };
+    function bad(msg) { return { ok: false, error: msg }; }
+    switch (mode) {
+      case "of":
+        r = x * y / 100;
+        out.text = fmt(x, 4) + "% of " + fmt(y, 4) + " is " + fmt(r);
+        out.working = fmt(x, 4) + " × " + fmt(y, 4) + " ÷ 100 = " + fmt(r);
+        break;
+      case "whatPercent":
+        if (y === 0) return bad("The whole (the second number) cannot be zero.");
+        r = x / y * 100;
+        out.text = fmt(x, 4) + " is " + fmt(r) + "% of " + fmt(y, 4);
+        out.working = "(" + fmt(x, 4) + " ÷ " + fmt(y, 4) + ") × 100 = " + fmt(r) + "%";
+        if (x > y && y > 0) out.note = "The part is larger than the whole, so the answer is more than 100%.";
+        break;
+      case "change":
+        if (x === 0) return bad("The old value cannot be zero, because a percentage change from zero is undefined.");
+        r = (y - x) / Math.abs(x) * 100;
+        out.text = "From " + fmt(x, 4) + " to " + fmt(y, 4) + " is " + (r > 0 ? "an increase" : r < 0 ? "a decrease" : "no change") + (r === 0 ? " (0%)" : " of " + fmt(Math.abs(r)) + "%");
+        out.working = "((" + fmt(y, 4) + " − " + fmt(x, 4) + ") ÷ " + (x < 0 ? "|" + fmt(x, 4) + "|" : fmt(x, 4)) + ") × 100 = " + fmt(r) + "%";
+        if (x < 0) out.note = "The old value is negative, so the change is measured against its size (absolute value).";
+        break;
+      case "increase":
+        r = y * (1 + x / 100);
+        out.text = fmt(y, 4) + " increased by " + fmt(x, 4) + "% is " + fmt(r);
+        out.working = fmt(y, 4) + " × (1 + " + fmt(x, 4) + " ÷ 100) = " + fmt(r);
+        break;
+      case "decrease":
+        r = y * (1 - x / 100);
+        out.text = fmt(y, 4) + " decreased by " + fmt(x, 4) + "% is " + fmt(r);
+        out.working = fmt(y, 4) + " × (1 − " + fmt(x, 4) + " ÷ 100) = " + fmt(r);
+        if (x > 100) out.note = "A decrease of more than 100% takes the number below zero.";
+        break;
+      default: return bad("Unknown calculation.");
+    }
+    out.value = r;
+    return out;
+  }
+
+  /* ---------- weighted averages: SGPA, CGPA, GPA ---------- */
+
+  // items: [{weight, value}]. Items with weight 0 are ignored. Returns null if there is no weight at all.
+  function weighted(items) {
+    var w = 0, t = 0;
+    items.forEach(function (i) { if (i.weight > 0) { w += i.weight; t += i.weight * i.value; } });
+    return w > 0 ? { value: t / w, weight: w, total: t } : null;
+  }
+
+  // rows: [{credits, point}] with the grade point on your university's 10-point scale.
+  function sgpa(rows) {
+    var r = weighted(rows.map(function (x) { return { weight: x.credits, value: x.point }; }));
+    return r ? { value: r.value, credits: r.weight, points: r.total } : null;
+  }
+
+  // semesters: [{sgpa, credits}] where credits is a number for every row or null for every row (then it is a plain average).
+  function cgpa(semesters) {
+    if (!semesters.length) return null;
+    var withCredits = semesters.filter(function (s) { return s.credits !== null && s.credits !== undefined; }).length;
+    if (withCredits !== 0 && withCredits !== semesters.length) return null;
+    if (withCredits === 0) {
+      var sum = semesters.reduce(function (a, s) { return a + s.sgpa; }, 0);
+      return { value: sum / semesters.length, credits: null, mode: "average", count: semesters.length };
+    }
+    var r = weighted(semesters.map(function (s) { return { weight: s.credits, value: s.sgpa }; }));
+    return r ? { value: r.value, credits: r.weight, mode: "weighted", count: semesters.length } : null;
+  }
+
+  function cgpaToPercent(c, multiplier) { return c * multiplier; }
+  function percentToCgpa(p, multiplier) { return p / multiplier; }
+
+  // A common 4.0-scale table. Schools differ on A+ (4.0 or 4.3), on plus and minus grades, and on whether D- exists.
+  var GRADES = [["A+", 4.0], ["A", 4.0], ["A-", 3.7], ["B+", 3.3], ["B", 3.0], ["B-", 2.7], ["C+", 2.3], ["C", 2.0], ["C-", 1.7], ["D+", 1.3], ["D", 1.0], ["D-", 0.7], ["F", 0.0]];
+  function gradePoints(letter, aPlus) {
+    if (letter === "A+") return aPlus === 4.3 ? 4.3 : 4.0;
+    for (var i = 0; i < GRADES.length; i++) if (GRADES[i][0] === letter) return GRADES[i][1];
+    return null;
+  }
+
+  // rows: [{credits, grade}] -> term GPA
+  function gpa(rows, aPlus) {
+    var items = [];
+    for (var i = 0; i < rows.length; i++) {
+      var p = gradePoints(rows[i].grade, aPlus);
+      if (p === null) return null;
+      items.push({ weight: rows[i].credits, value: p });
+    }
+    var r = weighted(items);
+    return r ? { value: r.value, credits: r.weight, points: r.total } : null;
+  }
+
+  // Combines an earlier cumulative GPA with a new term.
+  function cumulativeGpa(prevGpa, prevCredits, termGpa, termCredits) {
+    var r = weighted([{ weight: prevCredits, value: prevGpa }, { weight: termCredits, value: termGpa }]);
+    return r ? { value: r.value, credits: r.weight } : null;
+  }
+
+  var api = { parseNumber: parseNumber, formatNumber: formatNumber, percentage: percentage, PCT_MODES: PCT_MODES, weighted: weighted, sgpa: sgpa, cgpa: cgpa, cgpaToPercent: cgpaToPercent, percentToCgpa: percentToCgpa, GRADES: GRADES, gradePoints: gradePoints, gpa: gpa, cumulativeGpa: cumulativeGpa };
+  if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+  root.SkillPrepCalc = api;
+  if (typeof document === "undefined") return;
+
+  /* ---------- page helpers ---------- */
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function btn(text, cls, fn, type) { var b = el("button", cls, text); b.type = type || "button"; if (fn) b.addEventListener("click", fn); return b; }
+  var uid = 0;
+
+  // A labelled text input. `hint` is read out with the field. Returns {wrap, input}.
+  function field(label, opts) {
+    opts = opts || {};
+    var id = "calc-f" + (++uid), wrap = el("div", "rf calc-field"), lab = el("label", "", label); lab.setAttribute("for", id);
+    var input = el("input"); input.id = id; input.type = "text"; input.inputMode = "decimal"; input.autocomplete = "off"; input.spellcheck = false;
+    if (opts.placeholder) input.placeholder = opts.placeholder;
+    if (opts.value !== undefined) input.value = opts.value;
+    if (opts.maxLength) input.maxLength = opts.maxLength;
+    wrap.appendChild(lab); wrap.appendChild(input);
+    if (opts.hint) { var h = el("p", "calc-hint", opts.hint); h.id = id + "h"; input.setAttribute("aria-describedby", h.id); wrap.appendChild(h); }
+    return { wrap: wrap, input: input, label: lab };
+  }
+  function textField(label, placeholder) { var f = field(label, { placeholder: placeholder, maxLength: 60 }); f.input.type = "text"; f.input.removeAttribute("inputmode"); f.input.autocomplete = "off"; return f; }
+
+  function selectField(label, options, value) {
+    var id = "calc-f" + (++uid), wrap = el("div", "rf calc-field"), lab = el("label", "", label); lab.setAttribute("for", id);
+    var s = el("select"); s.id = id;
+    options.forEach(function (o) { var op = el("option", "", o[1]); op.value = o[0]; if (o[0] === value) op.selected = true; s.appendChild(op); });
+    wrap.appendChild(lab); wrap.appendChild(s);
+    return { wrap: wrap, input: s, label: lab };
+  }
+
+  function mark(input, bad) { if (bad) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid"); }
+
+  // Reads a number from a field and checks the range. Pushes a message to `errs` and marks the field when invalid.
+  function read(f, name, errs, o) {
+    o = o || {};
+    var raw = f.input.value.trim();
+    mark(f.input, false);
+    if (raw === "") { if (o.optional) return null; errs.push("Enter " + name + "."); mark(f.input, true); return undefined; }
+    var n = parseNumber(raw);
+    if (n === null) { errs.push(name.charAt(0).toUpperCase() + name.slice(1) + " must be a number, for example 7.5."); mark(f.input, true); return undefined; }
+    if (o.min !== undefined && (o.exclusiveMin ? n <= o.min : n < o.min)) { errs.push(name.charAt(0).toUpperCase() + name.slice(1) + " must be " + (o.exclusiveMin ? "more than " : "at least ") + fmt(o.min, 4) + "."); mark(f.input, true); return undefined; }
+    if (o.max !== undefined && n > o.max) { errs.push(name.charAt(0).toUpperCase() + name.slice(1) + " must be " + fmt(o.max, 4) + " or less."); mark(f.input, true); return undefined; }
+    return n;
+  }
+
+  function resultBox() {
+    var box = el("div", "calc-result"); box.setAttribute("role", "status"); box.tabIndex = -1;
+    return box;
+  }
+  function showErrors(box, errs) {
+    box.textContent = ""; box.className = "calc-result calc-has-error";
+    box.setAttribute("role", "alert");
+    var p = el("p", "calc-err-title", errs.length === 1 ? "Please fix this:" : "Please fix these:"); box.appendChild(p);
+    var ul = el("ul"); errs.slice(0, 6).forEach(function (m) { ul.appendChild(el("li", "", m)); }); box.appendChild(ul);
+    if (errs.length > 6) box.appendChild(el("p", "calc-hint", "And " + (errs.length - 6) + " more."));
+  }
+  function showResult(box, big, lines) {
+    box.textContent = ""; box.className = "calc-result calc-has-result"; box.setAttribute("role", "status");
+    box.appendChild(el("p", "calc-big", big));
+    lines.forEach(function (l) { if (l) box.appendChild(el("p", l.cls || "calc-line", l.text || l)); });
+  }
+  function clearBox(box) { box.textContent = ""; box.className = "calc-result"; box.setAttribute("role", "status"); }
+
+  /* ---------- percentage calculator ---------- */
+
+  var PCT_UI = {
+    of: { q: "What is X% of Y?", a: "Percentage (X)", b: "Number (Y)", ph: ["20", "150"] },
+    whatPercent: { q: "X is what percent of Y?", a: "Part (X), for example marks obtained", b: "Whole (Y), for example total marks", ph: ["432", "600"] },
+    change: { q: "Percentage change from X to Y", a: "Old value (X)", b: "New value (Y)", ph: ["80", "100"] },
+    increase: { q: "Increase Y by X%", a: "Percentage to add (X)", b: "Number (Y)", ph: ["15", "2000"] },
+    decrease: { q: "Decrease Y by X%", a: "Percentage to subtract (X)", b: "Number (Y)", ph: ["15", "2000"] }
+  };
+
+  function initPercentage(host) {
+    var form = el("form", "calc-form"); form.noValidate = true;
+    var mode = selectField("What do you want to find?", PCT_MODES.map(function (m) { return [m, PCT_UI[m].q]; }), "of");
+    var a = field(""), b = field("");
+    var box = resultBox();
+    function relabel() {
+      var u = PCT_UI[mode.input.value];
+      a.label.textContent = u.a; b.label.textContent = u.b; a.input.placeholder = "e.g. " + u.ph[0]; b.input.placeholder = "e.g. " + u.ph[1];
+    }
+    mode.input.addEventListener("change", function () { relabel(); clearBox(box); mark(a.input, false); mark(b.input, false); });
+    relabel();
+    var row = el("div", "calc-grid2"); row.appendChild(a.wrap); row.appendChild(b.wrap);
+    var actions = el("div", "tt-actions");
+    actions.appendChild(btn("Calculate", "btn", null, "submit"));
+    actions.appendChild(btn("Reset", "btn btn-outline", function () { a.input.value = ""; b.input.value = ""; mark(a.input, false); mark(b.input, false); clearBox(box); a.input.focus(); }));
+    form.appendChild(mode.wrap); form.appendChild(row); form.appendChild(actions); form.appendChild(box);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var errs = [], m = mode.input.value, u = PCT_UI[m];
+      var x = read(a, u.a.split(",")[0].toLowerCase().replace(/ \(x\)/, "") + " (X)", errs), y = read(b, u.b.split(",")[0].toLowerCase().replace(/ \(y\)/, "") + " (Y)", errs);
+      if (errs.length) return showErrors(box, errs);
+      var r = percentage(m, x, y);
+      if (!r.ok) { mark(m === "change" ? a.input : b.input, true); return showErrors(box, [r.error]); }
+      showResult(box, r.text, [{ text: "Working: " + r.working, cls: "calc-line" }, r.note ? { text: r.note, cls: "calc-hint" } : null]);
+      box.focus({ preventScroll: true });
+    });
+    host.textContent = ""; host.appendChild(form);
+  }
+
+  /* ---------- row tables shared by SGPA, CGPA and GPA ---------- */
+
+  // spec: [{key, label, kind: "text"|"number"|"select", options, placeholder}]
+  function rowTable(spec, startRows, rowName, maxRows) {
+    var wrap = el("div", "calc-rows"), list = el("div", "calc-rowlist"), rows = [];
+    function renumber() { rows.forEach(function (r, i) { r.title.textContent = rowName + " " + (i + 1); r.remove.setAttribute("aria-label", "Remove " + rowName.toLowerCase() + " " + (i + 1)); r.remove.disabled = rows.length === 1; }); }
+    function add() {
+      if (rows.length >= maxRows) return;
+      var line = el("div", "calc-row"), r = { fields: {}, line: line };
+      r.title = el("p", "calc-row-title");
+      line.appendChild(r.title);
+      spec.forEach(function (s) {
+        var f = s.kind === "select" ? selectField(s.label, s.options, s.value) : s.kind === "text" ? textField(s.label, s.placeholder) : field(s.label, { placeholder: s.placeholder });
+        f.wrap.classList.add("calc-col-" + s.key); line.appendChild(f.wrap); r.fields[s.key] = f;
+      });
+      r.remove = btn("Remove", "btn btn-ghost btn-sm calc-remove", function () { var i = rows.indexOf(r); rows.splice(i, 1); line.remove(); renumber(); });
+      line.appendChild(r.remove);
+      rows.push(r); list.appendChild(line); renumber();
+      return r;
+    }
+    for (var i = 0; i < startRows; i++) add();
+    wrap.appendChild(list);
+    var addBtn = btn("Add " + rowName.toLowerCase(), "btn btn-outline btn-sm", function () { var r = add(); if (r) r.fields[spec[0].key].input.focus(); else addBtn.textContent = "Row limit reached"; });
+    wrap.appendChild(addBtn);
+    return { wrap: wrap, rows: rows, add: add, reset: function () { while (rows.length > startRows) { rows.pop().line.remove(); } rows.forEach(function (r) { spec.forEach(function (s) { var inp = r.fields[s.key].input; inp.value = s.kind === "select" ? (s.value || inp.options[0].value) : ""; mark(inp, false); }); }); renumber(); } };
+  }
+  function rowEmpty(r, keys) { return keys.every(function (k) { var v = r.fields[k].input.value.trim(); return v === "" || v === "-"; }); }
+
+  /* ---------- SGPA / CGPA calculator ---------- */
+
+  function initCgpa(host) {
+    var tabs = [["sgpa", "SGPA (one semester)"], ["cgpa", "CGPA (all semesters)"], ["convert", "CGPA and percentage"]];
+    var tablist = el("div", "calc-tabs"); tablist.setAttribute("role", "tablist"); tablist.setAttribute("aria-label", "Calculator type");
+    var panels = {}, tabBtns = {};
+    host.textContent = ""; host.appendChild(tablist);
+    function select(key, focus) {
+      tabs.forEach(function (t) { var on = t[0] === key; tabBtns[t[0]].setAttribute("aria-selected", String(on)); tabBtns[t[0]].tabIndex = on ? 0 : -1; panels[t[0]].hidden = !on; });
+      if (focus) tabBtns[key].focus();
+    }
+    tabs.forEach(function (t, i) {
+      var b = el("button", "calc-tab", t[1]); b.type = "button"; b.setAttribute("role", "tab"); b.id = "calc-tab-" + t[0]; b.setAttribute("aria-controls", "calc-panel-" + t[0]);
+      b.addEventListener("click", function () { select(t[0]); });
+      b.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+        e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length][0], true);
+      });
+      tabBtns[t[0]] = b; tablist.appendChild(b);
+      var p = el("div", "calc-panel"); p.id = "calc-panel-" + t[0]; p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", b.id); panels[t[0]] = p; host.appendChild(p);
+    });
+
+    // SGPA
+    (function () {
+      var p = panels.sgpa, form = el("form", "calc-form"); form.noValidate = true;
+      p.appendChild(el("p", "calc-hint", "Enter each subject's credits and the grade point you got on your university's 10-point scale. Leave unused rows empty."));
+      var t = rowTable([{ key: "name", label: "Subject (optional)", kind: "text", placeholder: "e.g. Mathematics" }, { key: "credits", label: "Credits", placeholder: "e.g. 4" }, { key: "point", label: "Grade point (0 to 10)", placeholder: "e.g. 9" }], 6, "Subject", 15);
+      var box = resultBox(), actions = el("div", "tt-actions");
+      actions.appendChild(btn("Calculate SGPA", "btn", null, "submit"));
+      actions.appendChild(btn("Reset", "btn btn-outline", function () { t.reset(); clearBox(box); }));
+      form.appendChild(t.wrap); form.appendChild(actions); form.appendChild(box); p.appendChild(form);
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var errs = [], items = [];
+        t.rows.forEach(function (r, i) {
+          if (rowEmpty(r, ["credits", "point"])) { mark(r.fields.credits.input, false); mark(r.fields.point.input, false); return; }
+          var n = "credits for subject " + (i + 1), g = "the grade point for subject " + (i + 1);
+          var c = read(r.fields.credits, n, errs, { min: 0, max: 30 }), pt = read(r.fields.point, g, errs, { min: 0, max: 10 });
+          if (c !== undefined && pt !== undefined) items.push({ credits: c, point: pt });
+        });
+        if (!errs.length && !items.length) errs.push("Enter the credits and grade point for at least one subject.");
+        if (errs.length) return showErrors(box, errs);
+        var r = sgpa(items);
+        if (!r) return showErrors(box, ["The credits add up to zero, so there is nothing to average."]);
+        showResult(box, "SGPA: " + fmt(r.value), [
+          "Working: total of (credits × grade point) = " + fmt(r.points, 4) + ", divided by total credits " + fmt(r.credits, 4) + " = " + fmt(r.value, 4),
+          { text: "Subjects with 0 credits are ignored. Failed or absent subjects are included if you entered a grade point for them; some universities treat them differently, so check your own rules.", cls: "calc-hint" }]);
+        box.focus({ preventScroll: true });
+      });
+    })();
+
+    // CGPA
+    (function () {
+      var p = panels.cgpa, form = el("form", "calc-form"); form.noValidate = true;
+      p.appendChild(el("p", "calc-hint", "Enter the SGPA of each semester. If your semesters have different total credits, enter the credits for every row; if you leave credits blank in every row, the CGPA is a simple average."));
+      var t = rowTable([{ key: "sgpa", label: "SGPA", placeholder: "e.g. 8.2" }, { key: "credits", label: "Total credits (optional)", placeholder: "e.g. 22" }], 4, "Semester", 12);
+      var box = resultBox(), actions = el("div", "tt-actions");
+      actions.appendChild(btn("Calculate CGPA", "btn", null, "submit"));
+      actions.appendChild(btn("Reset", "btn btn-outline", function () { t.reset(); clearBox(box); }));
+      form.appendChild(t.wrap); form.appendChild(actions); form.appendChild(box); p.appendChild(form);
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var errs = [], sems = [], withC = 0, withoutC = 0;
+        t.rows.forEach(function (r, i) {
+          if (rowEmpty(r, ["sgpa", "credits"])) { mark(r.fields.sgpa.input, false); mark(r.fields.credits.input, false); return; }
+          var s = read(r.fields.sgpa, "the SGPA for semester " + (i + 1), errs, { min: 0, max: 10 }), c = read(r.fields.credits, "the credits for semester " + (i + 1), errs, { optional: true, min: 0, max: 100 });
+          if (s === undefined || c === undefined) return;
+          if (c === null) withoutC++; else withC++;
+          sems.push({ sgpa: s, credits: c });
+        });
+        if (!errs.length && !sems.length) errs.push("Enter the SGPA for at least one semester.");
+        if (!errs.length && withC && withoutC) errs.push("Enter the credits for every semester, or leave credits blank in every row.");
+        if (errs.length) return showErrors(box, errs);
+        var r = cgpa(sems);
+        if (!r) return showErrors(box, ["The credits add up to zero, so there is nothing to average."]);
+        showResult(box, "CGPA: " + fmt(r.value), [
+          r.mode === "weighted" ? "Working: total of (SGPA × credits), divided by total credits " + fmt(r.credits, 4) + " = " + fmt(r.value, 4) : "Working: the SGPAs added up and divided by " + r.count + " semesters = " + fmt(r.value, 4),
+          r.mode === "average" ? { text: "This is a simple average. If your semesters carry different credits, enter the credits for a weighted result, which is what most universities use.", cls: "calc-hint" } : null]);
+        box.focus({ preventScroll: true });
+      });
+    })();
+
+    // Conversion
+    (function () {
+      var p = panels.convert, form = el("form", "calc-form"); form.noValidate = true;
+      p.appendChild(el("p", "calc-hint", "Universities use different rules to turn CGPA into a percentage. The multiplier 9.5 is common, but yours may differ, so check your university's notification and change the multiplier if needed."));
+      var dir = selectField("Convert", [["toPercent", "CGPA to percentage"], ["toCgpa", "Percentage to CGPA"]], "toPercent");
+      var val = field("CGPA", { placeholder: "e.g. 8.4" }), mult = field("Multiplier", { value: "9.5", hint: "Percentage = CGPA × multiplier" });
+      var box = resultBox();
+      dir.input.addEventListener("change", function () { val.label.textContent = dir.input.value === "toPercent" ? "CGPA" : "Percentage"; val.input.placeholder = dir.input.value === "toPercent" ? "e.g. 8.4" : "e.g. 75"; clearBox(box); mark(val.input, false); });
+      var row = el("div", "calc-grid2"); row.appendChild(val.wrap); row.appendChild(mult.wrap);
+      var actions = el("div", "tt-actions");
+      actions.appendChild(btn("Convert", "btn", null, "submit"));
+      actions.appendChild(btn("Reset", "btn btn-outline", function () { val.input.value = ""; mult.input.value = "9.5"; mark(val.input, false); mark(mult.input, false); clearBox(box); }));
+      form.appendChild(dir.wrap); form.appendChild(row); form.appendChild(actions); form.appendChild(box); p.appendChild(form);
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var errs = [], toP = dir.input.value === "toPercent";
+        var v = read(val, toP ? "the CGPA" : "the percentage", errs, { min: 0, max: toP ? 10 : 100 }), m = read(mult, "the multiplier", errs, { min: 1, max: 10 });
+        if (errs.length) return showErrors(box, errs);
+        if (toP) { var pc = cgpaToPercent(v, m); showResult(box, fmt(v, 4) + " CGPA is about " + fmt(pc) + "%", ["Working: " + fmt(v, 4) + " × " + fmt(m, 4) + " = " + fmt(pc, 4) + "%", pc > 100 ? { text: "A result above 100% means this multiplier does not suit your scale. Check your university's rule.", cls: "calc-hint" } : null]); }
+        else { var cg = percentToCgpa(v, m); showResult(box, fmt(v, 4) + "% is about " + fmt(cg) + " CGPA", ["Working: " + fmt(v, 4) + " ÷ " + fmt(m, 4) + " = " + fmt(cg, 4), cg > 10 ? { text: "A result above 10 means this multiplier does not suit your scale. Check your university's rule.", cls: "calc-hint" } : null]); }
+        box.focus({ preventScroll: true });
+      });
+    })();
+    select("sgpa");
+  }
+
+  /* ---------- 4.0-scale GPA calculator ---------- */
+
+  function initGpa(host) {
+    var form = el("form", "calc-form"); form.noValidate = true;
+    var aPlus = selectField("Value of an A+", [["4.0", "A+ = 4.0"], ["4.3", "A+ = 4.3"]], "4.0");
+    var gradeOpts = function () { return GRADES.map(function (g) { return [g[0], g[0] + " (" + (g[0] === "A+" ? (aPlus.input.value === "4.3" ? "4.3" : "4.0") : g[1].toFixed(1)) + ")"]; }); };
+    var t = rowTable([{ key: "name", label: "Course (optional)", kind: "text", placeholder: "e.g. Physics" }, { key: "credits", label: "Credits", placeholder: "e.g. 3" }, { key: "grade", label: "Grade", kind: "select", options: gradeOpts(), value: "A" }], 5, "Course", 15);
+    aPlus.input.addEventListener("change", function () {
+      t.rows.forEach(function (r) { var s = r.fields.grade.input, cur = s.value; s.textContent = ""; gradeOpts().forEach(function (o) { var op = el("option", "", o[1]); op.value = o[0]; if (o[0] === cur) op.selected = true; s.appendChild(op); }); });
+    });
+    var prevBox = el("fieldset", "tt-group calc-prev"); prevBox.appendChild(el("legend", "", "Optional: add to an earlier cumulative GPA"));
+    var pg = field("Current cumulative GPA", { placeholder: "e.g. 3.2" }), pc = field("Credits completed so far", { placeholder: "e.g. 60" });
+    var pr = el("div", "calc-grid2"); pr.appendChild(pg.wrap); pr.appendChild(pc.wrap); prevBox.appendChild(pr);
+    var box = resultBox(), actions = el("div", "tt-actions");
+    actions.appendChild(btn("Calculate GPA", "btn", null, "submit"));
+    actions.appendChild(btn("Reset", "btn btn-outline", function () { t.reset(); pg.input.value = ""; pc.input.value = ""; mark(pg.input, false); mark(pc.input, false); clearBox(box); }));
+    form.appendChild(el("p", "calc-hint", "Enter each course's credits and grade. Leave the credits of unused rows empty. Schools differ on plus and minus grades, so check your own scale."));
+    form.appendChild(aPlus.wrap); form.appendChild(t.wrap); form.appendChild(prevBox); form.appendChild(actions); form.appendChild(box);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var errs = [], items = [], ap = aPlus.input.value === "4.3" ? 4.3 : 4.0;
+      t.rows.forEach(function (r, i) {
+        var raw = r.fields.credits.input.value.trim();
+        mark(r.fields.credits.input, false);
+        if (raw === "") return;
+        var c = read(r.fields.credits, "credits for course " + (i + 1), errs, { min: 0, max: 30 });
+        if (c !== undefined) items.push({ credits: c, grade: r.fields.grade.input.value });
+      });
+      var prevG = read(pg, "the current cumulative GPA", errs, { optional: true, min: 0, max: 4.3 }), prevC = read(pc, "the credits completed so far", errs, { optional: true, min: 0, exclusiveMin: true, max: 500 });
+      if ((prevG === null) !== (prevC === null) && prevG !== undefined && prevC !== undefined) { errs.push("To add to an earlier GPA, enter both the current GPA and the credits completed."); mark(prevG === null ? pg.input : pc.input, true); }
+      if (!errs.length && !items.length) errs.push("Enter the credits for at least one course.");
+      if (errs.length) return showErrors(box, errs);
+      var r = gpa(items, ap);
+      if (!r) return showErrors(box, ["The credits add up to zero, so there is nothing to average."]);
+      var lines = ["Working: total of (credits × grade points) = " + fmt(r.points, 4) + ", divided by total credits " + fmt(r.credits, 4) + " = " + fmt(r.value, 4)];
+      var big = "Term GPA: " + fmt(r.value);
+      if (prevG !== null && prevC !== null) {
+        var cum = cumulativeGpa(prevG, prevC, r.value, r.credits);
+        lines.push("Cumulative GPA: " + fmt(cum.value) + " over " + fmt(cum.credits, 4) + " credits (earlier " + fmt(prevG, 4) + " over " + fmt(prevC, 4) + " credits, plus this term).");
+        big += " · Cumulative GPA: " + fmt(cum.value);
+      }
+      lines.push({ text: "Courses taken pass/fail, withdrawn or repeated may be handled differently by your school, so check its rules.", cls: "calc-hint" });
+      showResult(box, big, lines);
+      box.focus({ preventScroll: true });
+    });
+    host.textContent = ""; host.appendChild(form);
+  }
+
+  var hp = document.getElementById("pctApp"), hc = document.getElementById("cgpaApp"), hg = document.getElementById("gpaApp");
+  if (hp) initPercentage(hp);
+  if (hc) initCgpa(hc);
+  if (hg) initGpa(hg);
+})(typeof window !== "undefined" ? window : this);

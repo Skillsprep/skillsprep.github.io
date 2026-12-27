@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-26 (student calculators, first batch)
+- Added `/calculators/` with three tools: percentage calculator, SGPA/CGPA calculator (with an editable CGPA-to-percentage multiplier, default 9.5) and a 4.0-scale GPA calculator with an optional cumulative GPA. Each page has instructions, the formula, a worked example, common mistakes and an FAQ.
+- Logic and UI are in `js/calc.js`. Worked examples on the pages are computed at build time by the same functions. `tools/test_calc.js` checks the maths against hand-calculated values, edge cases, the examples, source safety (no network, no `innerHTML`, no storage) and the built pages.
+- Nothing typed into a calculator is saved or sent. Calculator pages keep the AdSense and tag manager scripts, like the aptitude pages.
+- Added "Calculators" to the header, footer, homepage, sitemap and privacy policy.
+- The header now collapses into the menu button below 1120 px (was 860 px), because the extra item made the inline menu overflow at 1024 px.
+
 ## 2026-12-19 (interview preparation)
 - Added `/interview/`: 10 categories (HR, technical, Python, Java, JavaScript, HTML and CSS, SQL, data structures and algorithms, group discussion, freshers), 74 original questions. Each has an explanation, a sample answer, an example, a difficulty level and related questions. The pages work without JavaScript; a small script adds expand all and opens the question a link points to.
 - Added `/interview/mock/`: a self-assessed mock interview. Pick categories and 5, 10 or 15 questions, practise an answer, compare it with the model answer and rate yourself. The result lists the questions to revisit. The page loads no AdSense or tag manager scripts, typed answers are never stored, and only session counts are saved (`sp-interview:v1`, 20 sessions, with a delete button).
