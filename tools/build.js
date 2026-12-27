@@ -10,6 +10,7 @@ const cfg = require("./config");
 const TAKEAWAYS = require("./content/takeaways");
 const APTITUDE = require("./content/aptitude.json");
 const INTERVIEW = require("./content/interview.js");
+const CALCS = require("./content/calculators.js");
 // Power BI and Google Sheets guides live in their own files; place it right after the SQL guide in the site order.
 const POSTS = (() => {
   const base = require("./content/guides"), extra = require("./content/powerbi"), sheets = require("./content/sheets");
@@ -330,6 +331,7 @@ ${thirdParty ? THIRD_PARTY : ""}</head>
           ${navItem("ats", "<b>ATS checker</b><span>Keywords, sections and wording</span>", link("ats-checker/"))}
         </div>
       </details>
+      ${navItem("calculators", "Calculators", link("calculators/"))}
       ${navItem("about", "About", link("about/"))}
       ${navItem("contact", "Contact", link("contact/"))}
     </nav>
@@ -362,6 +364,7 @@ ${body}
         <a href="${link("aptitude/")}">Aptitude practice</a>
         <a href="${link("typing-test/")}">Typing speed test</a>
         <a href="${link("interview/")}">Interview preparation</a>
+        <a href="${link("calculators/")}">Student calculators</a>
         <a href="${link("practice-tests/#guide-quizzes")}">Short guide quizzes</a>
         <a href="${link("projects/")}">Hands-on projects</a>
         <a href="${link("resume-builder/")}">Resume builder</a>
@@ -600,6 +603,7 @@ function homePage() {
     <div class="card apt-mock-cta"><div><h3>ATS resume checker</h3><p class="muted">Paste your resume and a job description to see missing keywords, section problems and vague wording. It runs in your browser.</p></div><a class="btn" href="ats-checker/">Check your resume</a></div>
     <div class="card apt-mock-cta"><div><h3>Typing speed test</h3><p class="muted">Test your speed and accuracy for 30 seconds up to 5 minutes. Results stay in your browser.</p></div><a class="btn" href="typing-test/">Test your typing</a></div>
     <div class="card apt-mock-cta"><div><h3>Interview preparation</h3><p class="muted">${INTERVIEW.reduce((n, c) => n + c.questions.length, 0)} questions across HR, technical and programming topics, each with a sample answer, plus a self-assessed mock interview.</p></div><a class="btn" href="interview/">Prepare for interviews</a></div>
+    <div class="card apt-mock-cta"><div><h3>Student calculators</h3><p class="muted">Percentage, SGPA and CGPA, and 4.0-scale GPA calculators with the working shown. Nothing you type is saved.</p></div><a class="btn" href="calculators/">Open calculators</a></div>
   </div>
 </section>
 
@@ -946,7 +950,7 @@ function privacyPage() {
     <h2>What we collect</h2>
     <p>SkillPrep has no accounts and no newsletter sign-up, and we do not run our own analytics. We do show advertising through Google AdSense and use a few third-party services, all described below.</p>
     <h2>What stays on your device</h2>
-    <p>SkillPrep itself sets no cookies. It uses your browser's local storage to remember your practice-test scores, progress and bookmarks, your light or dark theme choice, and whether you dismissed the notice at the bottom of the page. If you use the resume builder, what you type is also stored there until you delete it; that page loads no advertising or tag manager scripts. The ATS resume checker analyses the text you paste inside your browser, does not save it and loads no advertising or tag manager scripts either. The typing speed test saves your last length and difficulty and up to 50 recent results (date, speed and accuracy, never the text you typed) in your browser, has a delete button, and loads no advertising or tag manager scripts. The mock interview saves up to 20 recent session summaries (date and your own ratings, never the answers you type) in your browser, has a delete button, and also loads no advertising or tag manager scripts. This data stays on your device, is not sent to us, and you can clear it in your browser settings. The progress export and import buttons work entirely in your browser.</p>
+    <p>SkillPrep itself sets no cookies. It uses your browser's local storage to remember your practice-test scores, progress and bookmarks, your light or dark theme choice, and whether you dismissed the notice at the bottom of the page. If you use the resume builder, what you type is also stored there until you delete it; that page loads no advertising or tag manager scripts. The ATS resume checker analyses the text you paste inside your browser, does not save it and loads no advertising or tag manager scripts either. The typing speed test saves your last length and difficulty and up to 50 recent results (date, speed and accuracy, never the text you typed) in your browser, has a delete button, and loads no advertising or tag manager scripts. The mock interview saves up to 20 recent session summaries (date and your own ratings, never the answers you type) in your browser, has a delete button, and also loads no advertising or tag manager scripts. The student calculators (percentage, CGPA and GPA) work out their answers inside your browser and do not save or send the numbers you type. This data stays on your device, is not sent to us, and you can clear it in your browser settings. The progress export and import buttons work entirely in your browser.</p>
     <h2>Advertising (Google AdSense)</h2>
     <p>SkillPrep shows ads served by Google AdSense. Google and its advertising partners may use cookies and similar technologies, and may collect information such as your IP address, browser details and the pages you visit, to serve and measure ads. Ads may be personalised or non-personalised. We do not receive this data and do not control which ads are shown.</p>
     <p>Visitors in the EEA, the UK and Switzerland: Google requires consent for personalised advertising there, collected through a consent management platform certified by Google. Where consent has not been given, only non-personalised or limited ads can be shown. Where Google's consent message is shown on this site, it lets you accept, reject or manage your choices, and the companies that may receive data are listed by Google in its <a href="https://support.google.com/adsense/answer/9012903" rel="noopener">ad technology partners</a> list. The notice at the bottom of our pages is informational only and is not a consent tool.</p>
@@ -1433,10 +1437,62 @@ APTITUDE.forEach((t, i) => write(`aptitude/${t.slug}/index.html`, aptitudePage(t
 write("aptitude/mock/index.html", aptitudeMockPage());
 write("resume-builder/index.html", resumePage());
 write("ats-checker/index.html", atsPage());
+/* ---------------- student calculators ---------------- */
+const calcTable = (t) => `<div class="calc-scroll"><table class="calc-table"><thead><tr>${t.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r, ri) => `<tr${ri === t.rows.length - 1 && r[0] === "Total" ? ' class="calc-total"' : ""}>${r.map((c, ci) => (ci === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
+
+function calculatorsHub() {
+  const body = `${pageHero("Student Calculators", "Free calculators for marks, grades and results. Each one shows its working, explains the formula and runs in your browser.")}
+<div class="container calc-wrap">
+  <div class="apt-topics">
+    ${CALCS.map((c) => `<a class="card" href="${c.slug}/"><h2>${esc(c.name)}</h2><p>${esc(c.short)}</p></a>`).join("\n    ")}
+  </div>
+  <div class="card prose">
+    <h2>About these calculators</h2>
+    <p>The numbers you type stay in your browser. They are not sent to us and are not saved. Each page explains its formula, gives a worked example and lists common mistakes. Grading rules differ between universities, so for official results always follow your own university's rules.</p>
+  </div>
+</div>`;
+  return layout({ title: "Student Calculators: Percentage, CGPA and GPA | SkillPrep", desc: "Free student calculators: percentage, SGPA and CGPA on the 10-point scale, and 4.0-scale GPA, with the working shown and nothing saved.", path: "calculators/", prefix: "../", nav: "calculators", body,
+    ld: [crumbList(["Home", ""], ["Calculators", "calculators/"])] });
+}
+
+function calculatorPage(c) {
+  const ex = c.examples.map((e) => (e.head ? calcTable(e) : `<p><strong>${esc(e.title)}.</strong> ${esc(e.text)}</p>`)).join("\n    ");
+  const scale = c.scale ? `<h2>Grade scale used</h2><p>This is a common 4.0 scale. An A+ counts as 4.0 or 4.3, as you choose. Your school may differ.</p>${calcTable({ head: ["Grade", "Points"], rows: c.scale.map((g) => [g[0], g[1].toFixed(1)]) })}` : "";
+  const faq = c.faq.map((q) => `<details class="faq"><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("\n    ");
+  const rel = c.related.map((slug) => CALCS.find((x) => x.slug === slug)).map((r) => `<li><a href="../${r.slug}/">${esc(r.name)}</a>: ${esc(r.short)}</li>`).join("");
+  const body = `<section class="page-hero"><div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true" class="sep">›</span> <a href="../">Calculators</a> <span aria-hidden="true" class="sep">›</span> <span aria-current="page">${esc(c.name)}</span></nav>
+  <h1>${esc(c.h1)}</h1><p>${esc(c.intro)}</p></div></section>
+<div class="container calc-wrap">
+  <div class="card calc-app" id="${c.appId}"><noscript><p>This calculator needs JavaScript. The formulas and worked example below work without it.</p></noscript></div>
+  <div class="card prose">
+    <h2>How to use it</h2>
+    <ol>${c.howTo.map((h) => `<li>${esc(h)}</li>`).join("")}</ol>
+    <h2>Formula</h2>
+    <ul>${c.formulas.map((f) => `<li><strong>${esc(f[0])}:</strong> <code>${esc(f[1])}</code></li>`).join("")}</ul>
+    <h2>Worked example</h2>
+    ${ex}
+    ${scale}
+    <h2>Common mistakes</h2>
+    <ul>${c.mistakes.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
+  </div>
+  <h2 class="section-title">Frequently asked questions</h2>
+  <div class="faq-list">
+    ${faq}
+  </div>
+  <div class="card"><h2>Related calculators</h2><ul>${rel}</ul><p class="muted">Results are for guidance. Your university or school decides how official grades are calculated. The numbers you enter are not saved or sent anywhere.</p></div>
+</div>
+<script src="../../js/calc.js" defer></script>`;
+  return layout({ title: c.title + " | SkillPrep", desc: c.description, path: `calculators/${c.slug}/`, prefix: "../../", nav: "calculators", body,
+    ld: [crumbList(["Home", ""], ["Calculators", "calculators/"], [c.name, `calculators/${c.slug}/`]), { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.map((q) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) }] });
+}
+
 write("typing-test/index.html", typingPage());
 write("interview/index.html", interviewHub());
 INTERVIEW.forEach((c, i) => write(`interview/${c.slug}/index.html`, interviewCategoryPage(c, i)));
 write("interview/mock/index.html", interviewMockPage());
+write("calculators/index.html", calculatorsHub());
+CALCS.forEach((c) => write(`calculators/${c.slug}/index.html`, calculatorPage(c)));
 write("projects/index.html", projectsHub());
 PROJECTS.forEach((pr) => write(`projects/${pr.slug}/index.html`, projectPage(pr)));
 write("about/index.html", aboutPage());
@@ -1452,7 +1508,7 @@ const urls = [["", latestGuide], ["guides/", latestGuide], ["practice-tests/", p
   ["privacy/", cfg.privacyUpdated || cfg.lastReviewed], ["terms/", cfg.lastReviewed],
   ["projects/", pageDate("projects/", cfg.lastReviewed)], ...PROJECTS.map((pr) => [`projects/${pr.slug}/`, pageDate("projects/", cfg.lastReviewed)]),
   ...posts.map((p) => [p.url, p.reviewed]),
-  ["aptitude/", pageDate("aptitude/", cfg.lastReviewed)], ["aptitude/mock/", pageDate("aptitude/", cfg.lastReviewed)], ["resume-builder/", pageDate("resume-builder/", cfg.lastReviewed)], ["ats-checker/", pageDate("ats-checker/", cfg.lastReviewed)], ["typing-test/", pageDate("typing-test/", cfg.lastReviewed)], ["interview/", pageDate("interview/", cfg.lastReviewed)], ...INTERVIEW.map((c) => [`interview/${c.slug}/`, pageDate("interview/", cfg.lastReviewed)]), ["interview/mock/", pageDate("interview/", cfg.lastReviewed)], ...APTITUDE.map((t) => [`aptitude/${t.slug}/`, pageDate("aptitude/", cfg.lastReviewed)])];
+  ["aptitude/", pageDate("aptitude/", cfg.lastReviewed)], ["aptitude/mock/", pageDate("aptitude/", cfg.lastReviewed)], ["resume-builder/", pageDate("resume-builder/", cfg.lastReviewed)], ["ats-checker/", pageDate("ats-checker/", cfg.lastReviewed)], ["calculators/", pageDate("calculators/", cfg.lastReviewed)], ...CALCS.map((c) => [`calculators/${c.slug}/`, pageDate("calculators/", cfg.lastReviewed)]), ["typing-test/", pageDate("typing-test/", cfg.lastReviewed)], ["interview/", pageDate("interview/", cfg.lastReviewed)], ...INTERVIEW.map((c) => [`interview/${c.slug}/`, pageDate("interview/", cfg.lastReviewed)]), ["interview/mock/", pageDate("interview/", cfg.lastReviewed)], ...APTITUDE.map((t) => [`aptitude/${t.slug}/`, pageDate("aptitude/", cfg.lastReviewed)])];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, d]) => `  <url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod></url>`).join("\n")}
@@ -1469,4 +1525,4 @@ if (!new RegExp("n \\* " + TIMING.timedSecPerQ + "\\b").test(fs.readFileSync(pat
   nums.forEach((n) => { if (!h.includes(`>${n}<`) && !h.includes(`${n} full-length`) && !h.includes(`${n} questions`) && !h.includes(`${n} entries`)) throw new Error(`Stats mismatch: ${f} does not show ${n}`); });
 });
 
-console.log(`Built ${posts.length} guides + 9 pages + ${APTITUDE.length + 2} aptitude pages + ${INTERVIEW.length + 2} interview pages + 404 + sitemap (${urls.length} URLs). Practice questions: ${TOTAL_QS}.`);
+console.log(`Built ${posts.length} guides + 9 pages + ${APTITUDE.length + 2} aptitude pages + ${INTERVIEW.length + 2} interview pages + ${CALCS.length + 1} calculator pages + 404 + sitemap (${urls.length} URLs). Practice questions: ${TOTAL_QS}.`);
