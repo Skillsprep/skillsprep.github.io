@@ -61,15 +61,81 @@ eq("gpa with unknown grade", C.gpa([{ credits: 3, grade: "Z" }], 4.0), null);
 near("cumulative", C.cumulativeGpa(3.2, 60, 3.525, 12).value, (3.2 * 60 + 3.525 * 12) / 72);
 eq("cumulative zero credits", C.cumulativeGpa(3, 0, 3, 0), null);
 
+// parseList and stats
+eq("parseList mixed separators", JSON.stringify(C.parseList("1, 2;3\n4  5").values), "[1,2,3,4,5]");
+eq("parseList bad tokens", JSON.stringify(C.parseList("1 x 2 1,200a").bad), '["x","200a"]');
+eq("parseList empty", C.parseList("  ").values.length, 0);
+let st = C.stats([72, 85, 90, 64, 85]);
+near("mean", st.mean, 79.2); near("median odd", st.median, 85); eq("mode", JSON.stringify(st.modes), "[85]"); near("range", st.range, 26); near("sum", st.sum, 396);
+near("median even", C.stats([1, 2, 3, 10]).median, 2.5);
+eq("no mode when nothing repeats", C.stats([1, 2, 3]).modes.length, 0);
+eq("multi mode", JSON.stringify(C.stats([1, 1, 2, 2, 3]).modes), "[1,2]");
+near("population sd", C.stats([2, 4, 4, 4, 5, 5, 7, 9]).sdPopulation, 2);
+near("sample sd", C.stats([2, 4, 4, 4, 5, 5, 7, 9]).sdSample, Math.sqrt(32 / 7));
+eq("single value sample sd", C.stats([5]).sdSample, null);
+eq("empty stats", C.stats([]), null);
+near("negative numbers mean", C.stats([-4, 4, -2]).mean, -2 / 3);
+near("weighted average example", C.weighted([{ value: 80, weight: 20 }, { value: 70, weight: 30 }, { value: 90, weight: 50 }]).value, 82);
+
+// timetable allocation: hand-checked cases and properties
+eq("alloc 5:3:2 of 10", JSON.stringify(C.allocateBlocks([{ weight: 5 }, { weight: 3 }, { weight: 2 }], 10)), "[5,3,2]");
+eq("alloc 5:3:2 of 14", JSON.stringify(C.allocateBlocks([{ weight: 5 }, { weight: 3 }, { weight: 2 }], 14)), "[7,4,3]");
+eq("alloc too few blocks", JSON.stringify(C.allocateBlocks([{ weight: 1 }, { weight: 1 }, { weight: 1 }], 2)), "[1,1,0]");
+eq("alloc each at least one", C.allocateBlocks([{ weight: 5 }, { weight: 1 }], 3).every((x) => x >= 1), true);
+eq("alloc zero blocks", C.allocateBlocks([{ weight: 1 }], 0), null);
+eq("alloc no subjects", C.allocateBlocks([], 4), null);
+eq("alloc zero weights", C.allocateBlocks([{ weight: 0 }], 4), null);
+let seed = 12345; const rnd = (n) => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % n; };
+for (let i = 0; i < 400; i++) {
+  const n = 1 + rnd(8), subs = Array.from({ length: n }, () => ({ name: "s", weight: 1 + rnd(5) })), nd = 1 + rnd(7), bm = rnd(2) ? 60 : 30, hpd = bm === 60 ? 1 + rnd(8) : (1 + rnd(16)) / 2;
+  const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].slice(0, nd), tt = C.timetable(subs, days, hpd, bm);
+  if (!tt) { fail(`timetable null for ${n} subjects, ${nd} days, ${hpd} h, ${bm} min`); break; }
+  const total = nd * hpd * 60 / bm;
+  if (tt.totalBlocks !== total || tt.totals.reduce((a, b) => a + b, 0) !== total) { fail("timetable total blocks wrong"); break; }
+  if (tt.days.length !== nd || !tt.days.every((d) => d.sessions.reduce((a, x) => a + x.blocks, 0) === tt.perDay)) { fail("a day does not hold exactly perDay sessions"); break; }
+  const per = subs.map(() => 0); tt.days.forEach((d) => d.sessions.forEach((x) => { per[x.subject] += x.blocks; }));
+  if (JSON.stringify(per) !== JSON.stringify(tt.totals)) { fail("sessions do not add up to the allocation"); break; }
+  if (total >= n && tt.totals.some((x) => x < 1)) { fail("a subject got nothing although there was room"); break; }
+  const w = subs.map((s) => s.weight);
+  if (subs.some((a, x) => subs.some((b, y) => w[x] > w[y] && tt.totals[x] < tt.totals[y]))) { fail("a higher priority got less time than a lower one"); break; }
+  const spread = tt.totals.map((v, k) => Math.abs(v - total * w[k] / w.reduce((a, b) => a + b, 0)));
+  if (total >= n && Math.max.apply(null, spread) > 1.0001 + (n > 1 ? 0 : 0)) { fail("allocation strays more than one session from the proportional share"); break; }
+  if (tt.days.some((d) => d.sessions.some((x, k) => k && d.sessions[k - 1].subject === x.subject))) { fail("adjacent sessions of the same subject were not merged"); break; }
+}
+eq("half hours need 30-minute sessions", C.timetable([{ weight: 1 }], ["Mon"], 1.5, 60), null);
+eq("no days", C.timetable([{ weight: 1 }], [], 2, 60), null);
+eq("blocksText hour", C.blocksText(2, 60), "2 h"); eq("blocksText half", C.blocksText(3, 30), "1 h 30 min"); eq("blocksText minutes", C.blocksText(1, 30), "30 min");
+
+// Pomodoro
+eq("defaults", JSON.stringify(C.pomoConfig({})), JSON.stringify({ focus: 25, short: 5, long: 15, cycles: 4 }));
+eq("config strings", C.pomoConfig({ focus: "50", short: "10", long: "20", cycles: "3" }).focus, 50);
+eq("config rejects 0", C.pomoConfig({ focus: 0 }).focus, 25);
+eq("config rejects decimals", C.pomoConfig({ short: 2.5 }).short, 5);
+eq("config rejects too big", C.pomoConfig({ cycles: 20 }).cycles, 4);
+const cf = C.pomoConfig({});
+eq("short break after 1st focus", C.nextPhase("focus", 1, cf), "short");
+eq("long break after 4th focus", C.nextPhase("focus", 4, cf), "long");
+eq("short after 5th", C.nextPhase("focus", 5, cf), "short");
+eq("long after 8th", C.nextPhase("focus", 8, cf), "long");
+eq("focus after short break", C.nextPhase("short", 1, cf), "focus");
+eq("focus after long break", C.nextPhase("long", 4, cf), "focus");
+eq("phase ms", C.phaseMs("focus", cf), 1500000); eq("long ms", C.phaseMs("long", cf), 900000);
+eq("clock 25:00", C.clockText(1500000), "25:00"); eq("clock rounds up", C.clockText(1), "00:01"); eq("clock zero", C.clockText(0), "00:00"); eq("clock negative", C.clockText(-50), "00:00"); eq("clock 1:05", C.clockText(65000), "01:05"); eq("clock 100 min", C.clockText(6000000), "100:00");
+
 // worked examples shown on the pages are the same numbers as the hand-calculated ones above
 const text = (slug) => JSON.stringify(CALCS.find((c) => c.slug === slug).examples);
 ["72%", "= 30.", "25%", "2,300", "1,700"].forEach((t) => { if (!text("percentage-calculator").includes(t)) fail("percentage example missing " + t); });
 ["8.47", "127", "8.39", "771.8", "79.7%"].forEach((t) => { if (!text("cgpa-calculator").includes(t)) fail("cgpa example missing " + t); });
 ["3.53", "42.3", "3.25"].forEach((t) => { if (!text("gpa-calculator").includes(t)) fail("gpa example missing " + t); });
+["79.2", "median is 85", "26", "82", "8,200"].forEach((t) => { if (!text("average-calculator").includes(t)) fail("average example missing " + t); });
+["\"5\"", "50%", "Mathematics 1 h, Physics 1 h"].forEach((t) => { if (!text("study-timetable-generator").includes(t)) fail("timetable example missing " + t); });
+["130 minutes", "2 hours 10 minutes"].forEach((t) => { if (!text("pomodoro-timer").includes(t)) fail("pomodoro example missing " + t); });
 
 // source safety: no network, no unsafe HTML, nothing stored
 const src = fs.readFileSync(path.join(root, "js/calc.js"), "utf8");
 [/fetch\(/, /XMLHttpRequest/, /sendBeacon/, /innerHTML/, /outerHTML/, /insertAdjacentHTML/, /document\.write/, /\beval\(/, /new Function/, /localStorage/, /sessionStorage/, /indexedDB/, /document\.cookie/].forEach((re) => { if (re.test(src)) fail("js/calc.js must not use " + re); });
+
+if (/btn-ghost/.test(src)) fail("js/calc.js must not use btn-ghost: it is white text for dark heroes and is invisible on cards");
 
 // built pages
 const pages = ["calculators/index.html"].concat(CALCS.map((c) => `calculators/${c.slug}/index.html`));
@@ -93,4 +159,4 @@ const priv = fs.readFileSync(path.join(root, "privacy/index.html"), "utf8");
 if (!/student calculators/i.test(priv)) fail("privacy page does not mention the calculators");
 
 if (errors) { console.error(`${errors} calculator test(s) failed`); process.exit(1); }
-console.log("Calculator checks passed (maths, edge cases, worked examples, source safety, 4 pages).");
+console.log("Calculator checks passed (maths, edge cases, worked examples, source safety, 7 pages).");

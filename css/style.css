@@ -1326,3 +1326,20 @@ summary:hover { color: var(--teal-text); }
   .calc-tab { flex: 1 1 100%; }
 }
 .calc-scroll { overflow-x: auto; }
+.calc-wrap > .section-title + .apt-topics { margin-top: var(--space-3); }
+.calc-days { margin: var(--space-4) 0; padding: 0; }
+.calc-cap { caption-side: top; text-align: left; font-weight: 700; color: var(--navy); padding: var(--space-2) 0; }
+.calc-plan { margin-top: var(--space-4); }
+.calc-grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--space-3); }
+.calc-wrap textarea { min-height: 7em; }
+.pomo { text-align: center; }
+.pomo-phase { margin: 0; font-size: var(--text-lg, 1.15rem); font-weight: 700; }
+.pomo-focus { color: var(--teal-text); }
+.pomo-short, .pomo-long { color: var(--navy); }
+.pomo-clock { margin: var(--space-2) 0; font-size: clamp(3.5rem, 18vw, 6rem); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.pomo-controls { justify-content: center; }
+.pomo-opts { display: grid; justify-content: center; gap: var(--space-1); margin: var(--space-4) 0; text-align: left; }
+.pomo-settings { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--line); text-align: left; }
+.pomo-settings .rf { margin-bottom: var(--space-2); }
+@media (max-width: 640px) { .calc-grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media print { .calc-app form > :not(.calc-plan):not(.calc-result), .calc-wrap > :not(.calc-app) { display: none !important; } }

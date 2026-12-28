@@ -132,7 +132,117 @@
     return r ? { value: r.value, credits: r.weight } : null;
   }
 
-  var api = { parseNumber: parseNumber, formatNumber: formatNumber, percentage: percentage, PCT_MODES: PCT_MODES, weighted: weighted, sgpa: sgpa, cgpa: cgpa, cgpaToPercent: cgpaToPercent, percentToCgpa: percentToCgpa, GRADES: GRADES, gradePoints: gradePoints, gpa: gpa, cumulativeGpa: cumulativeGpa };
+  /* ---------- average, median and mode ---------- */
+
+  // Splits on spaces, commas, semicolons and new lines. Thousands separators are not supported because a comma would split the number.
+  function parseList(text) {
+    var tokens = String(text == null ? "" : text).split(/[\s,;]+/).filter(Boolean), values = [], bad = [];
+    tokens.forEach(function (t) { var n = parseNumber(t); if (n === null) bad.push(t); else values.push(n); });
+    return { values: values, bad: bad };
+  }
+
+  function stats(nums) {
+    if (!nums.length) return null;
+    var sorted = nums.slice().sort(function (a, b) { return a - b; }), n = sorted.length, sum = 0, i;
+    for (i = 0; i < n; i++) sum += sorted[i];
+    var mean = sum / n, mid = Math.floor(n / 2), median = n % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    var counts = {}, best = 1;
+    sorted.forEach(function (v) { counts[v] = (counts[v] || 0) + 1; if (counts[v] > best) best = counts[v]; });
+    var modes = best > 1 ? Object.keys(counts).filter(function (k) { return counts[k] === best; }).map(Number).sort(function (a, b) { return a - b; }) : [];
+    var ss = 0; sorted.forEach(function (v) { ss += (v - mean) * (v - mean); });
+    return { count: n, sum: sum, mean: mean, median: median, modes: modes, modeCount: best > 1 ? best : 0, min: sorted[0], max: sorted[n - 1], range: sorted[n - 1] - sorted[0],
+      sdPopulation: Math.sqrt(ss / n), sdSample: n > 1 ? Math.sqrt(ss / (n - 1)) : null, sorted: sorted };
+  }
+
+  /* ---------- study timetable ---------- */
+
+  function blocksText(b, blockMin) {
+    var m = b * blockMin, h = Math.floor(m / 60), r = m % 60;
+    return (h ? h + " h" : "") + (h && r ? " " : "") + (r ? r + " min" : "");
+  }
+
+  // Splits `total` 30-minute blocks between subjects in proportion to their priority (largest-remainder method).
+  // When there are enough blocks, every subject gets at least one.
+  function allocateBlocks(subjects, total) {
+    var n = subjects.length, wsum = 0, out = [], i;
+    if (!n || total < 1) return null;
+    subjects.forEach(function (s) { wsum += s.weight; });
+    if (!(wsum > 0)) return null;
+    var floorOne = total >= n;
+    var exact = subjects.map(function (s) { return total * s.weight / wsum; });
+    for (i = 0; i < n; i++) out.push(Math.floor(exact[i]));
+    if (floorOne) for (i = 0; i < n; i++) if (out[i] < 1) out[i] = 1;
+    var used = out.reduce(function (a, b) { return a + b; }, 0);
+    // Hand out missing blocks by largest fractional part; take back extra blocks from the biggest subjects.
+    while (used < total) {
+      var bi = 0, bf = -1;
+      for (i = 0; i < n; i++) { var fr = exact[i] - out[i]; if (fr > bf) { bf = fr; bi = i; } }
+      out[bi]++; used++;
+    }
+    while (used > total) {
+      var ti = -1, tv = -1;
+      for (i = 0; i < n; i++) if (out[i] > (floorOne ? 1 : 0) && out[i] - exact[i] > tv) { tv = out[i] - exact[i]; ti = i; }
+      if (ti < 0) break;
+      out[ti]--; used--;
+    }
+    return out;
+  }
+
+  // Orders the blocks so that subjects alternate instead of sitting in one long run.
+  function interleave(alloc) {
+    var left = alloc.slice(), seq = [], total = alloc.reduce(function (a, b) { return a + b; }, 0), i;
+    for (var k = 0; k < total; k++) {
+      var best = -1, bs = -1;
+      for (i = 0; i < left.length; i++) {
+        if (left[i] <= 0) continue;
+        var score = left[i] / alloc[i] + (i === seq[seq.length - 1] ? -0.5 : 0);
+        if (score > bs + 1e-12 || (Math.abs(score - bs) <= 1e-12 && alloc[i] > alloc[best])) { bs = score; best = i; }
+      }
+      seq.push(best); left[best]--;
+    }
+    return seq;
+  }
+
+  // subjects: [{name, weight}], days: ["Mon", ...], hoursPerDay: a whole number of sessions, blockMin: 30 or 60.
+  // Returns {days: [{day, sessions: [{subject, blocks}]}], totals: [blocks per subject], totalBlocks, perDay, blockMin}
+  function timetable(subjects, days, hoursPerDay, blockMin) {
+    blockMin = blockMin || 60;
+    var exactPerDay = hoursPerDay * 60 / blockMin, perDay = Math.round(exactPerDay), total = perDay * days.length;
+    if (!days.length || perDay < 1 || Math.abs(exactPerDay - perDay) > 1e-9) return null;
+    var alloc = allocateBlocks(subjects, total);
+    if (!alloc) return null;
+    var seq = interleave(alloc), plan = [];
+    days.forEach(function (d, di) {
+      var slice = seq.slice(di * perDay, (di + 1) * perDay), sessions = [];
+      slice.forEach(function (s) {
+        var last = sessions[sessions.length - 1];
+        if (last && last.subject === s) last.blocks++; else sessions.push({ subject: s, blocks: 1 });
+      });
+      plan.push({ day: d, sessions: sessions });
+    });
+    return { days: plan, totals: alloc, totalBlocks: total, perDay: perDay, blockMin: blockMin };
+  }
+
+  /* ---------- Pomodoro ---------- */
+
+  var POMO_DEFAULTS = { focus: 25, short: 5, long: 15, cycles: 4 };
+  function pomoConfig(c) {
+    function pick(v, d, lo, hi) { var n = typeof v === "number" ? v : parseNumber(v); return n !== null && n === Math.floor(n) && n >= lo && n <= hi ? n : d; }
+    c = c || {};
+    return { focus: pick(c.focus, 25, 1, 180), short: pick(c.short, 5, 1, 60), long: pick(c.long, 15, 1, 60), cycles: pick(c.cycles, 4, 2, 8) };
+  }
+  // After a finished focus session, `done` is the number of focus sessions completed so far (including that one).
+  function nextPhase(phase, done, cfg) {
+    if (phase !== "focus") return "focus";
+    return done > 0 && done % cfg.cycles === 0 ? "long" : "short";
+  }
+  function phaseMs(phase, cfg) { return (phase === "focus" ? cfg.focus : phase === "long" ? cfg.long : cfg.short) * 60000; }
+  function clockText(ms) {
+    var s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  var api = { parseNumber: parseNumber, formatNumber: formatNumber, percentage: percentage, PCT_MODES: PCT_MODES, weighted: weighted, sgpa: sgpa, cgpa: cgpa, cgpaToPercent: cgpaToPercent, percentToCgpa: percentToCgpa, GRADES: GRADES, gradePoints: gradePoints, gpa: gpa, cumulativeGpa: cumulativeGpa, parseList: parseList, stats: stats, blocksText: blocksText, allocateBlocks: allocateBlocks, interleave: interleave, timetable: timetable, POMO_DEFAULTS: POMO_DEFAULTS, pomoConfig: pomoConfig, nextPhase: nextPhase, phaseMs: phaseMs, clockText: clockText };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   root.SkillPrepCalc = api;
   if (typeof document === "undefined") return;
@@ -252,7 +362,7 @@
         var f = s.kind === "select" ? selectField(s.label, s.options, s.value) : s.kind === "text" ? textField(s.label, s.placeholder) : field(s.label, { placeholder: s.placeholder });
         f.wrap.classList.add("calc-col-" + s.key); line.appendChild(f.wrap); r.fields[s.key] = f;
       });
-      r.remove = btn("Remove", "btn btn-ghost btn-sm calc-remove", function () { var i = rows.indexOf(r); rows.splice(i, 1); line.remove(); renumber(); });
+      r.remove = btn("Remove", "btn btn-outline btn-sm calc-remove", function () { var i = rows.indexOf(r); rows.splice(i, 1); line.remove(); renumber(); });
       line.appendChild(r.remove);
       rows.push(r); list.appendChild(line); renumber();
       return r;
@@ -421,8 +531,249 @@
     host.textContent = ""; host.appendChild(form);
   }
 
+  /* ---------- average calculator ---------- */
+
+  function areaField(label, placeholder, hint) {
+    var id = "calc-f" + (++uid), wrap = el("div", "rf calc-field"), lab = el("label", "", label); lab.setAttribute("for", id);
+    var t = el("textarea"); t.id = id; t.rows = 5; t.maxLength = 8000; t.placeholder = placeholder; t.spellcheck = false; t.autocomplete = "off";
+    wrap.appendChild(lab); wrap.appendChild(t);
+    if (hint) { var h = el("p", "calc-hint", hint); h.id = id + "h"; t.setAttribute("aria-describedby", h.id); wrap.appendChild(h); }
+    return { wrap: wrap, input: t, label: lab };
+  }
+
+  function initAverage(host) {
+    var tabs = [["stats", "Mean, median and mode"], ["weighted", "Weighted average"]];
+    var tablist = el("div", "calc-tabs"); tablist.setAttribute("role", "tablist"); tablist.setAttribute("aria-label", "Calculator type");
+    var panels = {}, tabBtns = {};
+    host.textContent = ""; host.appendChild(tablist);
+    function select(key, focus) {
+      tabs.forEach(function (t) { var on = t[0] === key; tabBtns[t[0]].setAttribute("aria-selected", String(on)); tabBtns[t[0]].tabIndex = on ? 0 : -1; panels[t[0]].hidden = !on; });
+      if (focus) tabBtns[key].focus();
+    }
+    tabs.forEach(function (t, i) {
+      var b = el("button", "calc-tab", t[1]); b.type = "button"; b.setAttribute("role", "tab"); b.id = "calc-tab-" + t[0]; b.setAttribute("aria-controls", "calc-panel-" + t[0]);
+      b.addEventListener("click", function () { select(t[0]); });
+      b.addEventListener("keydown", function (e) { var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return; e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length][0], true); });
+      tabBtns[t[0]] = b; tablist.appendChild(b);
+      var p = el("div", "calc-panel"); p.id = "calc-panel-" + t[0]; p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", b.id); panels[t[0]] = p; host.appendChild(p);
+    });
+
+    (function () {
+      var p = panels.stats, form = el("form", "calc-form"); form.noValidate = true;
+      var list = areaField("Your numbers", "e.g. 72 85 90 64 85", "Separate numbers with spaces, commas or new lines. Do not use thousands separators, because a comma splits the number.");
+      var box = resultBox(), actions = el("div", "tt-actions");
+      actions.appendChild(btn("Calculate", "btn", null, "submit"));
+      actions.appendChild(btn("Reset", "btn btn-outline", function () { list.input.value = ""; mark(list.input, false); clearBox(box); list.input.focus(); }));
+      form.appendChild(list.wrap); form.appendChild(actions); form.appendChild(box); p.appendChild(form);
+      form.addEventListener("submit", function (e) {
+        e.preventDefault(); mark(list.input, false);
+        var r = parseList(list.input.value);
+        if (r.bad.length) { mark(list.input, true); return showErrors(box, ["These entries are not numbers: " + r.bad.slice(0, 5).join(", ") + (r.bad.length > 5 ? " and " + (r.bad.length - 5) + " more" : "") + "."]); }
+        if (!r.values.length) { mark(list.input, true); return showErrors(box, ["Enter at least one number."]); }
+        if (r.values.length > 1000) { mark(list.input, true); return showErrors(box, ["Enter at most 1,000 numbers."]); }
+        var s = stats(r.values);
+        var modeText = s.modes.length ? s.modes.map(function (m) { return fmt(m, 4); }).join(", ") + " (appears " + s.modeCount + " times)" : "none, because no value repeats";
+        showResult(box, "Mean: " + fmt(s.mean), [
+          "Count: " + s.count + " · Sum: " + fmt(s.sum, 4),
+          "Median: " + fmt(s.median, 4) + " · Mode: " + modeText,
+          "Smallest: " + fmt(s.min, 4) + " · Largest: " + fmt(s.max, 4) + " · Range: " + fmt(s.range, 4),
+          "Standard deviation: " + fmt(s.sdPopulation) + " (population)" + (s.sdSample === null ? "" : ", " + fmt(s.sdSample) + " (sample)"),
+          { text: "Sorted: " + s.sorted.slice(0, 60).map(function (v) { return fmt(v, 4); }).join(", ") + (s.sorted.length > 60 ? " …" : ""), cls: "calc-hint" }]);
+        box.focus({ preventScroll: true });
+      });
+    })();
+
+    (function () {
+      var p = panels.weighted, form = el("form", "calc-form"); form.noValidate = true;
+      p.appendChild(el("p", "calc-hint", "Use this when some values count more than others, for example exam marks with different weightage. Weights can be percentages, credits or any positive number."));
+      var t = rowTable([{ key: "name", label: "Item (optional)", kind: "text", placeholder: "e.g. Final exam" }, { key: "value", label: "Value", placeholder: "e.g. 78" }, { key: "weight", label: "Weight", placeholder: "e.g. 50" }], 4, "Item", 20);
+      var box = resultBox(), actions = el("div", "tt-actions");
+      actions.appendChild(btn("Calculate", "btn", null, "submit"));
+      actions.appendChild(btn("Reset", "btn btn-outline", function () { t.reset(); clearBox(box); }));
+      form.appendChild(t.wrap); form.appendChild(actions); form.appendChild(box); p.appendChild(form);
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var errs = [], items = [];
+        t.rows.forEach(function (r, i) {
+          if (rowEmpty(r, ["value", "weight"])) { mark(r.fields.value.input, false); mark(r.fields.weight.input, false); return; }
+          var v = read(r.fields.value, "the value for item " + (i + 1), errs), w = read(r.fields.weight, "the weight for item " + (i + 1), errs, { min: 0 });
+          if (v !== undefined && w !== undefined) items.push({ value: v, weight: w });
+        });
+        if (!errs.length && !items.length) errs.push("Enter a value and weight for at least one item.");
+        if (errs.length) return showErrors(box, errs);
+        var r = weighted(items);
+        if (!r) return showErrors(box, ["The weights add up to zero, so there is nothing to average."]);
+        showResult(box, "Weighted average: " + fmt(r.value), ["Working: total of (value × weight) = " + fmt(r.total, 4) + ", divided by total weight " + fmt(r.weight, 4) + " = " + fmt(r.value, 4), { text: "Items with weight 0 are ignored. A plain average would give every item the same weight.", cls: "calc-hint" }]);
+        box.focus({ preventScroll: true });
+      });
+    })();
+    select("stats");
+  }
+
+  /* ---------- study timetable generator ---------- */
+
+  var DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+  function initTimetable(host) {
+    var form = el("form", "calc-form"); form.noValidate = true;
+    form.appendChild(el("p", "calc-hint", "List your subjects and give each a priority from 1 (light) to 5 (needs the most time). The study time is shared out in proportion to the priorities. Leave unused rows empty."));
+    var prio = [["1", "1 (light)"], ["2", "2"], ["3", "3 (normal)"], ["4", "4"], ["5", "5 (most time)"]];
+    var t = rowTable([{ key: "name", label: "Subject", kind: "text", placeholder: "e.g. Mathematics" }, { key: "prio", label: "Priority", kind: "select", options: prio, value: "3" }], 4, "Subject", 12);
+    form.appendChild(t.wrap);
+
+    var days = el("fieldset", "tt-group calc-days"); days.appendChild(el("legend", "", "Study days"));
+    var dayBoxes = [], dl = el("div", "tt-options");
+    DAY_NAMES.forEach(function (d, i) {
+      var lab = el("label", "tt-opt"), cb = el("input"); cb.type = "checkbox"; cb.value = d; cb.checked = i < 5;
+      lab.appendChild(cb); lab.appendChild(el("span", "", d.slice(0, 3))); lab.title = d; dl.appendChild(lab); dayBoxes.push(cb);
+    });
+    days.appendChild(dl); form.appendChild(days);
+
+    var hours = field("Study hours per day", { value: "3", placeholder: "e.g. 3", hint: "Between 1 and 12. Use half hours such as 2.5 only with 30-minute sessions." });
+    var block = selectField("Session length", [["60", "1 hour"], ["30", "30 minutes"]], "60");
+    var row = el("div", "calc-grid2"); row.appendChild(hours.wrap); row.appendChild(block.wrap); form.appendChild(row);
+
+    var box = resultBox(), out = el("div", "calc-plan"), actions = el("div", "tt-actions"), lastText = "";
+    actions.appendChild(btn("Generate timetable", "btn", null, "submit"));
+    var copy = btn("Copy as text", "btn btn-outline", function () {
+      if (!lastText) return;
+      var done = function (m) { copy.textContent = m; setTimeout(function () { copy.textContent = "Copy as text"; }, 2000); };
+      try { navigator.clipboard.writeText(lastText).then(function () { done("Copied"); }, function () { done("Copy failed"); }); } catch (e) { done("Copy failed"); }
+    }); copy.hidden = true;
+    var printB = btn("Print", "btn btn-outline", function () { window.print(); }); printB.hidden = true;
+    actions.appendChild(copy); actions.appendChild(printB);
+    actions.appendChild(btn("Reset", "btn btn-outline", function () { t.reset(); dayBoxes.forEach(function (c, i) { c.checked = i < 5; }); hours.input.value = "3"; block.input.value = "60"; mark(hours.input, false); clearBox(box); out.textContent = ""; copy.hidden = true; printB.hidden = true; lastText = ""; }));
+    form.appendChild(actions); form.appendChild(box); form.appendChild(out);
+
+    function cell(tag, text, scope) { var c = el(tag, "", text); if (scope) c.setAttribute("scope", scope); return c; }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault(); out.textContent = ""; copy.hidden = true; printB.hidden = true;
+      var errs = [], subs = [];
+      t.rows.forEach(function (r) {
+        var name = r.fields.name.input.value.trim(); mark(r.fields.name.input, false);
+        if (name) subs.push({ name: name, weight: Number(r.fields.prio.input.value) });
+      });
+      if (!subs.length) { errs.push("Enter at least one subject."); }
+      var chosen = dayBoxes.filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+      if (!chosen.length) errs.push("Choose at least one study day.");
+      var h = read(hours, "the study hours per day", errs, { min: 1, max: 12 }), bm = Number(block.input.value);
+      if (h !== undefined && Math.abs(h * 60 / bm - Math.round(h * 60 / bm)) > 1e-9) { errs.push("Study hours per day must be a whole number of " + (bm === 60 ? "hours" : "half hours") + " for " + (bm === 60 ? "1-hour" : "30-minute") + " sessions."); mark(hours.input, true); }
+      if (errs.length) return showErrors(box, errs);
+      var tt = timetable(subs, chosen, h, bm);
+      if (!tt) return showErrors(box, ["Could not build a timetable from these settings."]);
+      var weekHours = tt.totalBlocks * bm / 60, notes = [];
+      var left = subs.filter(function (s, i) { return tt.totals[i] === 0; });
+      if (left.length) notes.push({ text: "Not enough study time for every subject: " + left.map(function (s) { return s.name; }).join(", ") + " got no session. Add study time or remove a subject.", cls: "calc-line" });
+      showResult(box, "Weekly plan: " + fmt(weekHours, 2) + " hours over " + chosen.length + " day" + (chosen.length === 1 ? "" : "s"), notes.concat([{ text: "This is a template that repeats every week. Adjust it to your exam dates and your own pace.", cls: "calc-hint" }]));
+
+      var lines = ["Weekly study timetable"], tbl = el("table", "calc-table"), cap = el("caption", "calc-cap", "Day-by-day timetable"), head = el("thead"), hr = el("tr");
+      tbl.appendChild(cap); hr.appendChild(cell("th", "Day", "col")); hr.appendChild(cell("th", "Sessions", "col")); head.appendChild(hr); tbl.appendChild(head);
+      var body = el("tbody");
+      tt.days.forEach(function (d) {
+        var r = el("tr"), txt = d.sessions.map(function (s) { return subs[s.subject].name + " " + blocksText(s.blocks, bm); }).join(", ");
+        r.appendChild(cell("th", d.day, "row")); r.appendChild(cell("td", txt)); body.appendChild(r); lines.push(d.day + ": " + txt);
+      });
+      tbl.appendChild(body);
+      var tb2 = el("table", "calc-table"), cap2 = el("caption", "calc-cap", "Weekly time per subject"), h2 = el("thead"), hr2 = el("tr");
+      tb2.appendChild(cap2); ["Subject", "Priority", "Time per week"].forEach(function (x) { hr2.appendChild(cell("th", x, "col")); }); h2.appendChild(hr2); tb2.appendChild(h2);
+      var b2 = el("tbody"); lines.push("", "Time per subject each week:");
+      subs.forEach(function (s, i) {
+        var r = el("tr"), tm = tt.totals[i] ? blocksText(tt.totals[i], bm) : "none";
+        r.appendChild(cell("th", s.name, "row")); r.appendChild(cell("td", String(s.weight))); r.appendChild(cell("td", tm)); b2.appendChild(r); lines.push(s.name + ": " + tm);
+      });
+      tb2.appendChild(b2);
+      var w1 = el("div", "calc-scroll"), w2 = el("div", "calc-scroll"); w1.appendChild(tbl); w2.appendChild(tb2); out.appendChild(w1); out.appendChild(w2);
+      lastText = lines.join("\n"); copy.hidden = false; printB.hidden = false;
+      box.focus({ preventScroll: true });
+    });
+    host.textContent = ""; host.appendChild(form);
+  }
+
+  /* ---------- Pomodoro timer ---------- */
+
+  var PHASE_LABEL = { focus: "Focus", short: "Short break", long: "Long break" };
+
+  function initPomodoro(host) {
+    var cfg = pomoConfig(POMO_DEFAULTS), phase = "focus", remaining = phaseMs(phase, cfg), endAt = 0, running = false, done = 0, timer = null, audio = null, origTitle = document.title;
+    var wrap = el("div", "pomo");
+    var label = el("p", "pomo-phase", PHASE_LABEL.focus), clock = el("p", "pomo-clock", clockText(remaining)); clock.setAttribute("role", "timer"); clock.setAttribute("aria-live", "off"); clock.setAttribute("aria-label", "Time left");
+    var status = el("p", "calc-hint pomo-status"); status.setAttribute("role", "status");
+    var count = el("p", "calc-line pomo-count");
+    var controls = el("div", "tt-actions pomo-controls");
+    var startB = btn("Start", "btn btn-lg", toggle), skipB = btn("Skip", "btn btn-outline", function () { finish(true); }), resetB = btn("Reset", "btn btn-outline", reset);
+    controls.appendChild(startB); controls.appendChild(skipB); controls.appendChild(resetB);
+
+    var opts = el("div", "pomo-opts");
+    var auto = el("label", "rf-pick"), autoCb = el("input"); autoCb.type = "checkbox"; autoCb.checked = true; auto.appendChild(autoCb); auto.appendChild(el("span", "", "Start the next session automatically"));
+    var snd = el("label", "rf-pick"), sndCb = el("input"); sndCb.type = "checkbox"; sndCb.checked = true; snd.appendChild(sndCb); snd.appendChild(el("span", "", "Play a short beep when a session ends"));
+    opts.appendChild(auto); opts.appendChild(snd);
+
+    var form = el("form", "calc-form pomo-settings"); form.noValidate = true;
+    var fs = el("fieldset", "tt-group"); fs.appendChild(el("legend", "", "Session lengths (minutes)"));
+    var ff = field("Focus", { value: String(cfg.focus) }), fsb = field("Short break", { value: String(cfg.short) }), fl = field("Long break", { value: String(cfg.long) }), fc = field("Focus sessions before a long break", { value: String(cfg.cycles) });
+    var g = el("div", "calc-grid4"); [ff, fsb, fl, fc].forEach(function (x) { g.appendChild(x.wrap); }); fs.appendChild(g); form.appendChild(fs);
+    var errBox = resultBox(); form.appendChild(errBox);
+    var apply = btn("Apply settings", "btn btn-outline btn-sm", null, "submit"); form.appendChild(apply);
+
+    wrap.appendChild(label); wrap.appendChild(clock); wrap.appendChild(controls); wrap.appendChild(status); wrap.appendChild(count); wrap.appendChild(opts); wrap.appendChild(form);
+    host.textContent = ""; host.appendChild(wrap);
+
+    function render() {
+      label.textContent = PHASE_LABEL[phase]; label.className = "pomo-phase pomo-" + phase;
+      clock.textContent = clockText(remaining); startB.textContent = running ? "Pause" : (remaining < phaseMs(phase, cfg) ? "Resume" : "Start");
+      count.textContent = "Focus sessions completed: " + done + " · Next after this: " + PHASE_LABEL[phase === "focus" ? nextPhase("focus", done + 1, cfg) : "focus"];
+      document.title = running ? clockText(remaining) + " " + PHASE_LABEL[phase] + " | SkillPrep" : origTitle;
+    }
+    function beep() {
+      if (!sndCb.checked || !audio) return;
+      try {
+        [0, 0.25, 0.5].forEach(function (t) {
+          var o = audio.createOscillator(), gn = audio.createGain(); o.type = "sine"; o.frequency.value = 880; o.connect(gn); gn.connect(audio.destination);
+          var now = audio.currentTime + t; gn.gain.setValueAtTime(0.0001, now); gn.gain.exponentialRampToValueAtTime(0.2, now + 0.02); gn.gain.exponentialRampToValueAtTime(0.0001, now + 0.2); o.start(now); o.stop(now + 0.22);
+        });
+      } catch (e) { /* sound is optional */ }
+    }
+    function stop() { running = false; if (timer) { clearInterval(timer); timer = null; } }
+    function go() { running = true; endAt = Date.now() + remaining; if (!timer) timer = setInterval(tick, 250); }
+    function tick() {
+      remaining = Math.max(0, endAt - Date.now());
+      if (remaining <= 0) finish(false); else render();
+    }
+    function finish(skipped) {
+      var was = phase, wasRunning = running;
+      if (was === "focus" && !skipped) done++;
+      phase = was === "focus" && skipped ? "short" : nextPhase(was, done, cfg);
+      remaining = phaseMs(phase, cfg);
+      status.textContent = PHASE_LABEL[was] + (skipped ? " skipped. " : " finished. ") + "Now: " + PHASE_LABEL[phase] + ", " + cfg[phase] + " minutes.";
+      if (!skipped) beep();
+      var cont = skipped ? wasRunning : autoCb.checked;
+      stop(); if (cont) go();
+      render();
+    }
+    function toggle() {
+      if (!audio) { try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) audio = new AC(); } catch (e) { audio = null; } }
+      if (audio && audio.state === "suspended") { try { audio.resume(); } catch (e) { /* ignore */ } }
+      if (running) { remaining = Math.max(0, endAt - Date.now()); stop(); status.textContent = "Paused."; } else { go(); status.textContent = PHASE_LABEL[phase] + " started."; }
+      render();
+    }
+    function reset() { stop(); phase = "focus"; done = 0; remaining = phaseMs(phase, cfg); status.textContent = "Timer reset."; render(); }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var errs = [], a = read(ff, "the focus length", errs, { min: 1, max: 180 }), b = read(fsb, "the short break", errs, { min: 1, max: 60 }), c = read(fl, "the long break", errs, { min: 1, max: 60 }), d = read(fc, "the number of focus sessions", errs, { min: 2, max: 8 });
+      [[a, "focus length"], [b, "short break"], [c, "long break"], [d, "number of focus sessions"]].forEach(function (x) { if (x[0] !== undefined && x[0] !== Math.floor(x[0])) errs.push("Use a whole number for the " + x[1] + "."); });
+      if (errs.length) return showErrors(errBox, errs);
+      clearBox(errBox);
+      cfg = pomoConfig({ focus: a, short: b, long: c, cycles: d }); stop(); phase = "focus"; done = 0; remaining = phaseMs(phase, cfg); status.textContent = "Settings applied. The timer was reset."; render();
+    });
+    render();
+  }
+
   var hp = document.getElementById("pctApp"), hc = document.getElementById("cgpaApp"), hg = document.getElementById("gpaApp");
   if (hp) initPercentage(hp);
   if (hc) initCgpa(hc);
   if (hg) initGpa(hg);
+  var ha = document.getElementById("avgApp"), ht = document.getElementById("ttApp"), hm = document.getElementById("pomoApp");
+  if (ha) initAverage(ha);
+  if (ht) initTimetable(ht);
+  if (hm) initPomodoro(hm);
 })(typeof window !== "undefined" ? window : this);

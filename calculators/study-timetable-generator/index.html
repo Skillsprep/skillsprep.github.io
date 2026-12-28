@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Timetable Generator: Weekly Plan by Priority | SkillPrep</title>
+<meta name="description" content="Free study timetable generator: list subjects with a priority, choose study days and hours, and get a weekly plan shared by priority. Copy or print it.">
+<link rel="canonical" href="https://skillsprep.github.io/calculators/study-timetable-generator/">
+<meta name="google-site-verification" content="rOGMro0A_ltGwtwagVfnPJFPmn59apiGYOa0LKMT4n8">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0D1B2A">
+<meta property="og:site_name" content="SkillPrep">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Study Timetable Generator: Weekly Plan by Priority | SkillPrep">
+<meta property="og:description" content="Free study timetable generator: list subjects with a priority, choose study days and hours, and get a weekly plan shared by priority. Copy or print it.">
+<meta property="og:url" content="https://skillsprep.github.io/calculators/study-timetable-generator/">
+<meta property="og:image" content="https://skillsprep.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Study Timetable Generator: Weekly Plan by Priority | SkillPrep">
+<meta name="twitter:description" content="Free study timetable generator: list subjects with a priority, choose study days and hours, and get a weekly plan shared by priority. Copy or print it.">
+<meta name="twitter:image" content="https://skillsprep.github.io/assets/og-image.png">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../../css/style.css">
+<script>(function(){try{if(localStorage.getItem("skillprep:theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skillsprep.github.io/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://skillsprep.github.io/calculators/"},{"@type":"ListItem","position":3,"name":"Study timetable generator","item":"https://skillsprep.github.io/calculators/study-timetable-generator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the time divided?","acceptedAnswer":{"@type":"Answer","text":"In proportion to the priorities, in whole sessions. A priority-4 subject gets about twice the time of a priority-2 subject."}},{"@type":"Question","name":"Does it know my exam dates?","acceptedAnswer":{"@type":"Answer","text":"No. It makes a weekly template. Rerun it with different priorities as exams approach."}},{"@type":"Question","name":"Why did a subject get no session?","acceptedAnswer":{"@type":"Answer","text":"When you have fewer sessions than subjects, some cannot fit. Add study time or remove a subject, and the page tells you which one is missing."}},{"@type":"Question","name":"Is my timetable saved?","acceptedAnswer":{"@type":"Answer","text":"No. Use Copy as text or Print to keep it. Nothing is saved or sent anywhere."}}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9455217122501464" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K5XP2442"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../../" class="logo"><span class="mark" aria-hidden="true">S</span> SkillPrep</a>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="../../" class="nav-home">Home</a>
+      <a href="../../guides/">Study Guides</a>
+      <details class="nav-group">
+        <summary>Practice</summary>
+        <div class="nav-menu">
+          <a href="../../practice-tests/"><b>Practice tests</b><span>Full-length assessments</span></a>
+          <a href="../../aptitude/"><b>Aptitude</b><span>Placement topics, timed mode</span></a>
+          <a href="../../typing-test/"><b>Typing test</b><span>30 seconds to 5 minutes, WPM</span></a>
+          <a href="../../practice-tests/#guide-quizzes"><b>Guide quizzes</b><span>Short checks with explanations</span></a>
+        </div>
+      </details>
+      <a href="../../projects/">Projects</a>
+      <a href="../../interview/">Interview prep</a>
+      <details class="nav-group">
+        <summary>Resume</summary>
+        <div class="nav-menu">
+          <a href="../../resume-builder/"><b>Resume builder</b><span>Templates, A4 PDF, saved on your device</span></a>
+          <a href="../../ats-checker/"><b>ATS checker</b><span>Keywords, sections and wording</span></a>
+        </div>
+      </details>
+      <a href="../../calculators/" aria-current="page">Calculators</a>
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+    </nav>
+    <div class="header-tools">
+    <a class="icon-btn" href="../.././#searchInput" aria-label="Search guides and topics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <button class="burger icon-btn" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true" class="sep">›</span> <a href="../">Calculators</a> <span aria-hidden="true" class="sep">›</span> <span aria-current="page">Study timetable generator</span></nav>
+  <h1>Study Timetable Generator</h1><p>Turn your subjects, priorities and available hours into a weekly timetable. Subjects with higher priority get more time, and the sessions are mixed across the day so you do not study one subject for hours in a row.</p></div></section>
+<div class="container calc-wrap">
+  <div class="card calc-app" id="ttApp"><noscript><p>This calculator needs JavaScript. The formulas and worked example below work without it.</p></noscript></div>
+  <div class="card prose">
+    <h2>How to use it</h2>
+    <ol><li>Enter your subjects and give each a priority from 1 (light) to 5 (needs the most time). Leave unused rows empty.</li><li>Tick the days you can study and enter how many hours you can study on each of those days.</li><li>Choose a session length of 1 hour or 30 minutes. Study hours must be a whole number of sessions.</li><li>Press Generate timetable. Use Copy as text or Print to keep the plan. Nothing you type is saved.</li></ol>
+    <h2>Formula</h2>
+    <ul><li><strong>Total time:</strong> <code>study days × hours per day</code></li><li><strong>Time for a subject:</strong> <code>total time × its priority ÷ the sum of all priorities, rounded to whole sessions</code></li><li><strong>Rounding:</strong> <code>leftover sessions go to the subjects with the largest remainder, and every subject gets at least one session when there is room</code></li></ul>
+    <h2>Worked example</h2>
+    <p><strong>The setup.</strong> Subjects: Mathematics (priority 5), Physics (priority 3), Chemistry (priority 2). Study days: Monday to Friday, 2 hours a day, in 1-hour sessions. That is 10 sessions in the week, and the priorities add up to 10.</p>
+    <div class="calc-scroll"><table class="calc-table"><thead><tr><th scope="col">Subject</th><th scope="col">Priority</th><th scope="col">Share of the week</th><th scope="col">Sessions</th></tr></thead><tbody><tr><th scope="row">Mathematics</th><td>5</td><td>50%</td><td>5</td></tr><tr><th scope="row">Physics</th><td>3</td><td>30%</td><td>3</td></tr><tr><th scope="row">Chemistry</th><td>2</td><td>20%</td><td>2</td></tr><tr class="calc-total"><th scope="row">Total</th><td></td><td>100%</td><td>10</td></tr></tbody></table></div>
+    <div class="calc-scroll"><table class="calc-table"><thead><tr><th scope="col">Day</th><th scope="col">Plan</th></tr></thead><tbody><tr><th scope="row">Mon</th><td>Mathematics 1 h, Physics 1 h</td></tr><tr><th scope="row">Tue</th><td>Chemistry 1 h, Mathematics 1 h</td></tr><tr><th scope="row">Wed</th><td>Physics 1 h, Mathematics 1 h</td></tr><tr><th scope="row">Thu</th><td>Chemistry 1 h, Mathematics 1 h</td></tr><tr><th scope="row">Fri</th><td>Physics 1 h, Mathematics 1 h</td></tr></tbody></table></div>
+    
+    <h2>Common mistakes</h2>
+    <ul><li>Planning more hours than you can keep up. A smaller plan that you follow is better than a large one you drop in week one.</li><li>Giving every subject priority 5. Priorities only work as a comparison, so reserve the highest ones for the subjects that need the most work.</li><li>Skipping breaks. Add short breaks between sessions yourself, or use the Pomodoro timer.</li><li>Treating the plan as fixed. Change the priorities as your exams get closer and rerun it.</li></ul>
+  </div>
+  <h2 class="section-title">Frequently asked questions</h2>
+  <div class="faq-list">
+    <details class="faq"><summary>How is the time divided?</summary><p>In proportion to the priorities, in whole sessions. A priority-4 subject gets about twice the time of a priority-2 subject.</p></details>
+    <details class="faq"><summary>Does it know my exam dates?</summary><p>No. It makes a weekly template. Rerun it with different priorities as exams approach.</p></details>
+    <details class="faq"><summary>Why did a subject get no session?</summary><p>When you have fewer sessions than subjects, some cannot fit. Add study time or remove a subject, and the page tells you which one is missing.</p></details>
+    <details class="faq"><summary>Is my timetable saved?</summary><p>No. Use Copy as text or Print to keep it. Nothing is saved or sent anywhere.</p></details>
+  </div>
+  <div class="card"><h2>Related calculators</h2><ul><li><a href="../pomodoro-timer/">Pomodoro timer</a>: Focus and break timer with a long break after a set of sessions.</li><li><a href="../average-calculator/">Average calculator</a>: Mean, median, mode, range and standard deviation, plus a weighted average.</li></ul><p class="muted">Results are for guidance. Your university or school decides how official grades are calculated. The numbers you enter are not saved or sent anywhere.</p></div>
+</div>
+<script src="../../js/calc.js" defer></script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="foot-intro">
+        <h2 class="foot-h">SkillPrep</h2>
+        <p class="foot-about">Free, concept-first study guides and unofficial practice tests for everyday work skills. Learn the "why" behind every answer.</p>
+      </div>
+      <nav aria-labelledby="footLearn">
+        <h2 class="foot-h" id="footLearn">Learning resources</h2>
+        <a href="../.././#guides">All learning resources</a>
+        <a href="../../guides/">Study guides by subject</a>
+        <a href="../../guides/excel-study-guide/">Excel Study Guide</a>
+        <a href="../../guides/python-study-guide/">Python Fundamentals</a>
+        <a href="../../guides/advanced-python-study-guide/">Advanced Python Study Guide</a>
+      </nav>
+      <nav aria-labelledby="footPractice">
+        <h2 class="foot-h" id="footPractice">Practice &amp; projects</h2>
+        <a href="../../practice-tests/">Practice tests</a>
+        <a href="../../aptitude/">Aptitude practice</a>
+        <a href="../../typing-test/">Typing speed test</a>
+        <a href="../../interview/">Interview preparation</a>
+        <a href="../../calculators/">Calculators &amp; study tools</a>
+        <a href="../../practice-tests/#guide-quizzes">Short guide quizzes</a>
+        <a href="../../projects/">Hands-on projects</a>
+        <a href="../../resume-builder/">Resume builder</a>
+        <a href="../../ats-checker/">ATS resume checker</a>
+        <a href="../../projects/sales-cleanup-excel-sheets/">Clean and Analyse a Messy Sales File</a>
+        <a href="../../projects/shop-sql-queries/">Answer Business Questions with SQL</a>
+        <a href="../../projects/power-bi-sales-model/">Build a Star Schema and DAX Measures in Power BI</a>
+      </nav>
+      <nav aria-labelledby="footAbout">
+        <h2 class="foot-h" id="footAbout">About &amp; policies</h2>
+        <a href="../../about/">About</a>
+        <a href="../../contact/">Contact</a>
+        <a href="../../privacy/">Privacy policy</a>
+        <a href="../../terms/">Terms of use</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SkillPrep. All rights reserved.</span>
+      <span>Independent educational site. Not affiliated with LinkedIn, Microsoft or any other vendor; product names are trademarks of their owners.</span>
+    </div>
+  </div>
+</footer>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+<div id="cookieConsent" class="cookie-consent" role="region" aria-label="Cookie and advertising notice" hidden>
+  <div class="cookie-inner">
+    <p>SkillPrep stores your quiz progress, theme choice and this notice in your browser's local storage, and sets no cookies of its own. Ads are served by Google AdSense, which may use cookies<span class="ck-more">; where the law requires it, Google shows its own consent choices</span>. See our <a href="../../privacy/">Privacy Policy</a>.</p>
+    <div class="cookie-actions">
+      <button id="cookieAccept" class="btn">OK</button>
+    </div>
+  </div>
+</div>
+<script src="../../js/site.js" defer></script>
+</body>
+</html>

@@ -21,11 +21,21 @@ const GPA_ROWS = [["Calculus", 3, "A"], ["Data structures", 4, "B+"], ["Psycholo
 const gp = C.gpa(GPA_ROWS.map((r) => ({ credits: r[1], grade: r[2] })), 4.0);
 const cum = C.cumulativeGpa(3.2, 60, gp.value, gp.credits);
 
+const AVG_NUMS = [72, 85, 90, 64, 85];
+const av = C.stats(AVG_NUMS);
+const wv = C.weighted([{ value: 80, weight: 20 }, { value: 70, weight: 30 }, { value: 90, weight: 50 }]);
+const TT_SUBJ = [["Mathematics", 5], ["Physics", 3], ["Chemistry", 2]];
+const TT_DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+const tt = C.timetable(TT_SUBJ.map((x) => ({ name: x[0], weight: x[1] })), TT_DAYS, 2, 60);
+const POMO = C.pomoConfig({});
+const pomoRound = POMO.focus * POMO.cycles + POMO.short * (POMO.cycles - 1) + POMO.long;
+
 const table = (head, rows) => ({ head, rows });
 
 module.exports = [
   {
     slug: "percentage-calculator",
+    group: "Calculators",
     name: "Percentage calculator",
     short: "Percent of a number, marks percentage, increase, decrease and change.",
     appId: "pctApp",
@@ -68,6 +78,7 @@ module.exports = [
   },
   {
     slug: "cgpa-calculator",
+    group: "Calculators",
     name: "CGPA and SGPA calculator",
     short: "SGPA from credits and grade points, CGPA across semesters, and CGPA to percentage.",
     appId: "cgpaApp",
@@ -110,6 +121,7 @@ module.exports = [
   },
   {
     slug: "gpa-calculator",
+    group: "Calculators",
     name: "GPA calculator (4.0 scale)",
     short: "Credit-weighted GPA from letter grades, plus a cumulative GPA option.",
     appId: "gpaApp",
@@ -146,5 +158,124 @@ module.exports = [
       ["Does repeating a course change the result?", "At many schools a repeated course replaces the earlier grade, but rules differ. This calculator counts every row you enter, so remove the old attempt if your school replaces it."]
     ],
     related: ["cgpa-calculator", "percentage-calculator"]
+  },
+  {
+    slug: "average-calculator",
+    group: "Calculators",
+    name: "Average calculator",
+    short: "Mean, median, mode, range and standard deviation, plus a weighted average.",
+    appId: "avgApp",
+    title: "Average Calculator: Mean, Median, Mode and Weighted",
+    description: "Free average calculator: paste your numbers to get the mean, median, mode, range and standard deviation, or work out a weighted average, with the working shown.",
+    h1: "Average Calculator",
+    intro: "Find the mean, median, mode, range and standard deviation of a list of numbers, or switch to a weighted average when some values count more than others.",
+    howTo: [
+      "On the first tab, type or paste your numbers. Separate them with spaces, commas or new lines.",
+      "Press Calculate. You get the mean, median, mode, smallest and largest value, range and standard deviation.",
+      "For a weighted average, open the second tab. Enter each value with its weight, such as exam marks and their percentage weightage.",
+      "Press Reset to clear the tab. Nothing you type is saved."
+    ],
+    formulas: [
+      ["Mean", "sum of the numbers ÷ how many numbers"],
+      ["Median", "the middle number when sorted (the mean of the two middle numbers if the count is even)"],
+      ["Mode", "the value that appears most often (none if no value repeats)"],
+      ["Range", "largest − smallest"],
+      ["Weighted average", "Σ (value × weight) ÷ Σ weights"]
+    ],
+    examples: [
+      { title: "Mean, median and mode", text: `For ${AVG_NUMS.join(", ")}: the sum is ${f(av.sum)} and there are ${av.count} numbers, so the mean is ${f(av.sum)} ÷ ${av.count} = ${f(av.mean)}. Sorted, the numbers are ${av.sorted.join(", ")}, so the median is ${f(av.median)}. The value ${f(av.modes[0])} appears ${av.modeCount} times, so it is the mode. The range is ${f(av.max)} − ${f(av.min)} = ${f(av.range)}.` },
+      table(["Item", "Value", "Weight", "Value × weight"], [["Assignments", "80", "20", "1,600"], ["Mid-term", "70", "30", "2,100"], ["Final exam", "90", "50", "4,500"], ["Total", "", f(wv.weight), f(wv.total)]]),
+      { title: "Weighted average", text: `${f(wv.total)} ÷ ${f(wv.weight)} = ${f(wv.value)}. A plain average of 80, 70 and 90 would be 80, but the final exam counts for half, so the weighted result is ${f(wv.value)}.` }
+    ],
+    mistakes: [
+      "Using the mean when the data has an extreme value. One very large or small number pulls the mean, while the median stays near the middle.",
+      "Forgetting to sort before finding the median. The calculator sorts for you.",
+      "Treating weights as optional. If your marks carry different weightage, a plain average is wrong.",
+      "Typing 1,200 as a thousands separator. A comma separates numbers on this page, so write 1200."
+    ],
+    faq: [
+      ["What is the difference between mean, median and mode?", "The mean is the usual average. The median is the middle value. The mode is the most frequent value. They can all differ for the same data."],
+      ["What if no number repeats?", "Then there is no mode, and the calculator says so instead of picking one."],
+      ["What is the difference between population and sample standard deviation?", "Population standard deviation divides by the count and is used when your numbers are the whole group. Sample standard deviation divides by one less than the count and is used when they are a sample of a larger group. The calculator shows both."],
+      ["How many numbers can I enter?", "Up to 1,000. Nothing is sent anywhere; the calculation runs in your browser."]
+    ],
+    related: ["percentage-calculator", "cgpa-calculator"]
+  },
+  {
+    slug: "study-timetable-generator",
+    group: "Study tools",
+    name: "Study timetable generator",
+    short: "Share your weekly study hours between subjects by priority.",
+    appId: "ttApp",
+    title: "Study Timetable Generator: Weekly Plan by Priority",
+    description: "Free study timetable generator: list subjects with a priority, choose study days and hours, and get a weekly plan shared by priority. Copy or print it.",
+    h1: "Study Timetable Generator",
+    intro: "Turn your subjects, priorities and available hours into a weekly timetable. Subjects with higher priority get more time, and the sessions are mixed across the day so you do not study one subject for hours in a row.",
+    howTo: [
+      "Enter your subjects and give each a priority from 1 (light) to 5 (needs the most time). Leave unused rows empty.",
+      "Tick the days you can study and enter how many hours you can study on each of those days.",
+      "Choose a session length of 1 hour or 30 minutes. Study hours must be a whole number of sessions.",
+      "Press Generate timetable. Use Copy as text or Print to keep the plan. Nothing you type is saved."
+    ],
+    formulas: [
+      ["Total time", "study days × hours per day"],
+      ["Time for a subject", "total time × its priority ÷ the sum of all priorities, rounded to whole sessions"],
+      ["Rounding", "leftover sessions go to the subjects with the largest remainder, and every subject gets at least one session when there is room"]
+    ],
+    examples: [
+      { title: "The setup", text: `Subjects: ${TT_SUBJ.map((x) => x[0] + " (priority " + x[1] + ")").join(", ")}. Study days: Monday to Friday, 2 hours a day, in 1-hour sessions. That is ${tt.totalBlocks} sessions in the week, and the priorities add up to ${TT_SUBJ.reduce((n, x) => n + x[1], 0)}.` },
+      table(["Subject", "Priority", "Share of the week", "Sessions"], TT_SUBJ.map((x, i) => [x[0], String(x[1]), f(x[1] / 10 * 100, 0) + "%", String(tt.totals[i])]).concat([["Total", "", "100%", String(tt.totalBlocks)]])),
+      table(["Day", "Plan"], tt.days.map((d) => [d.day, d.sessions.map((x) => TT_SUBJ[x.subject][0] + " " + C.blocksText(x.blocks, 60)).join(", ")]))
+    ],
+    mistakes: [
+      "Planning more hours than you can keep up. A smaller plan that you follow is better than a large one you drop in week one.",
+      "Giving every subject priority 5. Priorities only work as a comparison, so reserve the highest ones for the subjects that need the most work.",
+      "Skipping breaks. Add short breaks between sessions yourself, or use the Pomodoro timer.",
+      "Treating the plan as fixed. Change the priorities as your exams get closer and rerun it."
+    ],
+    faq: [
+      ["How is the time divided?", "In proportion to the priorities, in whole sessions. A priority-4 subject gets about twice the time of a priority-2 subject."],
+      ["Does it know my exam dates?", "No. It makes a weekly template. Rerun it with different priorities as exams approach."],
+      ["Why did a subject get no session?", "When you have fewer sessions than subjects, some cannot fit. Add study time or remove a subject, and the page tells you which one is missing."],
+      ["Is my timetable saved?", "No. Use Copy as text or Print to keep it. Nothing is saved or sent anywhere."]
+    ],
+    related: ["pomodoro-timer", "average-calculator"]
+  },
+  {
+    slug: "pomodoro-timer",
+    group: "Study tools",
+    name: "Pomodoro timer",
+    short: "Focus and break timer with a long break after a set of sessions.",
+    appId: "pomoApp",
+    title: "Pomodoro Timer for Studying: Focus and Break Cycles",
+    description: "Free online Pomodoro timer for studying: 25-minute focus sessions, short and long breaks, adjustable lengths, optional beep and the countdown in the tab title.",
+    h1: "Pomodoro Timer",
+    intro: "A simple focus timer. Work in short, timed sessions with breaks in between, and take a longer break after a set number of sessions. All lengths can be changed.",
+    howTo: [
+      "Press Start to begin a focus session. The countdown also shows in the browser tab title, so you can see it from another tab.",
+      "When the session ends, the timer moves to a break and, if you left the option on, starts it automatically. After the chosen number of focus sessions you get a long break.",
+      "Use Pause or Resume to stop for a moment, Skip to jump to the next phase, and Reset to start over.",
+      "To change the lengths, edit the numbers under Session lengths and press Apply settings. This resets the timer. Settings are not saved after you leave the page."
+    ],
+    formulas: [
+      ["Default cycle", `${POMO.focus} minutes of focus, ${POMO.short} minutes of short break`],
+      ["Long break", `${POMO.long} minutes, taken instead of the short break after every ${POMO.cycles}th focus session (you can change both numbers)`]
+    ],
+    examples: [
+      { title: "One full round with the defaults", text: `${POMO.cycles} focus sessions of ${POMO.focus} minutes is ${POMO.focus * POMO.cycles} minutes. ${POMO.cycles - 1} short breaks of ${POMO.short} minutes add ${POMO.short * (POMO.cycles - 1)} minutes, and the final long break adds ${POMO.long}. The round lasts ${pomoRound} minutes, which is ${Math.floor(pomoRound / 60)} hours ${pomoRound % 60} minutes.` }
+    ],
+    mistakes: [
+      "Checking your phone during the break and not coming back. Stand up, drink water or stretch instead.",
+      "Making focus sessions so long that you stop concentrating. If 25 minutes is too long, try 15.",
+      "Treating the timer as a score. It only keeps time. How much you learn depends on what you do in each session.",
+      "Closing the tab. The timer runs on this page, so keep it open, and allow sound if you want the beep."
+    ],
+    faq: [
+      ["What is the Pomodoro technique?", "A time management method created by Francesco Cirillo: work in short timed sessions, traditionally 25 minutes, separated by short breaks. Many students use it to start and to pace study sessions."],
+      ["Will the timer keep running in a background tab?", "Yes. It measures real elapsed time, so it stays accurate even if the browser slows the page down. The beep may be blocked until you have pressed Start on this page."],
+      ["Can I change the lengths?", "Yes. Focus can be 1 to 180 minutes, breaks 1 to 60 minutes, and the long break comes after 2 to 8 focus sessions."],
+      ["Does it save my sessions?", "No. The session count is kept only while the page is open. Nothing is stored or sent anywhere."]
+    ],
+    related: ["study-timetable-generator", "average-calculator"]
   }
 ];
