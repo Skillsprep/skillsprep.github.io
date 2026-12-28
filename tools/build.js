@@ -364,7 +364,7 @@ ${body}
         <a href="${link("aptitude/")}">Aptitude practice</a>
         <a href="${link("typing-test/")}">Typing speed test</a>
         <a href="${link("interview/")}">Interview preparation</a>
-        <a href="${link("calculators/")}">Student calculators</a>
+        <a href="${link("calculators/")}">Calculators &amp; study tools</a>
         <a href="${link("practice-tests/#guide-quizzes")}">Short guide quizzes</a>
         <a href="${link("projects/")}">Hands-on projects</a>
         <a href="${link("resume-builder/")}">Resume builder</a>
@@ -603,7 +603,7 @@ function homePage() {
     <div class="card apt-mock-cta"><div><h3>ATS resume checker</h3><p class="muted">Paste your resume and a job description to see missing keywords, section problems and vague wording. It runs in your browser.</p></div><a class="btn" href="ats-checker/">Check your resume</a></div>
     <div class="card apt-mock-cta"><div><h3>Typing speed test</h3><p class="muted">Test your speed and accuracy for 30 seconds up to 5 minutes. Results stay in your browser.</p></div><a class="btn" href="typing-test/">Test your typing</a></div>
     <div class="card apt-mock-cta"><div><h3>Interview preparation</h3><p class="muted">${INTERVIEW.reduce((n, c) => n + c.questions.length, 0)} questions across HR, technical and programming topics, each with a sample answer, plus a self-assessed mock interview.</p></div><a class="btn" href="interview/">Prepare for interviews</a></div>
-    <div class="card apt-mock-cta"><div><h3>Student calculators</h3><p class="muted">Percentage, SGPA and CGPA, and 4.0-scale GPA calculators with the working shown. Nothing you type is saved.</p></div><a class="btn" href="calculators/">Open calculators</a></div>
+    <div class="card apt-mock-cta"><div><h3>Calculators and study tools</h3><p class="muted">Percentage, average, CGPA and GPA calculators, a study timetable generator and a Pomodoro timer. Nothing you type is saved.</p></div><a class="btn" href="calculators/">Open the tools</a></div>
   </div>
 </section>
 
@@ -950,7 +950,7 @@ function privacyPage() {
     <h2>What we collect</h2>
     <p>SkillPrep has no accounts and no newsletter sign-up, and we do not run our own analytics. We do show advertising through Google AdSense and use a few third-party services, all described below.</p>
     <h2>What stays on your device</h2>
-    <p>SkillPrep itself sets no cookies. It uses your browser's local storage to remember your practice-test scores, progress and bookmarks, your light or dark theme choice, and whether you dismissed the notice at the bottom of the page. If you use the resume builder, what you type is also stored there until you delete it; that page loads no advertising or tag manager scripts. The ATS resume checker analyses the text you paste inside your browser, does not save it and loads no advertising or tag manager scripts either. The typing speed test saves your last length and difficulty and up to 50 recent results (date, speed and accuracy, never the text you typed) in your browser, has a delete button, and loads no advertising or tag manager scripts. The mock interview saves up to 20 recent session summaries (date and your own ratings, never the answers you type) in your browser, has a delete button, and also loads no advertising or tag manager scripts. The student calculators (percentage, CGPA and GPA) work out their answers inside your browser and do not save or send the numbers you type. This data stays on your device, is not sent to us, and you can clear it in your browser settings. The progress export and import buttons work entirely in your browser.</p>
+    <p>SkillPrep itself sets no cookies. It uses your browser's local storage to remember your practice-test scores, progress and bookmarks, your light or dark theme choice, and whether you dismissed the notice at the bottom of the page. If you use the resume builder, what you type is also stored there until you delete it; that page loads no advertising or tag manager scripts. The ATS resume checker analyses the text you paste inside your browser, does not save it and loads no advertising or tag manager scripts either. The typing speed test saves your last length and difficulty and up to 50 recent results (date, speed and accuracy, never the text you typed) in your browser, has a delete button, and loads no advertising or tag manager scripts. The mock interview saves up to 20 recent session summaries (date and your own ratings, never the answers you type) in your browser, has a delete button, and also loads no advertising or tag manager scripts. The student calculators (percentage, average, CGPA and GPA) and the study tools (timetable generator and Pomodoro timer) work inside your browser and do not save or send what you type. This data stays on your device, is not sent to us, and you can clear it in your browser settings. The progress export and import buttons work entirely in your browser.</p>
     <h2>Advertising (Google AdSense)</h2>
     <p>SkillPrep shows ads served by Google AdSense. Google and its advertising partners may use cookies and similar technologies, and may collect information such as your IP address, browser details and the pages you visit, to serve and measure ads. Ads may be personalised or non-personalised. We do not receive this data and do not control which ads are shown.</p>
     <p>Visitors in the EEA, the UK and Switzerland: Google requires consent for personalised advertising there, collected through a consent management platform certified by Google. Where consent has not been given, only non-personalised or limited ads can be shown. Where Google's consent message is shown on this site, it lets you accept, reject or manage your choices, and the companies that may receive data are listed by Google in its <a href="https://support.google.com/adsense/answer/9012903" rel="noopener">ad technology partners</a> list. The notice at the bottom of our pages is informational only and is not a consent tool.</p>
@@ -1441,17 +1441,18 @@ write("ats-checker/index.html", atsPage());
 const calcTable = (t) => `<div class="calc-scroll"><table class="calc-table"><thead><tr>${t.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r, ri) => `<tr${ri === t.rows.length - 1 && r[0] === "Total" ? ' class="calc-total"' : ""}>${r.map((c, ci) => (ci === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
 
 function calculatorsHub() {
-  const body = `${pageHero("Student Calculators", "Free calculators for marks, grades and results. Each one shows its working, explains the formula and runs in your browser.")}
+  const body = `${pageHero("Student Calculators and Study Tools", "Free calculators for marks, grades and results, and tools to plan and pace your study. Each one explains how it works and runs in your browser.")}
 <div class="container calc-wrap">
+  ${["Calculators", "Study tools"].map((g) => `<h2 class="section-title">${g}</h2>
   <div class="apt-topics">
-    ${CALCS.map((c) => `<a class="card" href="${c.slug}/"><h2>${esc(c.name)}</h2><p>${esc(c.short)}</p></a>`).join("\n    ")}
-  </div>
+    ${CALCS.filter((c) => c.group === g).map((c) => `<a class="card" href="${c.slug}/"><h3>${esc(c.name)}</h3><p>${esc(c.short)}</p></a>`).join("\n    ")}
+  </div>`).join("\n  ")}
   <div class="card prose">
     <h2>About these calculators</h2>
-    <p>The numbers you type stay in your browser. They are not sent to us and are not saved. Each page explains its formula, gives a worked example and lists common mistakes. Grading rules differ between universities, so for official results always follow your own university's rules.</p>
+    <p>The numbers and subjects you type stay in your browser. They are not sent to us and are not saved. Each page explains how it works, gives a worked example and lists common mistakes. Grading rules differ between universities, so for official results always follow your own university's rules.</p>
   </div>
 </div>`;
-  return layout({ title: "Student Calculators: Percentage, CGPA and GPA | SkillPrep", desc: "Free student calculators: percentage, SGPA and CGPA on the 10-point scale, and 4.0-scale GPA, with the working shown and nothing saved.", path: "calculators/", prefix: "../", nav: "calculators", body,
+  return layout({ title: "Student Calculators and Study Tools | SkillPrep", desc: "Free student calculators (percentage, average, CGPA, GPA) and study tools (timetable generator, Pomodoro timer). Nothing you type is saved.", path: "calculators/", prefix: "../", nav: "calculators", body,
     ld: [crumbList(["Home", ""], ["Calculators", "calculators/"])] });
 }
 

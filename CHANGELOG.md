@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 (calculators and study tools, batch 2)
+- Added three pages under `/calculators/`: an average calculator (mean, median, mode, range, standard deviation, and a weighted average), a study timetable generator (weekly plan shared by subject priority, copy or print) and a Pomodoro timer (adjustable lengths, long break after a set of sessions, countdown in the tab title, optional beep).
+- `/calculators/` is now "Student Calculators and Study Tools", split into two groups. Footer, homepage card and privacy policy updated.
+- `tools/test_calc.js` now also checks statistics against hand-calculated values, the timetable allocation (400 random cases: totals, per-day sessions, priority order, nearest-share rounding), and the Pomodoro phase logic.
+- Fixed: the Reset and Remove buttons on the first batch of calculators used `btn-ghost`, which is white text for dark hero sections and was invisible on cards. They use `btn-outline` now, and a test blocks `btn-ghost` in `js/calc.js`.
+
 ## 2026-12-26 (student calculators, first batch)
 - Added `/calculators/` with three tools: percentage calculator, SGPA/CGPA calculator (with an editable CGPA-to-percentage multiplier, default 9.5) and a 4.0-scale GPA calculator with an optional cumulative GPA. Each page has instructions, the formula, a worked example, common mistakes and an FAQ.
 - Logic and UI are in `js/calc.js`. Worked examples on the pages are computed at build time by the same functions. `tools/test_calc.js` checks the maths against hand-calculated values, edge cases, the examples, source safety (no network, no `innerHTML`, no storage) and the built pages.
