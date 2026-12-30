@@ -1343,3 +1343,9 @@ summary:hover { color: var(--teal-text); }
 .pomo-settings .rf { margin-bottom: var(--space-2); }
 @media (max-width: 640px) { .calc-grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media print { .calc-app form > :not(.calc-plan):not(.calc-result), .calc-wrap > :not(.calc-app) { display: none !important; } }
+.calc-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-3); margin: var(--space-4) 0; }
+.calc-stat { padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--panel-soft, var(--card)); min-width: 0; }
+.calc-stat dt { font-size: var(--text-sm); color: var(--muted); }
+.calc-stat dd { margin: 2px 0 0; font-size: var(--text-xl, 1.4rem); font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.calc-limit { min-height: 1.5em; }
+.calc-over { color: var(--warn); font-weight: 600; }

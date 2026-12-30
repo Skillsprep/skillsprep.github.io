@@ -30,6 +30,10 @@ const tt = C.timetable(TT_SUBJ.map((x) => ({ name: x[0], weight: x[1] })), TT_DA
 const POMO = C.pomoConfig({});
 const pomoRound = POMO.focus * POMO.cycles + POMO.short * (POMO.cycles - 1) + POMO.long;
 
+const WC_TEXT = "Revision works best when it is regular. Ten minutes every day beats one long night!\n\nPlan the week, then follow the plan.";
+const wcs = C.countText(WC_TEXT);
+const RT_WORDS = 1500, rtRead = C.readingSeconds(RT_WORDS, 238), rtSpeak = C.readingSeconds(RT_WORDS, 130);
+
 const table = (head, rows) => ({ head, rows });
 
 module.exports = [
@@ -277,5 +281,85 @@ module.exports = [
       ["Does it save my sessions?", "No. The session count is kept only while the page is open. Nothing is stored or sent anywhere."]
     ],
     related: ["study-timetable-generator", "average-calculator"]
+  },
+  {
+    slug: "word-counter",
+    group: "Study tools",
+    name: "Word counter and character counter",
+    short: "Words, characters, sentences, paragraphs and a character limit check.",
+    appId: "wcApp",
+    title: "Word Counter and Character Counter (Free, Live)",
+    description: "Free word counter and character counter: paste your text to count words, characters with and without spaces, sentences and paragraphs, and check a character limit.",
+    h1: "Word Counter and Character Counter",
+    intro: "Paste or type your text to count its words, characters, sentences and paragraphs as you type. Add a character limit to see how many characters are left, which helps with essays, applications and short descriptions.",
+    howTo: [
+      "Type or paste your text into the box. The counts update as you type.",
+      "To check a limit, such as 280 characters or 160 characters, enter it in the limit box. The page tells you how many characters are left or how many you are over.",
+      "The reading and speaking times use average speeds. For your own speed, use the reading time calculator.",
+      "Press Clear text to start again. Your text is not saved or sent anywhere."
+    ],
+    formulas: [
+      ["Word", "any run of characters between spaces that contains a letter or a digit, so \"well-known\" is one word and a lone dash is none"],
+      ["Characters", "every character you typed, including spaces and line breaks (an emoji counts as one)"],
+      ["Characters without spaces", "the same count with all spaces, tabs and line breaks removed"],
+      ["Sentences", "pieces of text ending in a full stop, question mark or exclamation mark (an approximate count)"],
+      ["Paragraphs", "blocks of text separated by at least one blank line"]
+    ],
+    examples: [
+      { title: "The text", text: WC_TEXT.replace(/\n\n/g, " [blank line] ") },
+      table(["Count", "Result"], [["Words", String(wcs.words)], ["Characters", String(wcs.characters)], ["Characters without spaces", String(wcs.charactersNoSpaces)], ["Sentences", String(wcs.sentences)], ["Paragraphs", String(wcs.paragraphs)]]),
+      { title: "Reading and speaking time", text: `${wcs.words} words take ${C.formatDuration(C.readingSeconds(wcs.words, 238))} to read at 238 words per minute and ${C.formatDuration(C.readingSeconds(wcs.words, 130))} to say aloud at 130 words per minute.` }
+    ],
+    mistakes: [
+      "Trusting the sentence count on text with abbreviations. A full stop after \"Mr.\" or \"e.g.\" can be counted as the end of a sentence.",
+      "Comparing counts from different tools. Tools disagree about hyphens, numbers and emoji, so check the rule of the place that sets your limit.",
+      "Forgetting that spaces count. Some limits include spaces and some do not, so use the matching figure.",
+      "Counting a word limit by the page. Always count the final text, after you have added headings, citations or a bibliography if they are included in the limit."
+    ],
+    faq: [
+      ["Do spaces count as characters?", "In the main character count, yes. The page also shows the count without spaces, so you can use whichever your limit needs."],
+      ["How are words counted?", "Anything separated by spaces that contains a letter or a digit is one word. Hyphenated words and contractions count as one. Symbols on their own do not count."],
+      ["Does it work for other languages?", "It counts words by spaces, so it works for languages that use spaces between words. For languages written without spaces, such as Chinese or Japanese, the word count is not meaningful, but the character count still is."],
+      ["Is my text saved or uploaded?", "No. The counting runs in your browser, and nothing you type leaves it."]
+    ],
+    related: ["reading-time-calculator", "study-timetable-generator"]
+  },
+  {
+    slug: "reading-time-calculator",
+    group: "Study tools",
+    name: "Reading time calculator",
+    short: "Estimate reading and speaking time from text or a word count.",
+    appId: "rtApp",
+    title: "Reading Time Calculator: Reading and Speaking Time",
+    description: "Free reading time calculator: paste text or enter a word count to estimate how long it takes to read or say aloud, with reading and speaking speeds you can change.",
+    h1: "Reading Time Calculator",
+    intro: "Estimate how long a text takes to read silently or to say aloud. Paste your text or enter a word count, and change the speeds to match your own pace.",
+    howTo: [
+      "Paste your text, or leave the box empty and enter the number of words.",
+      "Check the reading and speaking speeds. The defaults are common averages, and you can change them.",
+      "Press Calculate. You get the reading time, the speaking time and the working.",
+      "Press Reset to clear the form. Nothing you type is saved."
+    ],
+    formulas: [
+      ["Reading time", "words ÷ reading speed (words per minute)"],
+      ["Speaking time", "words ÷ speaking speed (words per minute)"]
+    ],
+    examples: [
+      { title: "A 1,500-word article", text: `At 238 words per minute, ${f(RT_WORDS, 0)} ÷ 238 = ${f(RT_WORDS / 238, 2)} minutes, which is ${C.formatDuration(rtRead)}. Said aloud at 130 words per minute, ${f(RT_WORDS, 0)} ÷ 130 = ${f(RT_WORDS / 130, 2)} minutes, which is ${C.formatDuration(rtSpeak)}.` },
+      { title: "A presentation slot", text: `If you have 5 minutes at 130 words per minute, you can say about ${f(5 * 130, 0)} words. Add a pause between points and aim a little lower.` }
+    ],
+    mistakes: [
+      "Using the reading time for a speech. People speak more slowly than they read, so use the speaking time for anything you will say aloud.",
+      "Using the average for difficult material. Technical or unfamiliar text takes longer, so lower the reading speed.",
+      "Forgetting pauses, slides and questions in a presentation. Leave a margin and finish a little early.",
+      "Treating the result as exact. It is an estimate based on an average speed."
+    ],
+    faq: [
+      ["What reading speed does it use?", "238 words per minute by default, a common average for adults reading non-fiction silently. Change it to your own speed."],
+      ["How do I find my own reading speed?", "Time yourself reading a passage of known length at your normal pace, then divide the number of words by the minutes taken."],
+      ["How many words fit in a 2-minute speech?", `At 130 words per minute, about ${f(2 * 130, 0)} words. Enter your own speed to adjust.`],
+      ["Is my text uploaded?", "No. The calculation runs in your browser and your text is not saved or sent anywhere."]
+    ],
+    related: ["word-counter", "pomodoro-timer"]
   }
 ];

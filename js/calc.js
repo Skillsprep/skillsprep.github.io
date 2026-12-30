@@ -242,7 +242,39 @@
     return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
   }
 
-  var api = { parseNumber: parseNumber, formatNumber: formatNumber, percentage: percentage, PCT_MODES: PCT_MODES, weighted: weighted, sgpa: sgpa, cgpa: cgpa, cgpaToPercent: cgpaToPercent, percentToCgpa: percentToCgpa, GRADES: GRADES, gradePoints: gradePoints, gpa: gpa, cumulativeGpa: cumulativeGpa, parseList: parseList, stats: stats, blocksText: blocksText, allocateBlocks: allocateBlocks, interleave: interleave, timetable: timetable, POMO_DEFAULTS: POMO_DEFAULTS, pomoConfig: pomoConfig, nextPhase: nextPhase, phaseMs: phaseMs, clockText: clockText };
+  /* ---------- word counter and reading time ---------- */
+
+  var WORD_RE = /[\p{L}\p{N}]/u;
+  function countChars(s) {
+    try { if (typeof Intl !== "undefined" && Intl.Segmenter) { var n = 0, it = new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(s)[Symbol.iterator](), r; while (!(r = it.next()).done) n++; return n; } } catch (e) { /* fall back below */ }
+    return Array.from(s).length;
+  }
+  // A word is any run of non-space characters that contains a letter or a digit, so "well-known" and "don't" are one word and a lone dash is none.
+  // Sentences are counted by . ! ? endings, so abbreviations such as "Mr." can add one by mistake.
+  function countText(text) {
+    var t = String(text == null ? "" : text), words = 0, tokens = t.split(/\s+/);
+    tokens.forEach(function (w) { if (w && WORD_RE.test(w)) words++; });
+    var sentences = 0;
+    if (words > 0) {
+      var parts = t.split(/[.!?…]+(?:["')\]]*)(?=\s|$)/);
+      parts.forEach(function (p) { if (WORD_RE.test(p)) sentences++; });
+    }
+    var paragraphs = t.split(/\n\s*\n/).filter(function (p) { return WORD_RE.test(p); }).length;
+    var noSpace = t.replace(/\s/g, "");
+    return { words: words, characters: countChars(t), charactersNoSpaces: countChars(noSpace), sentences: sentences, paragraphs: paragraphs };
+  }
+
+  function formatDuration(seconds) {
+    var s = Math.round(seconds);
+    if (!(s >= 0)) return "";
+    if (s < 60) return s + " sec";
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    if (h) return h + " h" + (m ? " " + m + " min" : "");
+    return m + " min" + (r ? " " + r + " sec" : "");
+  }
+  function readingSeconds(words, wpm) { return wpm > 0 ? words / wpm * 60 : null; }
+
+  var api = { parseNumber: parseNumber, formatNumber: formatNumber, percentage: percentage, PCT_MODES: PCT_MODES, weighted: weighted, sgpa: sgpa, cgpa: cgpa, cgpaToPercent: cgpaToPercent, percentToCgpa: percentToCgpa, GRADES: GRADES, gradePoints: gradePoints, gpa: gpa, cumulativeGpa: cumulativeGpa, parseList: parseList, stats: stats, blocksText: blocksText, allocateBlocks: allocateBlocks, interleave: interleave, timetable: timetable, POMO_DEFAULTS: POMO_DEFAULTS, pomoConfig: pomoConfig, nextPhase: nextPhase, phaseMs: phaseMs, clockText: clockText, countText: countText, formatDuration: formatDuration, readingSeconds: readingSeconds };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   root.SkillPrepCalc = api;
   if (typeof document === "undefined") return;
@@ -768,6 +800,68 @@
     render();
   }
 
+  /* ---------- word counter and reading time pages ---------- */
+
+  function statList(items) {
+    var dl = el("dl", "calc-stats"), out = {};
+    items.forEach(function (it) { var d = el("div", "calc-stat"); d.appendChild(el("dt", "", it[1])); var dd = el("dd", "", "0"); d.appendChild(dd); dl.appendChild(d); out[it[0]] = dd; });
+    return { dl: dl, vals: out };
+  }
+
+  function initWordCounter(host) {
+    var form = el("form", "calc-form"); form.noValidate = true; form.addEventListener("submit", function (e) { e.preventDefault(); });
+    var area = areaField("Your text", "Type or paste your text here", "Counts update as you type. Your text stays in this browser and is not saved.");
+    area.input.rows = 10; area.input.maxLength = 200000;
+    var limit = field("Character limit (optional)", { placeholder: "e.g. 280", hint: "For example 280 for a post, or 160 for an SMS or a search result description." });
+    var st = statList([["words", "Words"], ["characters", "Characters"], ["charactersNoSpaces", "Characters without spaces"], ["sentences", "Sentences"], ["paragraphs", "Paragraphs"], ["reading", "Reading time"], ["speaking", "Speaking time"]]);
+    var limitMsg = el("p", "calc-line calc-limit"); limitMsg.setAttribute("role", "status");
+    var actions = el("div", "tt-actions"), clearB = btn("Clear text", "btn btn-outline", function () { area.input.value = ""; update(); area.input.focus(); });
+    actions.appendChild(clearB);
+    form.appendChild(area.wrap); form.appendChild(limit.wrap); form.appendChild(st.dl); form.appendChild(limitMsg); form.appendChild(actions);
+    function update() {
+      var c = countText(area.input.value), v = st.vals;
+      v.words.textContent = fmt(c.words, 0); v.characters.textContent = fmt(c.characters, 0); v.charactersNoSpaces.textContent = fmt(c.charactersNoSpaces, 0);
+      v.sentences.textContent = fmt(c.sentences, 0); v.paragraphs.textContent = fmt(c.paragraphs, 0);
+      v.reading.textContent = c.words ? formatDuration(readingSeconds(c.words, 238)) : "0 sec"; v.speaking.textContent = c.words ? formatDuration(readingSeconds(c.words, 130)) : "0 sec";
+      var raw = limit.input.value.trim(); mark(limit.input, false); limitMsg.textContent = ""; limitMsg.className = "calc-line calc-limit";
+      if (raw !== "") {
+        var n = parseNumber(raw);
+        if (n === null || n < 1 || n !== Math.floor(n) || n > 1000000) { mark(limit.input, true); limitMsg.textContent = "Enter the limit as a whole number such as 280."; limitMsg.className += " calc-over"; }
+        else { var left = n - c.characters; limitMsg.textContent = left >= 0 ? fmt(left, 0) + " character" + (left === 1 ? "" : "s") + " left of " + fmt(n, 0) + "." : fmt(-left, 0) + " character" + (left === -1 ? "" : "s") + " over the limit of " + fmt(n, 0) + "."; if (left < 0) limitMsg.className += " calc-over"; }
+      }
+    }
+    area.input.addEventListener("input", update); limit.input.addEventListener("input", update);
+    host.textContent = ""; host.appendChild(form); update();
+  }
+
+  function initReadingTime(host) {
+    var form = el("form", "calc-form"); form.noValidate = true;
+    var area = areaField("Paste your text (optional)", "Paste an essay, article or speech here", "Or leave this empty and enter a word count below. Your text is not saved.");
+    area.input.rows = 6; area.input.maxLength = 200000;
+    var wc = field("Word count", { placeholder: "e.g. 1500", hint: "Used only when the text box is empty." });
+    var rs = field("Reading speed (words per minute)", { value: "238", hint: "About 200 to 250 is common for adults reading silently. Slow it down for difficult material." });
+    var ss = field("Speaking speed (words per minute)", { value: "130", hint: "About 125 to 150 is a comfortable pace for a talk or presentation." });
+    var g = el("div", "calc-grid2"); g.appendChild(rs.wrap); g.appendChild(ss.wrap);
+    var box = resultBox(), actions = el("div", "tt-actions");
+    actions.appendChild(btn("Calculate", "btn", null, "submit"));
+    actions.appendChild(btn("Reset", "btn btn-outline", function () { area.input.value = ""; wc.input.value = ""; rs.input.value = "238"; ss.input.value = "130"; [wc, rs, ss].forEach(function (f) { mark(f.input, false); }); clearBox(box); }));
+    form.appendChild(area.wrap); form.appendChild(wc.wrap); form.appendChild(g); form.appendChild(actions); form.appendChild(box);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var errs = [], words, fromText = area.input.value.trim() !== "";
+      var r = read(rs, "the reading speed", errs, { min: 50, max: 1000 }), sp = read(ss, "the speaking speed", errs, { min: 50, max: 400 });
+      if (fromText) { words = countText(area.input.value).words; mark(wc.input, false); if (!words) errs.push("The text has no words to count."); }
+      else { words = read(wc, "the word count", errs, { min: 1, max: 10000000 }); if (words !== undefined && words !== Math.floor(words)) { errs.push("The word count must be a whole number."); mark(wc.input, true); } }
+      if (errs.length) return showErrors(box, errs);
+      showResult(box, "Reading time: " + formatDuration(readingSeconds(words, r)), [
+        "Speaking time: " + formatDuration(readingSeconds(words, sp)),
+        "Working: " + fmt(words, 0) + " words ÷ " + fmt(r, 4) + " words per minute = " + fmt(words / r, 2) + " minutes" + (fromText ? " (words counted from your text)" : ""),
+        { text: "These are estimates. Real reading and speaking speed vary with the material and the person.", cls: "calc-hint" }]);
+      box.focus({ preventScroll: true });
+    });
+    host.textContent = ""; host.appendChild(form);
+  }
+
   var hp = document.getElementById("pctApp"), hc = document.getElementById("cgpaApp"), hg = document.getElementById("gpaApp");
   if (hp) initPercentage(hp);
   if (hc) initCgpa(hc);
@@ -776,4 +870,7 @@
   if (ha) initAverage(ha);
   if (ht) initTimetable(ht);
   if (hm) initPomodoro(hm);
+  var hw = document.getElementById("wcApp"), hr = document.getElementById("rtApp");
+  if (hw) initWordCounter(hw);
+  if (hr) initReadingTime(hr);
 })(typeof window !== "undefined" ? window : this);

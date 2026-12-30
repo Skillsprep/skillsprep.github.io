@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 (study tools, batch 3)
+- Added `/calculators/word-counter/` (words, characters with and without spaces, sentences, paragraphs, reading and speaking time, optional character limit check, live as you type) and `/calculators/reading-time-calculator/` (reading and speaking time from pasted text or a word count, with editable speeds).
+- Words are runs of non-space characters containing a letter or digit; emoji count as one character; sentence count is approximate and the page says so. The text is never saved or sent.
+- `tools/test_calc.js` covers the counting rules, durations, and the worked examples (counted by hand).
+
 ## 2026-12-28 (calculators and study tools, batch 2)
 - Added three pages under `/calculators/`: an average calculator (mean, median, mode, range, standard deviation, and a weighted average), a study timetable generator (weekly plan shared by subject priority, copy or print) and a Pomodoro timer (adjustable lengths, long break after a set of sessions, countdown in the tab title, optional beep).
 - `/calculators/` is now "Student Calculators and Study Tools", split into two groups. Footer, homepage card and privacy policy updated.

@@ -122,6 +122,32 @@ eq("focus after long break", C.nextPhase("long", 4, cf), "focus");
 eq("phase ms", C.phaseMs("focus", cf), 1500000); eq("long ms", C.phaseMs("long", cf), 900000);
 eq("clock 25:00", C.clockText(1500000), "25:00"); eq("clock rounds up", C.clockText(1), "00:01"); eq("clock zero", C.clockText(0), "00:00"); eq("clock negative", C.clockText(-50), "00:00"); eq("clock 1:05", C.clockText(65000), "01:05"); eq("clock 100 min", C.clockText(6000000), "100:00");
 
+// word counter and reading time
+const wc = (t) => C.countText(t);
+eq("empty text", JSON.stringify(wc("")), JSON.stringify({ words: 0, characters: 0, charactersNoSpaces: 0, sentences: 0, paragraphs: 0 }));
+eq("whitespace only has no words", wc("  \n \t ").words, 0);
+eq("whitespace only counts characters", wc("  \n \t ").characters, 6);
+eq("whitespace only has no characters without spaces", wc("  \n \t ").charactersNoSpaces, 0);
+eq("two words", wc("Hello,   world!").words, 2);
+eq("hyphen and apostrophe are one word each", wc("well-known don't").words, 2);
+eq("number with a decimal point is one word", wc("pi is 3.14").words, 3);
+eq("lone dashes are not words", wc("a — b – c").words, 3);
+eq("three sentences", wc("Hello. World! How?").sentences, 3);
+eq("no end punctuation is one sentence", wc("No end punctuation here").sentences, 1);
+eq("ellipsis and ?! end one sentence each", wc("Wait... what?! Really.").sentences, 3);
+eq("closing quote after the full stop", wc('He said "Stop." Then left.').sentences, 2);
+eq("sentences without words", wc("... ?!").sentences, 0);
+eq("paragraphs split on blank lines", wc("a\n\nb\n\n\nc").paragraphs, 3);
+eq("windows line breaks", wc("a\r\n\r\nb").paragraphs, 2);
+eq("single line break is the same paragraph", wc("a\nb").paragraphs, 1);
+eq("emoji is one character", wc("\u{1F600}").characters, 1);
+eq("characters without spaces", wc("a b\tc\nd").charactersNoSpaces, 4);
+eq("counts without null", wc(null).words, 0);
+eq("duration 0", C.formatDuration(0), "0 sec"); eq("duration 59", C.formatDuration(59), "59 sec"); eq("duration 60", C.formatDuration(60), "1 min"); eq("duration 126", C.formatDuration(126), "2 min 6 sec");
+eq("duration hour", C.formatDuration(3725), "1 h 2 min"); eq("duration exact hours", C.formatDuration(7200), "2 h"); eq("duration negative", C.formatDuration(-5), "");
+near("238 words in a minute", C.readingSeconds(238, 238), 60); near("1500 words at 238", C.readingSeconds(1500, 238), 1500 * 60 / 238, 1e-9);
+eq("zero speed", C.readingSeconds(100, 0), null);
+
 // worked examples shown on the pages are the same numbers as the hand-calculated ones above
 const text = (slug) => JSON.stringify(CALCS.find((c) => c.slug === slug).examples);
 ["72%", "= 30.", "25%", "2,300", "1,700"].forEach((t) => { if (!text("percentage-calculator").includes(t)) fail("percentage example missing " + t); });
@@ -129,6 +155,10 @@ const text = (slug) => JSON.stringify(CALCS.find((c) => c.slug === slug).example
 ["3.53", "42.3", "3.25"].forEach((t) => { if (!text("gpa-calculator").includes(t)) fail("gpa example missing " + t); });
 ["79.2", "median is 85", "26", "82", "8,200"].forEach((t) => { if (!text("average-calculator").includes(t)) fail("average example missing " + t); });
 ["\"5\"", "50%", "Mathematics 1 h, Physics 1 h"].forEach((t) => { if (!text("study-timetable-generator").includes(t)) fail("timetable example missing " + t); });
+// the sample text was counted by hand: 22 words, 121 characters (22 of them spaces or line breaks), 3 sentences, 2 paragraphs
+const wcEx = JSON.stringify(CALCS.find((c) => c.slug === "word-counter").examples);
+["[\"Words\",\"22\"]", "[\"Characters\",\"121\"]", "[\"Characters without spaces\",\"99\"]", "[\"Sentences\",\"3\"]", "[\"Paragraphs\",\"2\"]"].forEach((t) => { if (!wcEx.includes(t)) fail("word counter example missing " + t); });
+["6 min 18 sec", "11 min 32 sec", "650"].forEach((t) => { if (!text("reading-time-calculator").includes(t)) fail("reading time example missing " + t); });
 ["130 minutes", "2 hours 10 minutes"].forEach((t) => { if (!text("pomodoro-timer").includes(t)) fail("pomodoro example missing " + t); });
 
 // source safety: no network, no unsafe HTML, nothing stored
@@ -159,4 +189,4 @@ const priv = fs.readFileSync(path.join(root, "privacy/index.html"), "utf8");
 if (!/student calculators/i.test(priv)) fail("privacy page does not mention the calculators");
 
 if (errors) { console.error(`${errors} calculator test(s) failed`); process.exit(1); }
-console.log("Calculator checks passed (maths, edge cases, worked examples, source safety, 7 pages).");
+console.log("Calculator checks passed (maths, edge cases, worked examples, source safety, 9 pages).");
