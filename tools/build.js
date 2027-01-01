@@ -8,7 +8,8 @@ const fs = require("fs");
 const path = require("path");
 const cfg = require("./config");
 const TAKEAWAYS = require("./content/takeaways");
-const APTITUDE = require("./content/aptitude.json");
+const APTITUDE = require("./content/aptitude.json").map((t) => ({ ...t, section: "Quantitative aptitude" })).concat(require("./content/reasoning.js"));
+const APT_SECTIONS = [...new Set(APTITUDE.map((t) => t.section))];
 const INTERVIEW = require("./content/interview.js");
 const CALCS = require("./content/calculators.js");
 // Power BI and Google Sheets guides live in their own files; place it right after the SQL guide in the site order.
@@ -485,7 +486,7 @@ function card(p, prefix) {
 // Aptitude topics as library cards, so homepage search, filters and the dashboard cover them too.
 function aptCard(t) {
   const desc = t.description.split(": ").slice(1).join(": ").replace(/^./, (c) => c.toUpperCase());
-  const search = ["aptitude quantitative placement", t.name, t.description, t.formulas.join(" ")].join(" ").toLowerCase();
+  const search = ["aptitude placement", t.section, t.name, t.description, t.formulas.join(" ")].join(" ").toLowerCase();
   return `<a class="post-card rc" href="aptitude/${t.slug}/" data-total="${t.questions.length}" data-cat="Aptitude" data-title="${esc(t.name)}" data-kw="" data-search="${esc(search)}">
         <div class="rc-top">
           <span class="rc-icon">${subjectIcon("Aptitude")}</span>
@@ -596,7 +597,7 @@ function homePage() {
     <ul class="path-grid">
         ${pathCard({ href: "guides/", icon: "Getting Started", title: "Study guides", text: "Concepts explained with worked examples and short quizzes.", meta: `${STATS.guides} guides`, action: "Browse guides" })}
         ${pathCard({ href: "practice-tests/", icon: "Project Management", title: "Practice tests", text: "Unofficial full-length assessments with a topic breakdown.", meta: `${STATS.assessments} tests · ${STATS.assessmentQuestions} questions`, action: "Take a test" })}
-        ${pathCard({ id: "aptitude", href: "aptitude/", icon: "Aptitude", title: "Placement aptitude", text: "Quantitative topics in practice or timed mode.", meta: `${APTITUDE.length} topics · ${APT_QS} questions`, action: "Start practising" })}
+        ${pathCard({ id: "aptitude", href: "aptitude/", icon: "Aptitude", title: "Placement aptitude", text: "Quantitative and logical reasoning topics in practice or timed mode.", meta: `${APTITUDE.length} topics · ${APT_QS} questions`, action: "Start practising" })}
         ${pathCard({ href: "projects/", icon: "Power BI", title: "Hands-on projects", text: "Download data, finish the tasks and check the answer key.", meta: `${PROJECTS.length} projects`, action: "View projects" })}
     </ul>
     <div class="card apt-mock-cta"><div><h3>Resume builder</h3><p class="muted">Write your resume, pick a template and save it as an A4 PDF. Your details stay in your browser.</p></div><a class="btn" href="resume-builder/">Build a resume</a></div>
@@ -1369,19 +1370,20 @@ function interviewMockPage() {
 }
 
 function aptitudeHub() {
-  const body = `${pageHero("Placement Aptitude Practice", `Free quantitative aptitude practice for campus placements and entry-level tests: ${APTITUDE.length} topics, ${aptCount} explained questions, no sign-up.`)}
+  const body = `${pageHero("Placement Aptitude Practice", `Free quantitative and logical reasoning practice for campus placements and entry-level tests: ${APTITUDE.length} topics, ${aptCount} explained questions, no sign-up.`)}
 <div class="container">
   <div class="card apt-mock-cta"><div><h2>Mock test</h2><p class="muted">Mixed topics, one timer and a topic-wise score.</p></div><a class="btn" href="mock/">Start a mock test</a></div>
+  ${APT_SECTIONS.map((sec) => `<h2 class="section-title">${esc(sec)}</h2>
   <div class="apt-topics">
-    ${APTITUDE.map((t) => `<a class="card" href="${t.slug}/"><h2>${esc(t.name)}</h2><p>${esc(t.description.split(": ")[1].replace(/^./, (c) => c.toUpperCase()))}</p><p class="muted">${t.questions.length} questions · practice or timed</p></a>`).join("\n    ")}
-  </div>
+    ${APTITUDE.filter((t) => t.section === sec).map((t) => `<a class="card" href="${t.slug}/"><h3>${esc(t.name)}</h3><p>${esc(t.description.split(": ")[1].replace(/^./, (c) => c.toUpperCase()))}</p><p class="muted">${t.questions.length} questions · practice or timed</p></a>`).join("\n    ")}
+  </div>`).join("\n  ")}
   <div class="card prose">
     <h2>How to use these sets</h2>
     <p>Start a topic in practice mode, where each answer is checked and explained as soon as you choose it. Once the method feels familiar, retake it as a timed test with one minute per question. Questions and options are shuffled each time.</p>
     <p>These are original practice questions. They are not taken from any employer’s test, and a score here does not predict a placement result.</p>
   </div>
 </div>`;
-  return layout({ title: "Placement Aptitude Practice Questions | SkillPrep", desc: `Free aptitude practice for placements: ${APTITUDE.length} quantitative topics, ${aptCount} explained questions, practice and timed modes. No sign-up.`, path: "aptitude/", prefix: "../", nav: "aptitude", body,
+  return layout({ title: "Placement Aptitude Practice Questions | SkillPrep", desc: `Free aptitude practice for placements: ${APTITUDE.length} quantitative and reasoning topics, ${aptCount} explained questions, practice and timed modes.`, path: "aptitude/", prefix: "../", nav: "aptitude", body,
     ld: [crumbList(["Home", ""], ["Aptitude", "aptitude/"])] });
 }
 
@@ -1394,7 +1396,7 @@ function aptitudeMockPage() {
 <div class="container apt-wrap">
   <div class="card" id="apt"><p>The mock test needs JavaScript. The <a href="../">topic pages</a> have formulas and worked examples that work without it.</p></div>
   <div class="card"><h2>How the test works</h2><ul>
-    <li>Choose ${MOCK_SIZES.join(", ")} questions and any of the ${APTITUDE.length} quantitative topics. Questions are shared as evenly as possible between them.</li>
+    <li>Choose ${MOCK_SIZES.join(", ")} questions and any of the ${APTITUDE.length} quantitative and reasoning topics. Questions are shared as evenly as possible between them.</li>
     <li>You get one minute per question. The test submits itself when time runs out.</li>
     <li>Move between questions freely, change answers, and mark questions to revisit.</li>
     <li>Negative marking is optional: a wrong answer then costs a quarter of a mark. Unanswered questions cost nothing.</li>
@@ -1403,7 +1405,7 @@ function aptitudeMockPage() {
 </div>
 <script type="application/json" id="aptData">${payload}</script>
 <script src="../../js/aptitude.js" defer></script>`;
-  return layout({ title: "Aptitude Mock Test with Timer | SkillPrep", desc: "Free timed aptitude mock test for placements: mix quantitative topics, optional negative marking and a topic-wise score. No sign-up.", path: "aptitude/mock/", prefix: "../../", nav: "aptitude", body,
+  return layout({ title: "Aptitude Mock Test with Timer | SkillPrep", desc: "Free timed aptitude mock test for placements: mix quantitative and reasoning topics, optional negative marking and a topic-wise score. No sign-up.", path: "aptitude/mock/", prefix: "../../", nav: "aptitude", body,
     ld: [crumbList(["Home", ""], ["Aptitude", "aptitude/"], ["Mock test", "aptitude/mock/"])] });
 }
 
