@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-01 (logical reasoning, plan step 9 part 1)
+- Added five logical reasoning topics to `/aptitude/`: number series, coding and decoding, blood relations, direction sense, and clocks and calendars. 50 questions, each with an explanation, plus formulas, a worked example and common mistakes on every page.
+- The aptitude hub is now split into "Quantitative aptitude" and "Logical reasoning". The mock test, homepage cards and search include the new topics (15 topics, 150 questions in all).
+- Content is in `tools/content/reasoning.js`. `tools/test_reasoning.js` recomputes every answer without using the key: series rules must reproduce the terms shown, relationships are solved on a family tree, directions by walking a grid, clock and calendar answers by arithmetic and the Date object. It caught one ambiguous question ("odd days in 100 years"), which now names the years.
+- Not included yet: verbal ability, because its answers cannot be machine-checked. It needs a reviewer.
+
 ## 2026-12-30 (study tools, batch 3)
 - Added `/calculators/word-counter/` (words, characters with and without spaces, sentences, paragraphs, reading and speaking time, optional character limit check, live as you type) and `/calculators/reading-time-calculator/` (reading and speaking time from pasted text or a word count, with editable speeds).
 - Words are runs of non-space characters containing a letter or digit; emoji count as one character; sentence count is approximate and the page says so. The text is never saved or sent.

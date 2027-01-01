@@ -121,6 +121,12 @@ if (fs.existsSync(guidesDir)) {
     process.stdout.write(r.stdout || "");
     if (r.status !== 0) { process.stderr.write(r.stderr || ""); errors++; }
 }
+// Logical reasoning answers, recomputed independently of the keys
+{
+    const r = require("child_process").spawnSync(process.execPath, [path.join(__dirname, "test_reasoning.js")], { encoding: "utf8" });
+    process.stdout.write(r.stdout || "");
+    if (r.status !== 0) { process.stderr.write(r.stderr || ""); errors++; }
+}
 // Student calculators: maths, edge cases, worked examples and built pages
 {
     const r = require("child_process").spawnSync(process.execPath, [path.join(__dirname, "test_calc.js")], { encoding: "utf8" });

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding and Decoding Questions | SkillPrep</title>
+<meta name="description" content="Coding-decoding questions for placements: letter shifts, reversed alphabets, letter values and word reversal, with each rule shown.">
+<link rel="canonical" href="https://skillsprep.github.io/aptitude/coding-decoding/">
+<meta name="google-site-verification" content="rOGMro0A_ltGwtwagVfnPJFPmn59apiGYOa0LKMT4n8">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0D1B2A">
+<meta property="og:site_name" content="SkillPrep">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coding and Decoding Questions | SkillPrep">
+<meta property="og:description" content="Coding-decoding questions for placements: letter shifts, reversed alphabets, letter values and word reversal, with each rule shown.">
+<meta property="og:url" content="https://skillsprep.github.io/aptitude/coding-decoding/">
+<meta property="og:image" content="https://skillsprep.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Coding and Decoding Questions | SkillPrep">
+<meta name="twitter:description" content="Coding-decoding questions for placements: letter shifts, reversed alphabets, letter values and word reversal, with each rule shown.">
+<meta name="twitter:image" content="https://skillsprep.github.io/assets/og-image.png">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../../css/style.css">
+<script>(function(){try{if(localStorage.getItem("skillprep:theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skillsprep.github.io/"},{"@type":"ListItem","position":2,"name":"Aptitude","item":"https://skillsprep.github.io/aptitude/"},{"@type":"ListItem","position":3,"name":"Coding and Decoding","item":"https://skillsprep.github.io/aptitude/coding-decoding/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9455217122501464" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K5XP2442"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../../" class="logo"><span class="mark" aria-hidden="true">S</span> SkillPrep</a>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="../../" class="nav-home">Home</a>
+      <a href="../../guides/">Study Guides</a>
+      <details class="nav-group is-current">
+        <summary>Practice</summary>
+        <div class="nav-menu">
+          <a href="../../practice-tests/"><b>Practice tests</b><span>Full-length assessments</span></a>
+          <a href="../../aptitude/" aria-current="page"><b>Aptitude</b><span>Placement topics, timed mode</span></a>
+          <a href="../../typing-test/"><b>Typing test</b><span>30 seconds to 5 minutes, WPM</span></a>
+          <a href="../../practice-tests/#guide-quizzes"><b>Guide quizzes</b><span>Short checks with explanations</span></a>
+        </div>
+      </details>
+      <a href="../../projects/">Projects</a>
+      <a href="../../interview/">Interview prep</a>
+      <details class="nav-group">
+        <summary>Resume</summary>
+        <div class="nav-menu">
+          <a href="../../resume-builder/"><b>Resume builder</b><span>Templates, A4 PDF, saved on your device</span></a>
+          <a href="../../ats-checker/"><b>ATS checker</b><span>Keywords, sections and wording</span></a>
+        </div>
+      </details>
+      <a href="../../calculators/">Calculators</a>
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+    </nav>
+    <div class="header-tools">
+    <a class="icon-btn" href="../.././#searchInput" aria-label="Search guides and topics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <button class="burger icon-btn" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true" class="sep">›</span> <a href="../">Aptitude</a> <span aria-hidden="true" class="sep">›</span> <span aria-current="page">Coding and Decoding</span></nav>
+  <h1>Coding and Decoding Practice Questions</h1><p>Coding and decoding questions give a word and its code, and ask you to code a new word the same way. Work out the rule from the example, check it on every letter, then apply it to the new word.</p></div></section>
+<div class="container apt-wrap">
+  <div class="card" id="apt"><p>The interactive practice needs JavaScript. The formulas and worked example below work without it.</p></div>
+  <div class="card"><h2>Key formulas</h2><ul><li>Letter positions: A = 1, B = 2, … Z = 26. Write the positions down to check a shift.</li><li>Fixed shift: every letter moves the same number of places, for example +1 turns C into D. After Z, count on from A.</li><li>Mirror alphabet: A↔Z, B↔Y, C↔X, so a letter at position p becomes the letter at position 27 − p.</li><li>Position values: add or list the positions of the letters, so BAD is 2, 1, 4 and its sum is 7.</li><li>Increasing shift: the first letter moves 1 place, the second 2 places, the third 3 places, and so on.</li><li>Always find the rule from the given pair first, then apply the same rule, letter by letter, to the new word.</li></ul></div>
+  <div class="card"><h2>Worked example</h2><p><b>If TABLE is coded as UBCMF, how is CHAIR coded?</b></p><ol><li>Compare letter by letter: T→U, A→B, B→C, L→M, E→F.</li><li>Every letter moves one place forward.</li><li>C→D, H→I, A→B, I→J, R→S, so CHAIR is coded as DIBJS.</li></ol></div>
+  <div class="card"><h2>Common mistakes</h2><ul><li>Guessing the rule from one letter. Check every letter of the example before you use the rule.</li><li>Forgetting to wrap round. After Z comes A, so Y moved 3 places forward is B.</li><li>Mixing up the mirror alphabet (A↔Z) with reversing the word. They are different rules.</li><li>Counting positions in your head. Write A = 1 up to the letters you need.</li></ul></div>
+  <div class="card"><h2>More topics</h2><ul><li><a href="../number-series/">Number Series</a></li><li><a href="../blood-relations/">Blood Relations</a></li><li><a href="../">All aptitude topics</a></li></ul></div>
+</div>
+<script type="application/json" id="aptData">{"slug":"coding-decoding","questions":[{"id":"coding-decoding-1","q":"If CAT is coded as DBU, how is DOG coded?","options":["EPI","DPH","FPH","EPH"],"answer":3,"why":"Each letter moves 1 place forward: D→E, O→P, G→H, so DOG is EPH."},{"id":"coding-decoding-2","q":"If every letter moves 2 places forward, how is PLAN coded?","options":["QMBO","RNCO","RNCP","SODQ"],"answer":2,"why":"P→R, L→N, A→C, N→P, so PLAN is RNCP."},{"id":"coding-decoding-3","q":"In a code, A is written as Z, B as Y, C as X and so on. How is LOVE written?","options":["MPWF","OLEV","OLVE","PMFW"],"answer":1,"why":"A letter at position p becomes the letter at position 27 − p. L (12) → O (15), O (15) → L (12), V (22) → E (5), E (5) → V (22), so LOVE is OLEV."},{"id":"coding-decoding-4","q":"If A = 1, B = 2, C = 3 and so on, what is the sum of the values of the letters in FACE?","options":["15","14","16","18"],"answer":0,"why":"F = 6, A = 1, C = 3, E = 5, and 6 + 1 + 3 + 5 = 15."},{"id":"coding-decoding-5","q":"If PLANET is written as TENALP, how is MOUSE written?","options":["MOUES","ESUMO","OMSUE","ESUOM"],"answer":3,"why":"The word is written backwards. Reading MOUSE from the end gives E, S, U, O, M."},{"id":"coding-decoding-6","q":"In a code, MAN is written as NCQ. How is ROW written in the same code?","options":["SQY","TQZ","SQZ","SRZ"],"answer":2,"why":"The first letter moves 1 place, the second 2 and the third 3. In MAN: M+1 = N, A+2 = C, N+3 = Q. So R+1 = S, O+2 = Q, W+3 = Z."},{"id":"coding-decoding-7","q":"In a code, BOOK is written as CPPL. How is PEN written?","options":["QFN","QFO","OFM","PFO"],"answer":1,"why":"Each letter moves 1 place forward: P→Q, E→F, N→O."},{"id":"coding-decoding-8","q":"In a code, each letter is replaced by the letter 3 places before it. How is HELLO coded?","options":["EBIIL","KHOOR","EBIIM","FCJJM"],"answer":0,"why":"H→E, E→B, L→I, L→I, O→L, so HELLO is EBIIL."},{"id":"coding-decoding-9","q":"If every letter moves 1 place forward, how is ZOO coded?","options":["AOO","ZPP","BPP","APP"],"answer":3,"why":"Z is followed by A, then O→P and O→P, so ZOO is APP."},{"id":"coding-decoding-10","q":"If CODE is written as 3 15 4 5, how is BAG written?","options":["2 1 8","1 2 7","2 1 7","3 1 7"],"answer":2,"why":"Each letter is replaced by its position in the alphabet. B = 2, A = 1, G = 7."}]}</script>
+<script src="../../js/aptitude.js" defer></script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="foot-intro">
+        <h2 class="foot-h">SkillPrep</h2>
+        <p class="foot-about">Free, concept-first study guides and unofficial practice tests for everyday work skills. Learn the "why" behind every answer.</p>
+      </div>
+      <nav aria-labelledby="footLearn">
+        <h2 class="foot-h" id="footLearn">Learning resources</h2>
+        <a href="../.././#guides">All learning resources</a>
+        <a href="../../guides/">Study guides by subject</a>
+        <a href="../../guides/excel-study-guide/">Excel Study Guide</a>
+        <a href="../../guides/python-study-guide/">Python Fundamentals</a>
+        <a href="../../guides/advanced-python-study-guide/">Advanced Python Study Guide</a>
+      </nav>
+      <nav aria-labelledby="footPractice">
+        <h2 class="foot-h" id="footPractice">Practice &amp; projects</h2>
+        <a href="../../practice-tests/">Practice tests</a>
+        <a href="../../aptitude/">Aptitude practice</a>
+        <a href="../../typing-test/">Typing speed test</a>
+        <a href="../../interview/">Interview preparation</a>
+        <a href="../../calculators/">Calculators &amp; study tools</a>
+        <a href="../../practice-tests/#guide-quizzes">Short guide quizzes</a>
+        <a href="../../projects/">Hands-on projects</a>
+        <a href="../../resume-builder/">Resume builder</a>
+        <a href="../../ats-checker/">ATS resume checker</a>
+        <a href="../../projects/sales-cleanup-excel-sheets/">Clean and Analyse a Messy Sales File</a>
+        <a href="../../projects/shop-sql-queries/">Answer Business Questions with SQL</a>
+        <a href="../../projects/power-bi-sales-model/">Build a Star Schema and DAX Measures in Power BI</a>
+      </nav>
+      <nav aria-labelledby="footAbout">
+        <h2 class="foot-h" id="footAbout">About &amp; policies</h2>
+        <a href="../../about/">About</a>
+        <a href="../../contact/">Contact</a>
+        <a href="../../privacy/">Privacy policy</a>
+        <a href="../../terms/">Terms of use</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SkillPrep. All rights reserved.</span>
+      <span>Independent educational site. Not affiliated with LinkedIn, Microsoft or any other vendor; product names are trademarks of their owners.</span>
+    </div>
+  </div>
+</footer>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+<div id="cookieConsent" class="cookie-consent" role="region" aria-label="Cookie and advertising notice" hidden>
+  <div class="cookie-inner">
+    <p>SkillPrep stores your quiz progress, theme choice and this notice in your browser's local storage, and sets no cookies of its own. Ads are served by Google AdSense, which may use cookies<span class="ck-more">; where the law requires it, Google shows its own consent choices</span>. See our <a href="../../privacy/">Privacy Policy</a>.</p>
+    <div class="cookie-actions">
+      <button id="cookieAccept" class="btn">OK</button>
+    </div>
+  </div>
+</div>
+<script src="../../js/site.js" defer></script>
+</body>
+</html>
