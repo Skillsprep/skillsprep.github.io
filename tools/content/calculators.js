@@ -34,6 +34,14 @@ const WC_TEXT = "Revision works best when it is regular. Ten minutes every day b
 const wcs = C.countText(WC_TEXT);
 const RT_WORDS = 1500, rtRead = C.readingSeconds(RT_WORDS, 238), rtSpeak = C.readingSeconds(RT_WORDS, 130);
 
+const FC_LINES = ["Supply | The quantity of a good that sellers are willing to offer at each price", "Demand | The quantity of a good that buyers are willing to buy at each price", "Equilibrium | The price at which the quantity supplied equals the quantity demanded"];
+const fcParsed = C.parseCards(FC_LINES.join("\n"));
+const lcg = (seed) => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+const qzCards = fcParsed.cards.concat([{ front: "Inflation", back: "A general rise in prices over time" }, { front: "GDP", back: "The total value of goods and services produced in a country in a period" }]);
+const qz = C.makeQuiz(qzCards, 10, "term", lcg(7));
+const DP_TASKS = [{ name: "Maths practice", minutes: 60, priority: 0 }, { name: "Physics notes", minutes: 45, priority: 1 }, { name: "English reading", minutes: 30, priority: 2 }];
+const dp = C.planDay(16 * 60, 19 * 60, DP_TASKS, 50, 10);
+
 const table = (head, rows) => ({ head, rows });
 
 module.exports = [
@@ -361,5 +369,125 @@ module.exports = [
       ["Is my text uploaded?", "No. The calculation runs in your browser and your text is not saved or sent anywhere."]
     ],
     related: ["word-counter", "pomodoro-timer"]
+  },
+  {
+    slug: "flashcard-generator",
+    group: "Study tools",
+    name: "Flashcard generator",
+    short: "Turn a list of terms and meanings into flashcards you can flip and sort.",
+    appId: "fcApp",
+    title: "Flashcard Generator: Make Study Flashcards Online",
+    description: "Free flashcard generator: type or paste terms and meanings, flip the cards, mark what you know, shuffle and revise only the ones you are still learning.",
+    h1: "Flashcard Generator",
+    intro: "Type or paste your terms and their meanings, one per line, and get a set of flashcards you can flip, shuffle and sort into cards you know and cards you are still learning.",
+    howTo: [
+      "Write one card per line as term | meaning. A tab, a dash with spaces, a colon or an equals sign also works. Or press Use a sample to see the format.",
+      "Press Make flashcards. Press the card to turn it over and see the other side.",
+      "Press I know this or Still learning after you have seen the meaning. The counter at the top keeps track.",
+      "Press Study only the ones I'm still learning to go through the cards you missed. Shuffle mixes the order and Restart clears your marks.",
+      "Your cards are not saved. They stay on this page until you leave it, so keep a copy of your list."
+    ],
+    formulas: [
+      ["Card format", "term | meaning, one card per line"],
+      ["Other separators", "a tab, a dash with spaces (term - meaning), a colon or an equals sign. If a line has a tab or a | sign, that is used. Otherwise the earliest of the others in the line splits it."],
+      ["Limits", "up to 200 cards, and up to 300 characters on each side"]
+    ],
+    examples: [
+      { title: "Three lines of input", text: FC_LINES.join("  ·  ") },
+      table(["Card", "Front (term)", "Back (meaning)"], fcParsed.cards.map((c, i) => [String(i + 1), c.front, c.back])),
+      { title: "A term that contains a colon or a dash", text: "If the term itself contains a colon or a dash, use the | sign so that the line splits where you want. For example, Ratio: part to part | Compares one part of a whole with another part." }
+    ],
+    mistakes: [
+      "Writing long paragraphs on a card. One short idea per card is easier to recall and to mark honestly.",
+      "Only reading the back. Say or write the answer before you turn the card, or the card tests nothing.",
+      "Marking a card as known because it looked familiar. Mark it known only if you could give the meaning without seeing it.",
+      "Never revising the missed cards. Use the button that keeps only the cards you are still learning and repeat until it is empty."
+    ],
+    faq: [
+      ["Are my flashcards saved?", "No. Nothing you type is saved or sent anywhere, and the cards disappear when you leave or reload the page. Keep your list in a notes file so you can paste it again."],
+      ["How many cards can I make?", "Up to 200, with up to 300 characters on each side."],
+      ["Can I use it for languages, formulas or dates?", "Yes. Anything that can be written as a prompt and an answer works: vocabulary, formulas, dates, definitions and so on."],
+      ["Can I turn the same list into a quiz?", "Yes. Paste the same list into the random quiz generator, which builds multiple-choice questions from your cards."]
+    ],
+    related: ["quiz-generator", "study-timetable-generator"]
+  },
+  {
+    slug: "quiz-generator",
+    group: "Study tools",
+    name: "Random quiz generator",
+    short: "Turn your terms and meanings into a multiple-choice quiz.",
+    appId: "qmApp",
+    title: "Random Quiz Generator: Multiple-Choice Quiz from Notes",
+    description: "Free quiz generator: paste your terms and meanings to get a random multiple-choice quiz with instant feedback, a score and a list of answers to revise.",
+    h1: "Random Quiz Generator",
+    intro: "Paste your terms and their meanings and get a random multiple-choice quiz made from them. Each question has four options, and the wrong options are taken from your other cards.",
+    howTo: [
+      "Write one card per line as term | meaning. A tab, a dash with spaces, a colon or an equals sign also works. Press Use a sample to see the format.",
+      "Choose whether the quiz asks for the meaning (given the term) or the term (given the meaning), and how many questions you want.",
+      "Press Make a quiz. Choose an option for each question and you see at once whether it was right.",
+      "At the end you get a score and a list of the answers to revise. Press New quiz from the same cards for a different random set. Your cards are not saved."
+    ],
+    formulas: [
+      ["Options", "one right answer plus three wrong answers chosen at random from your other cards"],
+      ["Needs", "at least 4 cards whose answers are different, so that every question has 4 different options"],
+      ["Score", "correct answers out of the number of questions, shown with the percentage"]
+    ],
+    examples: [
+      { title: "A quiz from five cards", text: `With the three economics cards from the flashcard example plus Inflation and GDP, asking for the meaning given the term, the generator makes ${qz.length} questions with ${qz[0].options.length} options each. For each question the right meaning is mixed in with three meanings taken from the other four cards, so the order of the options changes every time.` },
+      { title: "What a question looks like", text: `Question: "${qz[0].prompt}". The options are four of the five meanings, and exactly one of them belongs to that term.` }
+    ],
+    mistakes: [
+      "Using cards that give the same answer. If two cards have the same meaning, the quiz skips the duplicates so that an option is never right twice.",
+      "Writing meanings that are far longer than the others. A much longer option gives the answer away, so keep the meanings similar in length.",
+      "Taking the quiz once. Repeat with a new random set until you can get every question right.",
+      "Guessing. Read all four options before you choose, and note the ones you got wrong."
+    ],
+    faq: [
+      ["How many cards do I need?", "At least 4, with different answers. Otherwise the quiz cannot offer four different options for each question."],
+      ["Are the questions the same every time?", "No. The cards and the options are picked at random, so each quiz is different."],
+      ["Is anything saved?", "No. Your cards and your answers stay on this page and disappear when you leave it."],
+      ["Can I make flashcards from the same list?", "Yes. Use the flashcard generator with the same list."]
+    ],
+    related: ["flashcard-generator", "average-calculator"]
+  },
+  {
+    slug: "daily-study-planner",
+    group: "Study tools",
+    name: "Daily study planner",
+    short: "Fit your tasks into today's study window with breaks.",
+    appId: "dpApp",
+    title: "Daily Study Planner: Plan Your Study Day with Breaks",
+    description: "Free daily study planner: enter your free hours and tasks with minutes and priority, and get a time-by-time plan with breaks. Copy it or print it.",
+    h1: "Daily Study Planner",
+    intro: "Enter the hours you have free today and the tasks you want to finish. The planner puts them in order of priority, adds breaks and shows the time of each block, and tells you if something does not fit.",
+    howTo: [
+      "Set your start time and the time you must finish by.",
+      "Choose how often you want a break and how long it should be.",
+      "List your tasks with the minutes each needs and a priority. Leave unused rows empty.",
+      "Press Plan my day. Use Copy as text or Print to keep the plan. Nothing you type is saved."
+    ],
+    formulas: [
+      ["Order", "High priority tasks first, then normal, then low. Tasks with the same priority keep the order you listed them in."],
+      ["Breaks", "a break after every chosen stretch of study, but only when more study follows, so the day never ends on a break"],
+      ["Tasks that do not fit", "anything that runs past your finish time is listed as left out, so you can trim it or start earlier"]
+    ],
+    examples: [
+      { title: "The setup", text: `You are free from 4:00 PM to 7:00 PM and want a 10-minute break after every 50 minutes of study. Tasks: Maths practice, 60 minutes, high priority. Physics notes, 45 minutes, normal. English reading, 30 minutes, low.` },
+      table(["Time", "What"], dp.blocks.map((b) => [C.formatTime(b.start) + " to " + C.formatTime(b.end), b.type === "break" ? "Break (" + (b.end - b.start) + " min)" : b.name + " (" + (b.end - b.start) + " min)"])),
+      { title: "The result", text: `That is ${C.formatDuration(dp.studyMinutes * 60)} of study and ${C.formatDuration(dp.breakMinutes * 60)} of breaks, finishing at ${C.formatTime(dp.finish)}, which is before 7:00 PM. Maths is split in two because the break falls after 50 minutes of study.` }
+    ],
+    mistakes: [
+      "Filling every minute. Leave some spare time, because tasks often take longer than planned.",
+      "Giving every task high priority. Priority only decides the order, so keep it for the tasks that must be done today.",
+      "Planning too long a stretch without a break. Most people concentrate better with regular short breaks.",
+      "Ignoring the left-out list. If a task does not fit, move it to tomorrow instead of squeezing it."
+    ],
+    faq: [
+      ["Can I plan past midnight?", "No. The start and finish times must be on the same day, with the finish after the start."],
+      ["Why is a task split into two parts?", "Because a break is due in the middle of it. The two parts add up to the minutes you entered."],
+      ["Why is there no break at the end?", "A break is only added when more study follows it, so the plan ends with study."],
+      ["Is my plan saved?", "No. Use Copy as text or Print to keep it. Nothing is saved or sent anywhere."]
+    ],
+    related: ["study-timetable-generator", "pomodoro-timer"]
   }
 ];

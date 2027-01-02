@@ -1349,3 +1349,14 @@ summary:hover { color: var(--teal-text); }
 .calc-stat dd { margin: 2px 0 0; font-size: var(--text-xl, 1.4rem); font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
 .calc-limit { min-height: 1.5em; }
 .calc-over { color: var(--warn); font-weight: 600; }
+.fc-stage { margin-top: var(--space-5); min-width: 0; }
+.fc-card { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--space-3); width: 100%; min-height: 12rem; padding: var(--space-5); border: 2px solid var(--line); border-radius: var(--radius-md, 12px); background: var(--card); color: var(--ink); font: inherit; text-align: center; cursor: pointer; overflow-wrap: anywhere; }
+.fc-card:hover { border-color: var(--hover-border); }
+.fc-card.fc-back { background: var(--teal-tint-2); border-color: var(--teal-text); }
+.fc-card.fc-known { border-left: 6px solid var(--teal-text); }
+.fc-card.fc-learning { border-left: 6px solid var(--warn); }
+.fc-side { font-size: var(--text-sm); font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.fc-text { font-size: var(--text-lg, 1.2rem); font-weight: 600; }
+.fc-rate { justify-content: center; margin-top: var(--space-4); }
+.calc-missed { padding-left: 1.2em; }
+.calc-break th, .calc-break td { color: var(--muted); font-style: italic; }
