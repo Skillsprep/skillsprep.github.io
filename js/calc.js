@@ -274,7 +274,88 @@
   }
   function readingSeconds(words, wpm) { return wpm > 0 ? words / wpm * 60 : null; }
 
-  var api = { parseNumber: parseNumber, formatNumber: formatNumber, percentage: percentage, PCT_MODES: PCT_MODES, weighted: weighted, sgpa: sgpa, cgpa: cgpa, cgpaToPercent: cgpaToPercent, percentToCgpa: percentToCgpa, GRADES: GRADES, gradePoints: gradePoints, gpa: gpa, cumulativeGpa: cumulativeGpa, parseList: parseList, stats: stats, blocksText: blocksText, allocateBlocks: allocateBlocks, interleave: interleave, timetable: timetable, POMO_DEFAULTS: POMO_DEFAULTS, pomoConfig: pomoConfig, nextPhase: nextPhase, phaseMs: phaseMs, clockText: clockText, countText: countText, formatDuration: formatDuration, readingSeconds: readingSeconds };
+  /* ---------- flashcards, quiz maker and daily planner ---------- */
+
+  var MAX_CARDS = 200, MAX_SIDE = 300;
+  // One card per line: "term | meaning". A tab or | wins if the line has one. Otherwise the earliest of " - " (also with an en or em dash), ":" and "=" splits the line.
+  function splitCard(line) {
+    var seps = line.indexOf("\t") > 0 ? ["\t"] : line.indexOf("|") > 0 ? ["|"] : [" - ", " – ", " — ", ":", "="], best = null, at;
+    seps.forEach(function (sp) { at = line.indexOf(sp); if (at > 0 && (best === null || at < best.at)) best = { at: at, len: sp.length }; });
+    return best ? [line.slice(0, best.at).trim(), line.slice(best.at + best.len).trim()] : [null, null];
+  }
+  function parseCards(text) {
+    var lines = String(text == null ? "" : text).split(/\r?\n/), cards = [], bad = [], i;
+    for (i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (!line) continue;
+      var parts = splitCard(line), front = parts[0], back = parts[1];
+      if (!front || !back || front.length > MAX_SIDE || back.length > MAX_SIDE) { bad.push({ line: i + 1, text: line.length > 60 ? line.slice(0, 57) + "…" : line }); continue; }
+      cards.push({ front: front, back: back });
+    }
+    var tooMany = cards.length > MAX_CARDS;
+    return { cards: tooMany ? cards.slice(0, MAX_CARDS) : cards, bad: bad, tooMany: tooMany };
+  }
+
+  function shuffle(arr, rnd) {
+    rnd = rnd || Math.random;
+    var a = arr.slice(), i, j, t;
+    for (i = a.length - 1; i > 0; i--) { j = Math.floor(rnd() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+
+  // direction "term" asks for the meaning, "meaning" asks for the term. Needs at least 4 different answers to offer 4 options.
+  function makeQuiz(cards, count, direction, rnd) {
+    rnd = rnd || Math.random;
+    var ask = direction === "meaning" ? "back" : "front", pick = direction === "meaning" ? "front" : "back";
+    var norm = function (s) { return s.toLowerCase().replace(/\s+/g, " "); };
+    var pool = [], seenPrompt = {};
+    shuffle(cards, rnd).forEach(function (c) { var k = norm(c[ask]); if (!seenPrompt[k]) { seenPrompt[k] = 1; pool.push(c); } });
+    var answers = {}; pool.forEach(function (c) { answers[norm(c[pick])] = 1; });
+    if (Object.keys(answers).length < 4) return null;
+    var chosen = pool.slice(0, Math.max(1, Math.min(count, pool.length)));
+    return chosen.map(function (c) {
+      var right = c[pick], seen = {}, others = [];
+      seen[norm(right)] = 1;
+      shuffle(pool, rnd).forEach(function (o) { var k = norm(o[pick]); if (!seen[k] && others.length < 3) { seen[k] = 1; others.push(o[pick]); } });
+      var opts = shuffle(others.concat([right]), rnd);
+      return { prompt: c[ask], options: opts, answer: opts.indexOf(right) };
+    });
+  }
+
+  function parseTime(s) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(s || "").trim());
+    if (!m) return null;
+    var h = Number(m[1]), mi = Number(m[2]);
+    return h < 24 && mi < 60 ? h * 60 + mi : null;
+  }
+  function formatTime(mins) {
+    var h = Math.floor(mins / 60) % 24, m = mins % 60, ap = h >= 12 ? "PM" : "AM";
+    return (h % 12 || 12) + ":" + (m < 10 ? "0" : "") + m + " " + ap;
+  }
+
+  // tasks: [{name, minutes, priority}] with priority 0 (high), 1 (normal) or 2 (low). Tasks are ordered by priority, keeping the given order within a priority.
+  // A break of breakLen minutes follows every breakEvery minutes of study, but only when more study comes after it. breakEvery 0 means no breaks.
+  function planDay(start, end, tasks, breakEvery, breakLen) {
+    var order = tasks.map(function (t, i) { return { t: t, i: i }; }).sort(function (a, b) { return a.t.priority - b.t.priority || a.i - b.i; }).map(function (x) { return x.t; });
+    var cur = start, since = 0, blocks = [], left = [], study = 0, rest = 0, pending = false;
+    order.forEach(function (task) {
+      var remaining = task.minutes;
+      while (remaining > 0) {
+        // A break only goes in if study time is left after it; otherwise the rest of this task is left out.
+        if (pending && end - cur > breakLen) {
+          blocks.push({ type: "break", start: cur, end: cur + breakLen }); cur += breakLen; rest += breakLen; since = 0; pending = false;
+        }
+        if (cur >= end || pending) { left.push({ name: task.name, minutes: remaining }); remaining = 0; break; }
+        var chunk = Math.min(remaining, breakEvery > 0 ? breakEvery - since : remaining, end - cur);
+        blocks.push({ type: "study", name: task.name, start: cur, end: cur + chunk });
+        cur += chunk; since += chunk; remaining -= chunk; study += chunk;
+        if (breakEvery > 0 && since >= breakEvery) pending = true;
+      }
+    });
+    return { blocks: blocks, unscheduled: left, studyMinutes: study, breakMinutes: rest, finish: cur };
+  }
+
+  var api = { parseNumber: parseNumber, formatNumber: formatNumber, percentage: percentage, PCT_MODES: PCT_MODES, weighted: weighted, sgpa: sgpa, cgpa: cgpa, cgpaToPercent: cgpaToPercent, percentToCgpa: percentToCgpa, GRADES: GRADES, gradePoints: gradePoints, gpa: gpa, cumulativeGpa: cumulativeGpa, parseList: parseList, stats: stats, blocksText: blocksText, allocateBlocks: allocateBlocks, interleave: interleave, timetable: timetable, POMO_DEFAULTS: POMO_DEFAULTS, pomoConfig: pomoConfig, nextPhase: nextPhase, phaseMs: phaseMs, clockText: clockText, countText: countText, formatDuration: formatDuration, readingSeconds: readingSeconds, parseCards: parseCards, shuffle: shuffle, makeQuiz: makeQuiz, parseTime: parseTime, formatTime: formatTime, planDay: planDay };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   root.SkillPrepCalc = api;
   if (typeof document === "undefined") return;
@@ -862,6 +943,195 @@
     host.textContent = ""; host.appendChild(form);
   }
 
+  /* ---------- flashcards, quiz maker and daily planner pages ---------- */
+
+  var SAMPLE_CARDS = "Photosynthesis | The process plants use to make glucose from carbon dioxide and water using light\nMitochondria | The part of a cell that releases most of its energy\nNewton's first law | An object stays at rest or keeps moving at a constant speed unless a force acts on it\nPythagoras theorem | In a right-angled triangle, the square of the longest side equals the sum of the squares of the other two\nSupply | The quantity of a good that sellers are willing to offer at each price";
+
+  // Textarea for "term | meaning" lines with a sample button. `onParsed(cards)` runs when the text is valid.
+  function cardsInput(submitLabel, onParsed, extra) {
+    var form = el("form", "calc-form"); form.noValidate = true;
+    var area = areaField("Your terms and meanings", "Term | meaning\nOne card per line", "One card per line, written as term | meaning. A tab, a dash with spaces (term - meaning), a colon or an equals sign also works, and the first one found in the line is used. Up to " + MAX_CARDS + " cards.");
+    area.input.rows = 8; area.input.maxLength = 60000;
+    var box = resultBox(), actions = el("div", "tt-actions");
+    actions.appendChild(btn(submitLabel, "btn", null, "submit"));
+    actions.appendChild(btn("Use a sample", "btn btn-outline", function () { area.input.value = SAMPLE_CARDS; mark(area.input, false); clearBox(box); }));
+    actions.appendChild(btn("Clear", "btn btn-outline", function () { area.input.value = ""; mark(area.input, false); clearBox(box); area.input.focus(); }));
+    form.appendChild(area.wrap); if (extra) form.appendChild(extra.wrap || extra); form.appendChild(actions); form.appendChild(box);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault(); mark(area.input, false);
+      var r = parseCards(area.input.value), errs = [];
+      if (r.bad.length) errs.push("These lines have no term and meaning: " + r.bad.slice(0, 4).map(function (b) { return "line " + b.line + " (" + b.text + ")"; }).join("; ") + (r.bad.length > 4 ? " and " + (r.bad.length - 4) + " more" : "") + ". Write each line as term | meaning, and keep each side under " + MAX_SIDE + " characters.");
+      if (r.tooMany) errs.push("Please use at most " + MAX_CARDS + " cards.");
+      if (!errs.length && !r.cards.length) errs.push("Enter at least one line written as term | meaning.");
+      if (errs.length) { mark(area.input, true); return showErrors(box, errs); }
+      clearBox(box); onParsed(r.cards, box);
+    });
+    return { form: form, area: area, box: box };
+  }
+
+  function initFlashcards(host) {
+    var stage = el("div", "fc-stage"), deck = [], order = [], at = 0, back = false;
+    var input = cardsInput("Make flashcards", function (cards) { start(cards); });
+    host.textContent = ""; host.appendChild(input.form); host.appendChild(stage);
+
+    var card, counter, status, live;
+    function start(cards) {
+      deck = cards.map(function (c) { return { front: c.front, back: c.back, state: "new" }; });
+      order = deck.map(function (_, i) { return i; }); at = 0; back = false; build(); render(); card.focus();
+    }
+    function build() {
+      stage.textContent = "";
+      var h = el("h2", "", "Your flashcards"); stage.appendChild(h);
+      counter = el("p", "calc-hint fc-count"); stage.appendChild(counter);
+      card = el("button", "fc-card"); card.type = "button"; card.addEventListener("click", function () { back = !back; render(); });
+      card.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); move(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); move(-1); } });
+      stage.appendChild(card);
+      stage.appendChild(el("p", "calc-hint", "Press the card or Enter to turn it over. Use the left and right arrow keys to move between cards."));
+      var rate = el("div", "tt-actions fc-rate");
+      rate.appendChild(btn("I know this", "btn", function () { mark2("known"); }));
+      rate.appendChild(btn("Still learning", "btn btn-outline", function () { mark2("learning"); }));
+      stage.appendChild(rate);
+      var nav = el("div", "tt-actions");
+      nav.appendChild(btn("Previous", "btn btn-outline btn-sm", function () { move(-1); }));
+      nav.appendChild(btn("Next", "btn btn-outline btn-sm", function () { move(1); }));
+      nav.appendChild(btn("Shuffle", "btn btn-outline btn-sm", function () { order = shuffle(order); at = 0; back = false; render(); }));
+      nav.appendChild(btn("Study only the ones I'm still learning", "btn btn-outline btn-sm", function () {
+        var keep = order.filter(function (i) { return deck[i].state !== "known"; });
+        if (!keep.length) { status.textContent = "You know every card. Press Restart to go through them again."; return; }
+        order = keep; at = 0; back = false; render(); card.focus();
+      }));
+      nav.appendChild(btn("Restart", "btn btn-outline btn-sm", function () { deck.forEach(function (d) { d.state = "new"; }); order = deck.map(function (_, i) { return i; }); at = 0; back = false; render(); card.focus(); }));
+      stage.appendChild(nav);
+      status = el("p", "calc-line fc-status"); status.setAttribute("role", "status"); stage.appendChild(status);
+    }
+    function move(d) { at = (at + d + order.length) % order.length; back = false; render(); }
+    function mark2(state) {
+      deck[order[at]].state = state;
+      var left = deck.filter(function (x) { return x.state === "new"; }).length;
+      if (at < order.length - 1) { at++; back = false; render(); status.textContent = left ? left + " not yet rated." : "All cards rated."; }
+      else { render(); status.textContent = "That was the last card in this round. " + summary(); }
+    }
+    function summary() { var k = deck.filter(function (x) { return x.state === "known"; }).length, l = deck.filter(function (x) { return x.state === "learning"; }).length; return "Known: " + k + ". Still learning: " + l + ". Not yet rated: " + (deck.length - k - l) + "."; }
+    function render() {
+      var d = deck[order[at]];
+      counter.textContent = "Card " + (at + 1) + " of " + order.length + (order.length !== deck.length ? " (filtered from " + deck.length + ")" : "") + " · " + summary();
+      card.textContent = ""; card.appendChild(el("span", "fc-side", back ? "Meaning" : "Term")); card.appendChild(el("span", "fc-text", back ? d.back : d.front));
+      card.className = "fc-card" + (back ? " fc-back" : "") + (d.state !== "new" ? " fc-" + d.state : "");
+      card.setAttribute("aria-label", (back ? "Meaning: " : "Term: ") + (back ? d.back : d.front) + ". Card " + (at + 1) + " of " + order.length + ". " + (d.state === "known" ? "Marked as known. " : d.state === "learning" ? "Marked as still learning. " : "") + (back ? "Press to show the term." : "Press to show the meaning."));
+    }
+  }
+
+  function initQuizMaker(host) {
+    var stage = el("div", "fc-stage");
+    var dir = selectField("Ask for", [["term", "The meaning, given the term"], ["meaning", "The term, given the meaning"]], "term");
+    var cnt = selectField("Number of questions", [["5", "5"], ["10", "10"], ["20", "20"], ["999", "All cards"]], "10");
+    var row = el("div", "calc-grid2"); row.appendChild(dir.wrap); row.appendChild(cnt.wrap);
+    var input = cardsInput("Make a quiz", function (cards, box) {
+      var qs = makeQuiz(cards, Number(cnt.input.value), dir.input.value);
+      if (!qs) return showErrors(box, ["A quiz needs at least 4 cards with different answers, so that every question can offer 4 options. Add more cards."]);
+      run(qs, cards);
+    }, row);
+    host.textContent = ""; host.appendChild(input.form); host.appendChild(stage);
+
+    function run(qs, cards) {
+      var at = 0, picks = [], right = 0;
+      function show(focus) {
+        stage.textContent = "";
+        var q = qs[at], done = picks[at] !== undefined;
+        stage.appendChild(el("p", "calc-hint", "Question " + (at + 1) + " of " + qs.length));
+        var set = el("fieldset", "apt-q"), leg = el("legend", "", q.prompt); leg.tabIndex = -1; set.appendChild(leg);
+        q.options.forEach(function (o, i) {
+          var lab = el("label", "apt-opt"), inp = el("input"); inp.type = "radio"; inp.name = "qmOpt"; inp.checked = picks[at] === i; inp.disabled = done;
+          inp.addEventListener("change", function () { picks[at] = i; if (i === q.answer) right++; show(false); var f = stage.querySelector(".apt-feedback"); if (f) f.focus(); });
+          lab.appendChild(inp); lab.appendChild(el("span", "", o));
+          if (done && i === q.answer) { lab.classList.add("right"); lab.appendChild(el("b", "", "✓ Correct")); }
+          if (done && picks[at] === i && i !== q.answer) { lab.classList.add("wrong"); lab.appendChild(el("b", "", "✗ Your answer")); }
+          set.appendChild(lab);
+        });
+        stage.appendChild(set);
+        if (done) { var fb = el("div", "apt-feedback"); fb.tabIndex = -1; fb.appendChild(el("strong", "", picks[at] === q.answer ? "Correct. " : "Not quite. The answer is: ")); if (picks[at] !== q.answer) fb.appendChild(document.createTextNode(q.options[q.answer])); stage.appendChild(fb); }
+        var acts = el("div", "tt-actions");
+        if (done) acts.appendChild(btn(at < qs.length - 1 ? "Next question" : "See results", "btn", function () { if (at < qs.length - 1) { at++; show(true); } else results(); }));
+        stage.appendChild(acts);
+        if (focus) leg.focus();
+      }
+      function results() {
+        stage.textContent = "";
+        var h = el("h2", "", "You scored " + right + " / " + qs.length); h.tabIndex = -1; stage.appendChild(h);
+        stage.appendChild(el("p", "calc-line", "Accuracy: " + Math.round(right / qs.length * 100) + "%"));
+        var missed = qs.filter(function (q, i) { return picks[i] !== q.answer; });
+        if (missed.length) {
+          stage.appendChild(el("h3", "", "To revise"));
+          var ul = el("ul", "calc-missed"); missed.forEach(function (q) { var li = el("li"); li.appendChild(el("strong", "", q.prompt)); li.appendChild(document.createTextNode(" → " + q.options[q.answer])); ul.appendChild(li); }); stage.appendChild(ul);
+        } else stage.appendChild(el("p", "calc-line", "No mistakes. Every answer was right."));
+        var acts = el("div", "tt-actions");
+        acts.appendChild(btn("New quiz from the same cards", "btn", function () { var n = makeQuiz(cards, Number(cnt.input.value), dir.input.value); if (n) run(n, cards); }));
+        stage.appendChild(acts); h.focus();
+      }
+      show(true);
+    }
+  }
+
+  function initPlanner(host) {
+    var form = el("form", "calc-form"); form.noValidate = true;
+    var st = field("Start time", { value: "16:00" }), en = field("Finish by", { value: "19:00" });
+    [st, en].forEach(function (f) { f.input.type = "time"; f.input.removeAttribute("inputmode"); });
+    var g = el("div", "calc-grid2"); g.appendChild(st.wrap); g.appendChild(en.wrap); form.appendChild(g);
+    var be = selectField("Take a break after", [["0", "No breaks"], ["25", "25 minutes of study"], ["45", "45 minutes of study"], ["50", "50 minutes of study"], ["60", "60 minutes of study"], ["90", "90 minutes of study"]], "50");
+    var bl = field("Break length (minutes)", { value: "10" });
+    var g2 = el("div", "calc-grid2"); g2.appendChild(be.wrap); g2.appendChild(bl.wrap); form.appendChild(g2);
+    form.appendChild(el("p", "calc-hint", "List what you want to study and for how long. Higher priority tasks are scheduled first. Leave unused rows empty."));
+    var t = rowTable([{ key: "name", label: "Task", kind: "text", placeholder: "e.g. Maths practice" }, { key: "min", label: "Minutes", placeholder: "e.g. 60" }, { key: "prio", label: "Priority", kind: "select", options: [["0", "High"], ["1", "Normal"], ["2", "Low"]], value: "1" }], 4, "Task", 12);
+    form.appendChild(t.wrap);
+    var box = resultBox(), out = el("div", "calc-plan"), actions = el("div", "tt-actions"), lastText = "";
+    actions.appendChild(btn("Plan my day", "btn", null, "submit"));
+    var copy = btn("Copy as text", "btn btn-outline", function () {
+      if (!lastText) return;
+      var done = function (m) { copy.textContent = m; setTimeout(function () { copy.textContent = "Copy as text"; }, 2000); };
+      try { navigator.clipboard.writeText(lastText).then(function () { done("Copied"); }, function () { done("Copy failed"); }); } catch (e) { done("Copy failed"); }
+    }); copy.hidden = true;
+    var printB = btn("Print", "btn btn-outline", function () { window.print(); }); printB.hidden = true;
+    actions.appendChild(copy); actions.appendChild(printB);
+    actions.appendChild(btn("Reset", "btn btn-outline", function () { t.reset(); st.input.value = "16:00"; en.input.value = "19:00"; be.input.value = "50"; bl.input.value = "10"; [st, en, bl].forEach(function (f) { mark(f.input, false); }); clearBox(box); out.textContent = ""; copy.hidden = true; printB.hidden = true; lastText = ""; }));
+    form.appendChild(actions); form.appendChild(box); form.appendChild(out);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault(); out.textContent = ""; copy.hidden = true; printB.hidden = true;
+      var errs = [], s = parseTime(st.input.value), f = parseTime(en.input.value), tasks = [];
+      mark(st.input, false); mark(en.input, false);
+      if (s === null) { errs.push("Enter a start time."); mark(st.input, true); }
+      if (f === null) { errs.push("Enter a finish time."); mark(en.input, true); }
+      if (s !== null && f !== null && f <= s) { errs.push("The finish time must be after the start time on the same day."); mark(en.input, true); }
+      var every = Number(be.input.value), len = read(bl, "the break length", errs, { min: 1, max: 60 });
+      if (len !== undefined && len !== Math.floor(len)) { errs.push("Use a whole number of minutes for the break length."); mark(bl.input, true); }
+      t.rows.forEach(function (r, i) {
+        var name = r.fields.name.input.value.trim(), raw = r.fields.min.input.value.trim();
+        mark(r.fields.min.input, false);
+        if (!name && raw === "") return;
+        if (!name) { errs.push("Give task " + (i + 1) + " a name."); mark(r.fields.name.input, true); return; } else mark(r.fields.name.input, false);
+        var m = read(r.fields.min, "the minutes for task " + (i + 1), errs, { min: 5, max: 720 });
+        if (m !== undefined && m !== Math.floor(m)) { errs.push("Use a whole number of minutes for task " + (i + 1) + "."); mark(r.fields.min.input, true); m = undefined; }
+        if (m !== undefined) tasks.push({ name: name, minutes: m, priority: Number(r.fields.prio.input.value) });
+      });
+      if (!errs.length && !tasks.length) errs.push("Enter at least one task with its minutes.");
+      if (errs.length) return showErrors(box, errs);
+      var plan = planDay(s, f, tasks, every, len), lines = ["Study plan for the day"];
+      var notes = [];
+      if (plan.unscheduled.length) notes.push({ text: "Not enough time for everything. Left out: " + plan.unscheduled.map(function (u) { return u.name + " (" + u.minutes + " min)"; }).join(", ") + ". Start earlier, finish later or trim a task.", cls: "calc-line" });
+      showResult(box, "Study time: " + formatDuration(plan.studyMinutes * 60) + " · Breaks: " + formatDuration(plan.breakMinutes * 60), notes.concat([{ text: "Finishes at " + formatTime(plan.finish) + ", " + (f - plan.finish > 0 ? formatDuration((f - plan.finish) * 60) + " before your finish time." : "right at your finish time."), cls: "calc-hint" }]));
+      var tbl = el("table", "calc-table"), hd = el("thead"), hr = el("tr"); tbl.appendChild(el("caption", "calc-cap", "Your plan"));
+      ["Time", "What"].forEach(function (x) { var c = el("th", "", x); c.setAttribute("scope", "col"); hr.appendChild(c); }); hd.appendChild(hr); tbl.appendChild(hd);
+      var body = el("tbody");
+      plan.blocks.forEach(function (b) {
+        var r = el("tr", b.type === "break" ? "calc-break" : ""), time = formatTime(b.start) + " to " + formatTime(b.end), what = b.type === "break" ? "Break (" + (b.end - b.start) + " min)" : b.name + " (" + (b.end - b.start) + " min)";
+        var th = el("th", "", time); th.setAttribute("scope", "row"); r.appendChild(th); r.appendChild(el("td", "", what)); body.appendChild(r); lines.push(time + ": " + what);
+      });
+      tbl.appendChild(body); var w = el("div", "calc-scroll"); w.appendChild(tbl); out.appendChild(w);
+      if (plan.unscheduled.length) lines.push("", "Left out: " + plan.unscheduled.map(function (u) { return u.name + " (" + u.minutes + " min)"; }).join(", "));
+      lastText = lines.join("\n"); copy.hidden = false; printB.hidden = false; box.focus({ preventScroll: true });
+    });
+    host.textContent = ""; host.appendChild(form);
+  }
+
   var hp = document.getElementById("pctApp"), hc = document.getElementById("cgpaApp"), hg = document.getElementById("gpaApp");
   if (hp) initPercentage(hp);
   if (hc) initCgpa(hc);
@@ -873,4 +1143,8 @@
   var hw = document.getElementById("wcApp"), hr = document.getElementById("rtApp");
   if (hw) initWordCounter(hw);
   if (hr) initReadingTime(hr);
+  var hf = document.getElementById("fcApp"), hq = document.getElementById("qmApp"), hpl = document.getElementById("dpApp");
+  if (hf) initFlashcards(hf);
+  if (hq) initQuizMaker(hq);
+  if (hpl) initPlanner(hpl);
 })(typeof window !== "undefined" ? window : this);

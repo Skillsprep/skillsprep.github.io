@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02 (study tools, batch 4)
+- Added three pages under `/calculators/`: a flashcard generator (term | meaning lines, flip, know / still learning, shuffle, revise only the missed cards), a random quiz generator (multiple choice from the same kind of list, instant feedback, score and answers to revise) and a daily study planner (tasks with minutes and priority fitted into a time window with breaks, copy or print).
+- Logic is in `js/calc.js` and covered by `tools/test_calc.js`: card parsing, shuffle, 300 random quizzes (four different options, one right, no repeated prompt), and 500 random plans (no gaps or overruns, minutes conserved, breaks only between study, priority order).
+- The planner does not put a break into the last minutes of the window when no study time would follow it. The left-out tasks are listed instead.
+- Nothing typed is saved or sent. The cards and answers are lost when the page is left, and the pages say so.
+
 ## 2027-01-01 (logical reasoning, plan step 9 part 1)
 - Added five logical reasoning topics to `/aptitude/`: number series, coding and decoding, blood relations, direction sense, and clocks and calendars. 50 questions, each with an explanation, plus formulas, a worked example and common mistakes on every page.
 - The aptitude hub is now split into "Quantitative aptitude" and "Logical reasoning". The mock test, homepage cards and search include the new topics (15 topics, 150 questions in all).
